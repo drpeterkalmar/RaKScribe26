@@ -3243,6 +3243,15 @@
    "rg"
   ]
  },
+ "ohne_vorlage": {
+  "_doc": "kaiscribe-ordi-gleichstand-n1 (Georg Riegler 01.01.2027): Leistung ohne Vorlage (z. B. 24/30, DEXA) – auch in der Ordi Nur Befund mit leerem Feld, das Diktat steht als Text da (die Übung macht das immer so). Rückweg: ordi_funktionen.json {\"rg\": {\"ohne_vorlage\": \"aus\"}} → alte Ansicht.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
  "handsatz_bleibt": {
   "_doc": "kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, Kanban #969): ein von Hand in den Befund eingefügter Normalsatz bleibt beim nächsten Diktat stehen (Widerspruch → Prüfzeile). ordi rg seit kaiscribe-ganzes-diktat-ordi-n1, dort nur zusammen mit ganzes_diktat.",
   "uebung": [

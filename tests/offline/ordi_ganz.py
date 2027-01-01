@@ -25,7 +25,7 @@ def modell(prompt, _system="", _p=None):
 
 
 def sitzung(leist, ibl=None, vb=None, senf=None, texte=None, bestand=None, kz="rg", ziel=None, **kw):
-    """Wie RaKScribe._nb_geruest. None = kein Normalgerüst (EXE: alte Ansicht)."""
+    """Wie RaKScribe._nb_geruest. None = kein Normalgerüst (EXE: alte Ansicht, kp)."""
     import befund_texte as bt  # noqa: PLC0415
     assert not NB.gd.UEBUNG.get() and bt.QUELLE.get() is None, "EXE-Sitzung darf nie als Übung rechnen"
     b, neu, alle = None, None, leist
@@ -42,7 +42,7 @@ def sitzung(leist, ibl=None, vb=None, senf=None, texte=None, bestand=None, kz="r
         g = n[1] if n else None
         return g, ctx.cas, [z for zs in (g.ibl.eingesetzt.values() if g is not None and g.ibl is not None else []) for z in zs]
     g, cas, ibs = grund(leist)
-    if g is None and b is None:
+    if g is None and b is None and not NBS.ohne_vorlage_an(kz):
         return None
     if b is not None:
         ga, ca, ia = grund(b.get("alle") or alle)

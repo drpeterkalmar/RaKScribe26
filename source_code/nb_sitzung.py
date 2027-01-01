@@ -117,7 +117,7 @@ def ganz_schalter(pfad, kuerzel):
 # ───────────── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „Am 7.1. … muss alles ganz gleich sein“) ─────────────
 # Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
 FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
-              "klassifikation_erkennen", "handsatz_bleibt")
+              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage")
 
 
 def funktionen_schalter(pfad, kuerzel):
@@ -131,6 +131,13 @@ def funktionen_schalter(pfad, kuerzel):
     if nb.gd is not None:
         nb.gd.funktionen_sperren(kuerzel, aus)
     return aus
+
+
+def ohne_vorlage_an(kuerzel):
+    """Leistung ohne Vorlage (24/30, DEXA …): Nur Befund mit leerem Feld wie in der Übung statt der alten Ansicht (Georg 01.01.2027)."""
+    k = str(kuerzel or "").strip().lower()
+    return bool(nb.gd is not None and nb.gd.an(k, uebung=False) and not nb.gd.funktion_aus(k, "ohne_vorlage")
+                and k in ((nb.regeln().get("ohne_vorlage") or {}).get("ordi") or []))
 
 
 _BIRADS = {}                                # Pfad → (Änderungszeit, Größe, Katalog)

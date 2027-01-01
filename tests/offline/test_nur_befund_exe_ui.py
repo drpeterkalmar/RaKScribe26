@@ -909,6 +909,29 @@ app._nb_unten_zeigen()
 check("13: kp: keine Leiste unten, kein Cursor-Ziel", not app._nb_unten_zeilen and not app._nb_cursor_festhalten())
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
+# Leistung ohne Vorlage / DEXA: wie in der Übung leeres Feld in Nur Befund, das Diktat steht danach als Text da; kp und Rückweg = alte Ansicht
+OHNE_V = [dict(L("24", "24/30", ""), ohne_vorlage=True)]
+DEXA = [L("dexa", "Densitometrie(Knochendichtemessung)", "knochendichtemessung_dexa")]
+for i, (liste, satz) in enumerate(((OHNE_V, "Os naviculare rechts unauffällig."), (DEXA, "Osteopenie der LWS."))):
+    fall13(f"2027010101{i}", f"ov{i}", liste)
+    leer = app._nb is not None and app._nb_aktiv() and not app.result_text.text.strip()
+    sage(satz)
+    check(f"13: ohne Vorlage {liste[0]['text']}: Nur Befund, leeres Feld, Diktat im Befund", leer and satz in app.result_text.text, app.result_text.text)
+    app.cas_abbrechen()
+    S.pump(app, lambda: False, 0.2)
+    fertige_ki()
+    app = neue_app()
+    oeffnen(app, f"2027010102{i}", f"ok{i}", liste, benutzer="kp")
+    check(f"13: ohne Vorlage {liste[0]['text']}: kp alte Ansicht", app._nb is None)
+    app.cas_abbrechen()
+    S.pump(app, lambda: False, 0.2)
+with open(FUNK, "w", encoding="utf-8") as f:
+    json.dump({"rg": {"ohne_vorlage": "aus"}}, f)
+fall13("20270101030", "ov9", OHNE_V)
+check("13: Rückweg ohne_vorlage aus → alte Ansicht", app._nb is None)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+os.remove(FUNK)
 mod.KI_GEN = alt_gen
 
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")

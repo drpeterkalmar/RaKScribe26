@@ -4826,6 +4826,9 @@ class RaKScribeApp(ctk.CTk):
         if getattr(self, "_nb", None) is None and getattr(self._cas, "bestand", None) is not None:
             # kaiscribe-nachdiktat-vidierliste-n1: Leistung ohne Vorlage – der bestehende Befund wird trotzdem gezeigt
             self._nb_geruest(self._cas, _types.SimpleNamespace(intern="", ibl=None, text="", hinweise=[]))
+        if getattr(self, "_nb", None) is None and liste and not (st is not None and st.alle_befundet):
+            # kaiscribe-ordi-gleichstand-n1: keine Vorlage (24/30, DEXA …) → wie in der Übung leeres Feld, das Diktat steht als Text da
+            self._nb_geruest(self._cas, _types.SimpleNamespace(intern="", ibl=None, text="", hinweise=[]), leer=True)
         if getattr(self, "_nb", None) is None:  # kaiscribe-nur-befund-exe-n1: kein Gerüst (Mammo/DEXA/…) → alte Ansicht
             self._nb_ohne_geruest()
         self._plaza_mitlauf("offen")            # kaiscribe-geruest-n2: Plaza-Mitlauf (nur Protokoll, Hintergrund)
@@ -6000,8 +6003,8 @@ class RaKScribeApp(ctk.CTk):
         self._nb_kopf_aktualisieren()
 
     def _nb_ohne_geruest(self, nr=None):
-        """Leistungen da (bzw. Frist um), aber kein Gerüst (DEXA, keine Vorlage; Mammo/Mamma-Sono nur ohne Schalter
-        mammo_geruest) → alte Ansicht."""
+        """Leistungen da (bzw. Frist um), aber kein Gerüst (DEXA, keine Vorlage – rg: siehe ohne_vorlage_an; Mammo/Mamma-Sono nur
+        ohne Schalter mammo_geruest) → alte Ansicht."""
         a = getattr(self, "_cas", None)
         if a is None or (nr is not None and getattr(a, "nr", None) != nr):
             return
@@ -6010,7 +6013,7 @@ class RaKScribeApp(ctk.CTk):
             log(f"[NURBEFUND] {a.nr}: kein Gerüst (Mammo/DEXA/Sono ohne Vorlage o. ä.) – alte Ansicht")
             self._nb_layout(False)
 
-    def _nb_geruest(self, a, g):
+    def _nb_geruest(self, a, g, leer=False):
         """Normal-Gerüst steht im Feld (_normalgeruest_pruefen): Nur-Befund-Sitzung starten, Gerüst gerendert zeigen."""
         if a is None or g is None or not getattr(self, "_nb_fall_an", False) or getattr(self, "_kompakt", False) \
                 or getattr(self, "_maske", None) is not None or self._job.zustand not in (_js.READY, _js.ERROR):
@@ -6020,6 +6023,8 @@ class RaKScribeApp(ctk.CTk):
             ibl_saetze = [z for zs in (g.ibl.eingesetzt.values() if g.ibl is not None else []) for z in zs]
             vb = a.vorbefund() if hasattr(a, "vorbefund") else None
             texte = self._nb_ganz_oeffnen(kz)
+            if leer and not _nbs.ohne_vorlage_an(kz):
+                return False
             s = _nbs.Sitzung(g.intern, RADIOLOGY_TEMPLATES, self._cas_hinweis_fuer_lauf(), ibl_saetze,
                              ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
                                    else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
