@@ -4961,12 +4961,16 @@ class RaKScribeApp(ctk.CTk):
         if getattr(self, "_kompakt", False):     # kaiscribe-kompakt-n1: Warnungen einzeilig in der Fußleiste
             self._kp_warnung_setzen("cas", self._cas_hinweise)
         if lbl is not None:
-            text = "⚠  " + "  ·  ".join(self._cas_hinweise) if self._cas_hinweise else ""
+            s = getattr(self, "_nb", None)   # ordi-gleichstand-n1: was unter dem Befund ungekürzt steht, nicht doppelt ins Band
+            unten = (getattr(s.stand, "hinweise", None) or []) if s is not None and s.ganz and getattr(self, "_nb_ansicht", False) \
+                and not getattr(self, "_kompakt", False) else []
+            oben = [h for h in self._cas_hinweise if h not in unten]
+            text = "⚠  " + "  ·  ".join(oben) if oben else ""
             lbl.configure(text=text if len(text) <= 150 else text[:149] + "…",
                           # kaiscribe-mehrfach-seitenlos-n1: Prüfzeilen („… – bitte prüfen“, Region nicht im CAS-Auftrag)
                           # rot, sonstige Hinweise („laut CAS, nicht diktiert“) amber
                           text_color=RECORDING_RED if any("bitte prüfen" in h or "nicht in den CAS-Leistungen" in h
-                                                          for h in self._cas_hinweise) else WARN_AMBER)
+                                                          for h in oben) else WARN_AMBER)
         if self._cas_hinweise:  # Prüfzeilen mit Diktat-Wortlaut („…“) nur als Zahl ins Protokoll (Umbau Schritt 23)
             log("[CAS] Hinweis: " + " | ".join("Prüfzeile Satz-Zuordnung" if h.startswith(("„", "Diktiert, steht")) else
                                                "Prüfzeile unbekannter Begriff (Satz nicht übernommen)"
@@ -5465,7 +5469,7 @@ class RaKScribeApp(ctk.CTk):
         try:
             k = getattr(a, "kontext", None) or {}
             kat = _nbs.birads_laden(self._nb_datei("KAISCRIBE_BIRADS_DATEI", "birads_datei", _nbs.BIRADS_DATEI_STANDARD), log) \
-                if _nbf.gd is not None and _nbf.gd.an(kz, uebung=False) and _nbf.funktion_an("birads_auswahl", kz, False) else None
+                if _nbf.gd is not None and _nbf.gd.an(kz, uebung=False) else None      # Schalter/Rückweg prüft die Rechnung
             self._nb_birads_an = _nbs.birads_an_lesen(self._nb_birads_pfad(), kz) if kat else True
             return {"birads": kat, "alter": k.get("alter"), "geschlecht": k.get("geschlecht")}
         except Exception:
@@ -5669,7 +5673,7 @@ class RaKScribeApp(ctk.CTk):
                     self.nb_unten.pack(side="bottom", fill="x", padx=10, pady=(0, 8), before=self.nb_leiste)
                 else:
                     self.nb_unten.pack_forget()
-            b = bool(da and s.birads)
+            b = bool(da and getattr(s.stand, "birads", None))
             self.nb_birads_btn.configure(text="BI-RADS ein" if getattr(self, "_nb_birads_an", True) else "BI-RADS aus")
             if b != getattr(self, "_nb_birads_da", False):
                 self._nb_birads_da = b
@@ -5913,6 +5917,7 @@ class RaKScribeApp(ctk.CTk):
     def _nb_kopf_aktualisieren(self):
         """Aufnahme-Knopf, SpeechMike-Zustand, Statuszeile (● Aufnahme / ⟳ wird eingearbeitet (n) / ✓ fertig), Ziel."""
         if not getattr(self, "_nb_widgets", False) or not getattr(self, "_nb_ansicht", False):
+            self._nb_unten_zeigen()
             return
         try:
             z = self._job.zustand

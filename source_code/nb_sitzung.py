@@ -148,7 +148,7 @@ def birads_laden(pfad, log=None):
             return alt[2]
         with open(p, encoding="utf-8-sig") as f:
             d = json.load(f)
-        if not isinstance(d, dict) or nb.ba.pruefe_katalog(d):
+        if not isinstance(d, dict) or not nb.ba.pruefe_katalog(d):
             raise ValueError("Aufbau")
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as e:
         if log:

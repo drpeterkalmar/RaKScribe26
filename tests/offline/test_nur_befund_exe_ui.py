@@ -745,9 +745,175 @@ app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
 mod.KI_GEN = alt_gen
 
+# ───── 13. Ordi = Übung (kaiscribe-ordi-gleichstand-n1, Georg 01.01.2027 „immer alles für die Übung und für die Ordi“) ─────
+from katalog_attrappe import KAT  # noqa: E402  (erfundene Merkmale)
+
+KATALOG, KNOPF, FUNK = (os.path.join(DATEN, n) for n in ("birads_merkmale.json", "birads_auswahl_an.json", "ordi_funktionen.json"))
+with open(KATALOG, "w", encoding="utf-8") as f:
+    json.dump(KAT, f, ensure_ascii=False)
+mod.CFG.birads_datei, mod.CFG.birads_an_datei, mod.CFG.ordi_funktionen_datei = KATALOG, KNOPF, FUNK
+MAMMASONO = [dict(L("mammasono", "Mammasonographie bds.", "mammasonographie_beidseits", "beidseits"), modalitaet="Ultraschall")]
+
+
+def fertige_ki():
+    ki = Ki()
+    ki.los.set()
+    mod.KI_GEN = ki
+    return ki
+
+
+def fall13(nr, aid, liste=KNIE):
+    global app
+    fertige_ki()
+    app = neue_app()
+    oeffnen(app, nr, aid, liste)
+
+
+def ruhig():
+    S.pump(app, lambda: app._nb is None or not app._nb.ki_laeuft(), 6)
+    S.pump(app, lambda: False, 0.3)
+
+
+def sage(text):
+    DIKTAT[0] = text
+    app.toggle_recording()
+    aufnehmen(app)
+    app.toggle_recording()
+    bis_ruhe(app)
+    ruhig()
+
+
+def zeilen(typ=None):
+    return [z for z in getattr(app, "_nb_unten_zeilen", None) or [] if typ in (None, z["typ"])]
+
+
+def knopf(text):
+    return next((k for z in app._nb_unten_zeilen for k in z["teile"] if isinstance(k, dict) and k["text"].startswith(text)), None)
+
+
+def klick_auf(text):
+    k = knopf(text)
+    assert k, (text, app._nb_unten_kurz())
+    app._nb_unten_klick(k)
+    ruhig()
+
+
+fall13("20270101001", "o1")
+check("13: Leiste unten leer, solange nichts zu zeigen ist", app._nb.ganz and not zeilen(), zeilen())
+sage("Mäßige Gonarthrose.")
+sage("Streiche Meniskusriss.")
+z = zeilen("nicht")
+check("13: „Nicht im Befund“ mit Grund steht unter dem Befund, nicht in der Warnleiste", len(z) == 1 and "Streiche Meniskusriss." in z[0]["teile"][0]
+      and "nicht gefunden" in z[0]["teile"][0], app._nb_unten_kurz())
+app._nb_getippt("Es betrifft links.")
+ruhig()
+check("13: getippter Satz = wie diktiert (auch links mitgeschrieben)", any("Es betrifft links" in str(x["teile"][0]) for x in zeilen("nicht"))
+      and "Es betrifft links." in app.transcript_text.text, app._nb_unten_kurz())
+klick_auf("doch übernehmen")
+check("13: „doch übernehmen“ holt den Satz in den Befund", "betrifft links" in app.result_text.text, app.result_text.text)
+app._nb_getippt("Rückgängig.")
+ruhig()
+check("13: Sprachbefehl getippt („Rückgängig“) nimmt es wieder heraus", "betrifft links" not in app.result_text.text, app.result_text.text)
+
+# Nachdiktat am Cursor: Klick, dann Diktat → genau dort; ohne frischen Klick wie bisher
+feld = app.result_text.text
+stelle = feld.index("Keine intra")
+app.result_text._textbox.sel = None
+app.result_text._textbox.tag_ranges = lambda *_a: ()
+app._offset = lambda *_a: stelle
+app._nb_klick_merken()
+app.toggle_recording()
+aufnehmen(app)
+app._nb_kopf_aktualisieren()
+check("13: Klick im Befund → Aufnahme am Cursor", app._nb.cursor is not None and app._nb_klick is None, (app._nb.cursor, app._nb_klick))
+DIKTAT[0] = "Kleiner Sporn am oberen Patellapol."
+app.toggle_recording()
+bis_ruhe(app)
+ruhig()
+feld2 = app.result_text.text
+check("13: Nachdiktat steht genau an der Cursorstelle", "Kleiner Sporn am oberen Patellapol. Keine intra" in feld2, feld2)
+app._nb_klick = (5, time.monotonic() - 61, feld2)
+check("13: Klick älter als 60 s zählt nicht", not app._nb_cursor_festhalten() and app._nb.cursor is None)
+app._nb_klick = (stelle, time.monotonic(), feld)
+check("13: Feld nach dem Klick neu geordnet → dieselbe Stelle wird gesucht", app._nb_cursor_festhalten()
+      and feld2[app._nb.cursor["pos"]:].startswith(("Keine intra", "Kleiner Sporn")), app._nb.cursor)
+check("13: „Weiter“ ohne neuen Klick behält den Cursor", app._nb_cursor_festhalten(weiter=True) and app._nb.cursor is not None)
+app._nb_leiste("unauffaellig")
+check("13: Leistenbefehl gilt dem ganzen Befund (Cursor weg)", app._nb.cursor is None)
+ruhig()
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+# Vorschlagszeile der Klassifikationen
+K = next(f for f in SF.faelle_lesen() if f["id"] == "KE-GENANT-8")
+fall13("20270101002", "o2", K["leistungen"])
+sage(K["ereignisse"][0]["text"])
+k = next((k for z in zeilen("klass") for k in z["teile"] if isinstance(k, dict)), {})
+check("13: Vorschlagszeile wie in der Übung", k and not k["an"] and "Genant" in k["text"] and "Genant" not in erg(app.result_text.text), app._nb_unten_kurz())
+klick_auf("Vorschlag")
+check("13: Klick übernimmt den Grad ins Ergebnis", "Genant" in erg(app.result_text.text) and knopf("✓ Übernommen"), (app.result_text.text, app._nb_unten_kurz()))
+klick_auf("✓ Übernommen")
+check("13: zweiter Klick nimmt ihn zurück", "Genant" not in erg(app.result_text.text), app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+
+# BI-RADS-Auswahl (erfundener Katalog), Knopf, Abgabe-Hinweis
+fall13("20270101003", "o3", MAMMASONO)
+sage("Herd links, 2 Uhr, 8 mm, blau.")
+check("13: Auswahlzeile bei der diktierten Auffälligkeit", app._nb.birads and zeilen("br_titel") and knopf("wolkig"), app._nb_unten_kurz())
+klick_auf("wolkig")
+check("13: Merkmal antippen → steht im Befund", "wolkig" in bef(app.result_text.text).lower() and knopf("wolkig")["an"], app.result_text.text)
+check("13: nie ein BI-RADS-Wert vorgeschlagen", "BI-RADS" not in erg(app.result_text.text).replace("BI-RADS:", ""), erg(app.result_text.text))
+vorher = app.result_text.text
+app._nb_birads_umschalten()
+S.pump(app, lambda: os.path.exists(KNOPF), 3)
+check("13: BI-RADS aus → Auswahl weg, Befund bleibt, zentral gemerkt", not zeilen("br") and app.result_text.text == vorher
+      and mod._nbs.birads_an_lesen(KNOPF, "rg") is False, app._nb_unten_kurz())
+app._nb_birads_umschalten()
+S.pump(app, lambda: mod._nbs.birads_an_lesen(KNOPF, "rg"), 3)
+app.befund_fertig()
+S.pump(app, lambda: antwort("o3").get("status") == "fertig", 5)
+a = antwort("o3")
+check("13: EOL → Merkmal-Hinweise als Notiz fürs Sekretariat, Ziel wie in der Übung", a.get("status") == "fertig"
+      and a.get("ziel") == "vidierliste", a)
+
+# Widerspruch beim Absenden: als Notiz, nie still
+fall13("20270101004", "o4")
+sage("Mäßige Gonarthrose.")
+app._nb.abgabe_pruefen = lambda feld, an=True: ["Widerspruch: Test"]
+app.befund_fertig()
+S.pump(app, lambda: antwort("o4").get("status") == "fertig", 5)
+check("13: EOL: Prüfung beim Abgeben geht als Notiz mit", any("Widerspruch: Test" in n for n in antwort("o4").get("notizen") or []), antwort("o4"))
+
+# Rückweg je Funktion ohne neue EXE; fehlende Merkmaldatei
+with open(FUNK, "w", encoding="utf-8") as f:
+    json.dump({"rg": {"cursor_nachsatz": "aus", "klassifikation_erkennen": "aus", "birads_auswahl": "aus"}}, f)
+fall13("20270101005", "o5", K["leistungen"])
+sage(K["ereignisse"][0]["text"])
+app._nb_klick = (30, time.monotonic(), app.result_text.text)
+check("13: Rückweg-Datei: Cursor und Vorschlagszeile aus, Fall rechnet sonst weiter", not app._nb_cursor_festhalten() and not zeilen("klass")
+      and app._nb.ganz and "Fraktur" in app.result_text.text, app._nb_unten_kurz())
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+os.remove(FUNK)
+os.remove(KATALOG)
+fall13("20270101006", "o6", MAMMASONO)
+sage("Herd links, 2 Uhr, 8 mm, blau.")
+check("13: Merkmaldatei fehlt → keine Auswahl, kein Fehler", app._nb is not None and not app._nb.birads and not zeilen("br") and "Herd" in app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+fertige_ki()
+app = neue_app()
+oeffnen(app, "20270101007", "o7", KNIE, benutzer="kp")
+app._nb_unten_zeigen()
+check("13: kp: keine Leiste unten, kein Cursor-Ziel", not app._nb_unten_zeilen and not app._nb_cursor_festhalten())
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.2)
+mod.KI_GEN = alt_gen
+
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
-      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu")))
+      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu", "nb_tippen", "nb_knopf", "nb_birads", "nb_spickzettel")))
 
 print(f"\n{'ALLES GRÜN' if not fails else f'FEHLER: {fails}'}")
 sys.exit(1 if fails else 0)
