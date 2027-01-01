@@ -43,7 +43,7 @@ Ergebnis: <out>/report.md, <out>/results.json, <out>/*.png  — Exit 1 bei FAIL.
 
 Aufruf:  python exe_ui_test.py <pfad/zur/KaiScribe.exe> <ausgabe-ordner> [versions-tag]
 """
-import ctypes, json, os, pathlib, shutil, subprocess, sys, tempfile, time
+import ctypes, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 EXE = pathlib.Path(sys.argv[1]).resolve()
@@ -625,6 +625,8 @@ def fall_k(state, work, hwnd=None):
 L_KNIE_N = _l("knie2r", "Kniegelenk re. 2 Ebenen", "Röntgen", "kniegelenk_in_2_ebenen", "rechts")
 TESTDIKTAT_N = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
 SATZ_N = "Mäßige medial betonte Femoropatellararthrose rechts."
+_KE = next(f for f in json.loads((ROOT / "tests" / "regel_register" / "soll_faelle.json").read_text(encoding="utf-8"))["faelle"] if f["id"] == "KE-GENANT-8")
+L_WS_N, WS_DIKTAT_N = _KE["leistungen"][0], _KE["ereignisse"][0]["text"]
 SATZ_N_ERG = SATZ_N.rstrip(".")   # Ergebnis: Diagnose + „(Arthrose Grad … nach Kellgren & Lawrence)“
 
 
@@ -705,6 +707,37 @@ def fall_n(state, work, hwnd=None):
     auftrag("20261215106", "nb6", [L_KNIE_N])
     n["wieder_nb"] = ph("cas_status#nb6", 1.0)
     ph("cas_abbrechen#nb6")
+    # kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „immer alles für die Übung und für die Ordi“): Leiste unter dem Befund
+    auftrag("20270101107", "nb7", [L_KNIE_N])
+    n["u_leer"] = ph("cas_status#nb7", 1.0)
+    ph("nb_tippen#Mäßige Gonarthrose.")
+    n["u_nicht"] = ph("nb_tippen#Es betrifft links.", 1.5)
+    bild("N_nicht_im_befund.png")
+    n["u_doch"] = ph("nb_knopf#doch übernehmen", 0.5)
+    n["u_rueck"] = ph("nb_tippen#Rückgängig.", 0.5)
+    ph("befund_klick_vor#Keine intra")              # Cursor im Befund, dann Aufnahme → Nachdiktat genau dort
+    ph("chirp#Kleiner Sporn am oberen Patellapol.")
+    n["u_cursor"] = ph("sm_RECORD#nb7a")
+    bild("N_cursor_aufnahme.png")
+    ph("sm_RECORD#nb7b", 2.0)
+    n["u_cursor_da"] = ph("cas_status#nb7c", 2.0)
+    bild("N_cursor_eingefuegt.png")
+    ph("nb_spickzettel#1")
+    bild("N_spickzettel.png")
+    ph("cas_abbrechen#nb7")
+    auftrag("20270101108", "nb8", [L_WS_N])
+    n["u_klass"] = ph("nb_tippen#" + WS_DIKTAT_N, 1.0)
+    bild("N_klassifikation.png")
+    n["u_klass_an"] = ph("nb_knopf#Vorschlag", 0.5)
+    ph("cas_abbrechen#nb8")
+    auftrag("20270101109", "nb9", [L_MAMMASONO])
+    n["u_birads"] = ph("nb_tippen#Herd links, 2 Uhr, 8 mm, blau.", 1.0)
+    bild("N_birads_auswahl.png")
+    n["u_birads_klick"] = ph("nb_knopf#wolkig", 0.5)
+    n["u_birads_aus"] = ph("nb_birads#aus")
+    bild("N_birads_aus.png")
+    ph("nb_birads#an")
+    ph("cas_abbrechen#nb9")
     return n
 
 
@@ -1075,6 +1108,12 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
     # kaiscribe-nur-befund-exe-n1: Schalter/Ziel der Nur-Befund-Ansicht nie auf X: (eigene Dateien je Lauf)
     env["KAISCRIBE_NUR_BEFUND_DATEI"] = str(work / "nur_befund.json")
     env["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"] = str(work / "nur_befund_ziel.json")
+    if mit_fall_n:                              # erfundener Merkmal-Katalog, nie die echte Datei
+        sys.path.insert(0, str(ROOT / "tests" / "offline"))
+        from katalog_attrappe import KAT
+        (work / "birads_merkmale.json").write_text(json.dumps(KAT, ensure_ascii=False), encoding="utf-8")
+        env["KAISCRIBE_BIRADS_DATEI"] = str(work / "birads_merkmale.json")
+        env["KAISCRIBE_BIRADS_AN_DATEI"] = str(work / "birads_auswahl_an.json")
     p = subprocess.Popen([str(work / EXE.name)], cwd=work, env=env)
     try:
         hwnd, t_start = find_window(FENSTER, 90)
@@ -1690,6 +1729,25 @@ cn("nächster Fall alt; ☰ → Nur-Befund-Ansicht wieder an → übernächster 
    gn("naechster_alt", "aktiv") is False and (gn("wieder_an", "schalter") or {}).get("rg") == "an"
    and gn("wieder_nb", "aktiv") is True, f"{gn('naechster_alt', 'aktiv')} / {gn('wieder_an', 'schalter')} / "
                                          f"{gn('wieder_nb', 'aktiv')}")
+
+
+def un(phase, text):
+    return any(text in z for z in gn(phase, "unten") or [])
+
+
+cn("Unten: ohne Hinweis keine Zeile; ganzes Diktat an, Handbuch in der EXE", not gn("u_leer", "unten") and gn("u_leer", "ganz") is True
+   and gn("u_leer", "handbuch") is True, json.dumps(gn("u_leer"), ensure_ascii=False)[:500])
+cn("Unten: „Nicht im Befund“ mit [doch übernehmen] sichtbar", gn("u_nicht", "unten_sichtbar") is True and un("u_nicht", "Nicht im Befund: „Es betrifft links.“")
+   and un("u_nicht", "[doch übernehmen]") and "betrifft links" not in tn("u_nicht"), str(gn("u_nicht", "unten")))
+cn("Mausklick auf „doch übernehmen“ → steht im Befund; „Rückgängig.“ getippt nimmt ihn heraus", "betrifft links" in tn("u_doch")
+   and "betrifft links" not in tn("u_rueck") and len(tn("u_rueck")) > 200, tn("u_doch")[-400:] + " / " + tn("u_rueck")[-300:])
+cn("Klick in den Befund + Aufnahme → Nachdiktat genau an der Stelle", gn("u_cursor", "cursor") is True
+   and "Patellapol. Keine intra" in tn("u_cursor_da"), f"{gn('u_cursor', 'status')} / {tn('u_cursor_da')}")
+cn("Vorschlagszeile der Klassifikation; Klick übernimmt ins Ergebnis", un("u_klass", "Vorschlag") and "Genant" not in tn("u_klass").split("## Ergebnis")[-1]
+   and "Genant" in tn("u_klass_an").split("## Ergebnis")[-1], f"{gn('u_klass', 'unten')} / {tn('u_klass_an')[-300:]}")
+cn("BI-RADS-Auswahl: Merkmal antippen → im Befund, kein Wert vorgeschlagen; Knopf aus → Auswahl weg", un("u_birads", "[wolkig]")
+   and gn("u_birads", "birads_knopf") is True and "wolkig" in tn("u_birads_klick") and not re.search(r"BI-RADS\D{0,3}\d", tn("u_birads_klick"))
+   and not un("u_birads_aus", "[wolkig]") and tn("u_birads_aus") == tn("u_birads_klick"), f"{gn('u_birads', 'unten')} / {tn('u_birads_klick')[-400:]}")
 
 
 # H (v3.13.0): Selbsttest endet von selbst (RAKSCRIBE_SELFTEST_ENDE) — für den Ordi-Probelauf am Büro-PC
