@@ -1,4 +1,4 @@
-# Nervenschall: Georgs Antworten zum Nervenblatt (kaiscribe-nerven-antworten-n1, 01.01.2027)
+# Nervenschall: Georgs Antworten zum Nervenblatt (v3.35.138, kaiscribe-nerven-antworten-n1, 01.01.2027)
 
 Auftrag: Georg Riegler, 01.01.2027 09:29. Gilt nur in der Übung (rg). kp, Ordi-Fassung und Ordi-Tausch am 04.01.2027 unverändert.
 
