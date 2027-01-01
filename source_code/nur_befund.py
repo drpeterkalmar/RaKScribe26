@@ -2525,6 +2525,9 @@ def tep_lockerung(intern):
 
 
 # ───────────────────────────── Rendern ─────────────────────────────
+_OFFEN = re.compile(r"nichts geändert|bitte markieren")      # Gründe in st.nicht, die der Arzt noch klären muss
+
+
 @dataclass
 class Stand:
     text: str = ""
@@ -2560,11 +2563,12 @@ class Stand:
     leistung_pruefen: List[str] = field(default_factory=list)  # Stufe „bild“: nur die CAS-Leistung widerspricht → Schreibraum
     nachdiktat: dict = field(default_factory=dict)  # nachdiktat.py: bestehender Befund aus der Vidierliste (fehlt in als_dict = nicht aktiv)
 
+    klaeren: List[str] = field(default_factory=list)  # offene Punkte, die neben dem Befund stehen → gelb + Rückfrage im Schreibraum (fehlt = keine)
     nicht: list = field(default_factory=list)       # zusatzdiktat-n1: diktiert, aber nicht im Befund [{text, grund, inhalt}]
     cursor: dict = field(default_factory=dict)      # nachsatz.py: {an, pos} – Oberfläche darf „cursor“-Ereignisse schicken
 
     def als_dict(self):
-        return {k: v for k, v in self.__dict__.items() if k not in ("nachdiktat", "nicht", "cursor") or v}
+        return {k: v for k, v in self.__dict__.items() if k not in ("nachdiktat", "nicht", "cursor", "klaeren") or v}
 
 
 HANDTEXT = contextvars.ContextVar("nb_handtext", default="")   # von Hand geänderter Stand wörtlich (nachsatz.py, Übung reicht nur intern herein)
@@ -3208,7 +3212,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         st.meldungen.append(f"⚠ {quelle}: „{alt}“ {grund}")
         return False
 
-    quitt = {"alle": False, "bis": 0, "zeilen": set()}   # Prüfzeilen weg (Sprache „Prüfzeile weg“ / Klick ×)
+    quitt = {"alle": False, "bis": 0, "zeilen": set(), "neben": (0, 0)}   # Prüfzeilen weg (Sprache „Prüfzeile weg“ / Klick ×)
 
     def punkt_ziel(n, senf):
         """kaiscribe-senf-korrigieren-pruefzeile-n1: „Senf n“ = übernommener Senf-Punkt n, sonst wie „Punkt n“ = Ergebnis-Punkt n
@@ -3503,7 +3507,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                 st.meldungen.append("✓ Fertig – EOL")
             elif b.art == "pruef_weg":
                 vorher = dict(quitt, zeilen=set(quitt["zeilen"]))
-                quitt.update(alle=True, bis=len(st.rot))
+                quitt.update(alle=True, bis=len(st.rot), neben=(len(st_h), len(st.nicht)))
                 rueck.append(lambda v=vorher: quitt.update(v))
                 st.meldungen.append("✓ Prüfzeilen erledigt – entfernt")
             elif b.art == "punkt_korrigieren":
@@ -3698,7 +3702,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     gek = list(getattr(lv, "nachgezogen", []) or []) + gek
     m_rot = [z for z in mammo_rot_zeilen(intern_neu) if z not in rot_k]   # §14: Mammo-Prüfzeilen stehen schon im Abschnitt
     if stz_an:                        # „… nicht gefunden – bitte klären“ gehört neben den Befund, nie hinein (Georg 31.12.2026)
-        st_h.extend(h for h in (re.sub("^" + re.escape(PRUEF), "", x) for x in st.rot) if h not in st_h)
+        del st_h[:quitt["neben"][0]]  # „Prüfzeile weg“ gilt auch für die Hinweise neben dem Befund
+        st_h.extend(h for h in (re.sub("^" + re.escape(PRUEF), "", x) for x in st.rot[quitt["bis"] if quitt["alle"] else 0:]) if h not in st_h)
         st.rot, quitt["bis"] = [], 0
     if quitt["alle"]:                 # „Prüfzeile weg“: alle bis dahin entstandenen Prüfzeilen erledigt (spätere bleiben)
         rot_k, m_rot, b_rot, vb_info["pruef"], st.rot = [], [], [], [], st.rot[quitt["bis"]:]
@@ -3884,6 +3889,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if stz_an:                                 # Schluss-Gate: was an KaiScribe gerichtet war, steht nirgends unbemerkt im Befund (auch nach der KI)
         st_h.extend(h for h in (stz.UNSICHER.format(s=x.rstrip(". ")) for x in stz.rest(st.text)) if h not in st_h)
     st.hinweise += [h for h in st_h if h not in st.hinweise]
+    if stz_an:                                 # nicht ausführbar ≠ erledigt: der Schreibraum zeigt es gelb (abgebrochen/Angabe = gewollt)
+        st.klaeren = list(dict.fromkeys(st_h + [f"„{x['text'].rstrip('. ')}“: {x['grund']}" for x in st.nicht[quitt["neben"][1]:] if _OFFEN.search(x["grund"])]))
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]

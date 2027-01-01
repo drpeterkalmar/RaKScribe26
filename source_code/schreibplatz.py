@@ -277,6 +277,23 @@ def zeilen(text, stand=None, ereignisse=None):
     return out
 
 
+def mit_klaeren(zeilen_, stand):
+    """Offene Punkte, die NEBEN dem Befund stehen (Stand.klaeren, Georg 31.12.2026: nie im Befundtext), als gelbe Stellen mit
+    „Rückfrage an Arzt“ unter den Text hängen. Nur Anzeige – Befundtext und CAS-Text bleiben unberührt."""
+    offen = [str(x).strip() for x in (stand or {}).get("klaeren") or [] if str(x).strip()]
+    if not offen:
+        return zeilen_
+    out = list(zeilen_)
+    ende = max((z["e"] for z in out), default=0)
+    zi = max((z["zeile"] for z in out), default=-1) + 1
+    for text in [""] + [nb.PRUEF + x for x in offen]:
+        out.append({"nr": len(out), "zeile": zi, "text": text, "a": ende, "e": ende, "herkunft": STANDARD if text else LEER, "ton": [],
+                    "original": "", "umformuliert": False, "ersetzt": False, "vorher": "", "gelb": bool(text),
+                    "rueckfrage": bool(text), "abschnitt": "", "angeglichen": False, "neben": True})
+        zi += 1
+    return out
+
+
 def _korr(s, alt, neu_):
     """Sprachkorrektur auf einen Diktat-Satz anwenden (ohne Groß/klein), damit „ersetzt“ ≠ „umformuliert“."""
     i = s.lower().find((alt or "").lower())
@@ -310,7 +327,7 @@ def zusammenfassung(zeilen_):
     for z in zeilen_ or []:
         if z["herkunft"] == DIKTIERT:
             n["diktiert"] += 1
-        elif z["herkunft"] == STANDARD:
+        elif z["herkunft"] == STANDARD and not z.get("neben"):
             n["standard"] += 1
         n["umformuliert"] += int(bool(z.get("umformuliert")))
         n["ersetzt"] += int(bool(z.get("ersetzt")))
@@ -371,7 +388,7 @@ def abgabe(d, text, ereignisse=None, stand=None, ton=None, jetzt=None, leistunge
     d["version"] = int(d.get("version") or 0) + 1
     d["fassungen"].append({"v": d["version"], "text": text, "zeit": _jetzt(jetzt), "ereignisse": list(ereignisse or []),
                            "stand": {k: (stand or {}).get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen",
-                                                               "leistung_pruefen", "ganzes_diktat")
+                                                               "leistung_pruefen", "ganzes_diktat", "klaeren")
                                      if (stand or {}).get(k) is not None}, **({"ton": ton} if ton else {}),
                            **({"leistungen": [{"text": str(x.get("text") or ""), "seite": x.get("seite"),
                                                **({"modalitaet": x["modalitaet"]} if x.get("modalitaet") else {})}
@@ -464,7 +481,7 @@ def ansicht(d, v=None):
     if not d or not d.get("fassungen"):
         return None
     f = next((x for x in d["fassungen"] if x["v"] == v), d["fassungen"][-1])
-    z = zeilen(f["text"], f.get("stand"), f.get("ereignisse"))
+    z = mit_klaeren(zeilen(f["text"], f.get("stand"), f.get("ereignisse")), f.get("stand"))
     return {"v": f["v"], "version": d["version"], "zustand": d.get("zustand"), "hinweis": d.get("hinweis") or "",
             "aenderung": d.get("aenderung") or [], "zeilen": z, "zahlen": zusammenfassung(z),
             "tooltips": [tooltip(x) for x in z], "plan": ton_plan(f.get("ereignisse"), (f.get("ton") or {}).get("dauer")),
@@ -479,7 +496,7 @@ def pruefzeilen(f):
     out = []
     for z in nb.pruefzeilen(f.get("text") or "") + [n for n in ((f.get("stand") or {}).get("notizen") or [])
                                                     if str(n).lower().startswith("prüfen")] \
-            + list((f.get("stand") or {}).get("leistung_pruefen") or []) \
+            + list((f.get("stand") or {}).get("leistung_pruefen") or []) + list((f.get("stand") or {}).get("klaeren") or []) \
             + list(((f.get("stand") or {}).get("ganzes_diktat") or {}).get("pruefen") or []):   # seite-aus-plaza-bild-n1 · ganzes-diktat-n1
         t = re.sub(r"^\s*⚠\s*(?:Prüfen:\s*)?|^\s*Prüfen:\s*", "", str(z)).strip()
         if t and t not in out:

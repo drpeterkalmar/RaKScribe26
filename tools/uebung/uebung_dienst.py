@@ -583,8 +583,8 @@ class Dienst:
         try:
             st = self.nur_befund(tag, fid, ereignisse, version, basis=basis, kuerzel=kuerzel, antworten=antworten, bestand=bestand)
             if st and st.get("text", "").strip() == befund.strip():
-                stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen", "ganzes_diktat")
-                         if k != "ganzes_diktat" or st.get(k)}
+                stand = {k: st.get(k) for k in ("diktiert", "standard", "gekoppelt", "rot", "notizen", "ganzes_diktat", "klaeren")
+                         if k not in ("ganzes_diktat", "klaeren") or st.get(k)}
                 g = stand.get("ganzes_diktat") or {}
                 if g.get("weg") == "wartet":     # gross-schnell-n1: trotz fehlender KI abgegeben → Prüfzeile im Schreibraum
                     stand["ganzes_diktat"] = dict(g, weg="ohne_ki", pruefen=[
@@ -630,7 +630,8 @@ class Dienst:
                     continue
                 f_neu = (d.get("fassungen") or [{}])[-1]
                 pz = [z.strip() for z in str(f_neu.get("text") or "").split("\n") if z.strip().startswith("⚠")] + \
-                    [str(n2) for n2 in ((f_neu.get("stand") or {}).get("notizen") or []) if str(n2).lower().startswith("prüfen")]
+                    [str(n2) for n2 in ((f_neu.get("stand") or {}).get("notizen") or []) if str(n2).lower().startswith("prüfen")] + \
+                    [str(x) for x in (f_neu.get("stand") or {}).get("klaeren") or []]
                 out.append({"tag": tag, "id": n[:-5], "version": d.get("version"), "zustand": d.get("zustand"),
                             "pruef": pz[:5],   # kaiscribe-senf-korrigieren-pruefzeile-n1: offene Prüfzeilen (Übungsliste)
                             "rueckfragen": sum(1 for r in d.get("rueckfragen") or [] if r.get("offen")),

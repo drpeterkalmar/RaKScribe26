@@ -102,6 +102,21 @@ z4b = SP.zeilen("## Befund\n⚠ Prüfen: Seite unklar – bitte klären\nKleiner
 check("S6b Prüfzeile gelb, Tooltip „nicht raten“", z4b[1]["gelb"] and "Rückfrage" in SP.tooltip(z4b[1]))
 check("S6c Notiz fürs Sekretariat nie im Befund, aber in der Ansicht", "Vorbefund anfordern" not in st["text"] and st["notizen"] == ["Bitte Vorbefund anfordern"])
 
+# nerven-diagnose-n3-einspielen: in der Übung steht „nicht gefunden“ NEBEN dem Befund (nie darin) – der Schreibraum zeigt es trotzdem gelb
+EV6 = [{"art": "diktat", "text": "Kleiner Gelenkerguss.", "ton": [0, 2]}, {"art": "diktat", "text": "Korrigiere hochgradige statt Zyste.", "ton": [2, 4]}]
+UE = {"uebung": "rg", "texte": {"arzt": "rg", "texte": [], "regeln": [], "hoerfehler": []}}
+st6 = F.nur_befund(EV6, KNIE, None, None, "rg", **UE)
+a6 = SP.ansicht(SP.abgabe(SP.neu(), st6["text"], EV6, st6, jetzt=0))
+g6 = [z for z in a6["zeilen"] if z["gelb"]]
+check("S6d Übung: nicht ausführbare Korrektur nicht im Text, aber gelb + Rückfrage + rote Kopfzeile, CAS ohne", "⚠" not in st6["text"]
+      and len(g6) == 1 and g6[0]["rueckfrage"] and "nicht gefunden" in g6[0]["text"] and a6["zahlen"]["gelb"] == 1
+      and len(a6["pruefzeilen"]) == 1 and a6["cas"] == SP.cas_text(st6["text"])[0] and len(a6["tooltips"]) == len(a6["zeilen"]), a6)
+st7 = F.nur_befund(EV6 + [{"art": "diktat", "text": "Prüfzeile weg."}], KNIE, None, None, "rg", **UE)
+check("S6e „Prüfzeile weg“ erledigt auch den Hinweis neben dem Befund", not st7.get("klaeren"), st7.get("klaeren"))
+st8 = F.nur_befund(EV6[:1], KNIE, None, None, "rg", **UE)
+check("S6f nichts offen → keine gelbe Stelle", not st8.get("klaeren") and not any(z["gelb"] for z in SP.ansicht(
+      SP.abgabe(SP.neu(), st8["text"], EV6[:1], st8, jetzt=0))["zeilen"]))
+
 # ── S7 ──
 t, offen = SP.cas_text("## Befund\n\u0002Kleiner Erguss.\u0003\n⚠ Prüfen: Grad unklar – bitte klären\n\n\n## Ergebnis\nErguss.")
 check("S7 CAS ohne Marken/Farben und ohne Prüfzeilen (offene gezählt)", t == "## Befund\nKleiner Erguss.\n\n## Ergebnis\nErguss." and offen == 1, (t, offen))

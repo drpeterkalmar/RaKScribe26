@@ -143,6 +143,10 @@ def exe_ist(f, fall):
     diktat = fall.get("diktat") or ""
     if fall.get("befundstand") is not None and fall.get("art") in ("nurbefund", "live"):
         leist = f.leistungen(leist, fall.get("befundstand"), kuerzel=kz)   # kaiscribe-nachbefund-n1: wie Dienst
+    if fall.get("art") != "nurbefund" and "ganzes_diktat" in getattr(f, "namen", ()):
+        with f._eingesetzt():                  # Öffnen/klassischer Weg = EXE: angemeldetes Kürzel eines vorherigen Übungs-Falls nicht mitnehmen
+            import ganzes_diktat as gd  # noqa: PLC0415
+            gd.UEBUNG.set(False)
     _seitenregel_modus(f, fall.get("seitenregel_modus"))   # kaiscribe-seitenregel-n1: Stufe je Fall (sonst Regeldatei)
     if fall.get("art") == "nurbefund":              # kaiscribe-grundgeruest-bau-a: Nur Befund (rg) = nur_befund.rendern
         # diagnose-beschreibung-n1: Beschreibungs-Schritt an wie in EXE und Übung (Antworten von der Attrappe, ≡ Browser)
@@ -319,6 +323,8 @@ def schreibplatz_ist(f, st, ereignisse):
     """grundgeruest-bau-c §12: was die Schreibkraft sieht (schreibplatz.py der Fassung) → vergleichbare Zusammenfassung."""
     sp = f.schreibplatz()
     z = sp.zeilen(st.get("text", ""), st, ereignisse)
+    if hasattr(sp, "mit_klaeren"):
+        z = sp.mit_klaeren(z, st)
     t = lambda x: x["text"].strip()  # noqa: E731
     d = sp.abgabe(sp.neu(), st.get("text", ""), ereignisse, st, jetzt=0)
     d = sp.nachdiktat(sp.oeffnen(d, "sk", jetzt=1)[0], jetzt=2)

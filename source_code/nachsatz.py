@@ -528,5 +528,6 @@ def abschliessen(st, e):
         st.prompts = []
     st.meldungen = lauf.meldungen + list(st.meldungen or [])
     st.hinweise = [h for h in dict.fromkeys(list(st.hinweise or []) + lauf.hinweise) if not _anderer_ort(lauf, h)]
+    st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + [h for h in lauf.hinweise if not _anderer_ort(lauf, h)]))   # Schreibraum: gelb
     st.nicht = lauf.nicht + list(st.nicht or [])
     return st
