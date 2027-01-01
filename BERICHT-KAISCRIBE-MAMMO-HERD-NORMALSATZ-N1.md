@@ -1,4 +1,4 @@
-# Brust: Normalsätze weichen einem diktierten Herd (kaiscribe-mammo-herd-normalsatz-n1, 01.01.2027)
+# Brust: Normalsätze weichen einem diktierten Herd (v3.35.137, kaiscribe-mammo-herd-normalsatz-n1, 01.01.2027)
 
 Besteller: Georg Riegler, 01.01.2027 09:29; Regel vom 28.12.2026 (Normalsatz nie gegen den Befund). Nur Übung, nur rg. **Gebaut, noch nicht eingespielt** (Folgeauftrag `kaiscribe-mammo-herd-normalsatz-n1-einspielen`). kp und Ordi unverändert.
 
