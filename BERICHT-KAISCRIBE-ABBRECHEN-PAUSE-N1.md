@@ -1,4 +1,4 @@
-# Abbrechen bei pausierter Aufnahme (kaiscribe-abbrechen-pause-n1)
+# Abbrechen bei pausierter Aufnahme (v3.35.142, kaiscribe-abbrechen-pause-n1)
 
 Ziel: Nach „Abbrechen“ im CAS-Band bei pausierter Aufnahme (Nur Befund, rg) öffnet der nächste Fall normal mit Gerüst; nichts von der abgebrochenen Aufnahme geht in den nächsten Fall.
 
