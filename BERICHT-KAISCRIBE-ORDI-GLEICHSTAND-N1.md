@@ -28,10 +28,10 @@ Nebenbei behoben, auch in der Übung: Ein von Hand gelöschter Rho-Abschnitt kam
 - Ordi gegen Übung, rg, auf dem Endstand, auf Ebene der Rechenkette (ohne echte EXE-Oberfläche): 398 Läufe mit allen 309 Übungs-Soll-Fällen: 0 Abweichungen. 1.494 Läufe mit den übrigen Soll-Fällen: 1 Abweichung, und zwar nur in der internen Cursorstelle (alles schon befundet, kein Diktat); der Text ist gleich.
 - kp alt (main) gegen neu, auf dem Endstand: 1.710 Soll-Fälle samt Handänderung und Nachdiktat: 0 Unterschiede (70 davon ohne Vorlage, alt wie neu in der alten Ansicht).
 - Rechenzeit je Fall 38 → 48 ms (Hetzner unter Last, kp-Vergleich). Wartezeit am Ordi-PC nicht gemessen.
-- Offline-Tests: rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide auch auf main rot. test_uebung_paritaet: kein Ergebnis. Der volle Durchgang lief vor der letzten Änderung, danach 17 betroffene Tests grün.
+- Offline-Tests: rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide auch auf main rot. test_uebung_paritaet grün. Der volle Durchgang lief vor der letzten Änderung, danach 17 betroffene Tests grün.
 
 ## Noch nicht geprüft (kaiscribe-ordi-gleichstand-n1-einspielen)
-Oberflächentest der EXE unter Windows, Browserlauf, VM-Gate, volle Freigabe, test_uebung_paritaet, RH-Fälle auf der VM.
+Oberflächentest der EXE unter Windows, Browserlauf, VM-Gate, volle Freigabe, RH-Fälle auf der VM.
 
 ## Ablauf
 Freigabe und Übung bis So 03.01.2027 20:00 (Folgejob), Ordi-Tausch Mo 04.01. ab 17:35 im vorhandenen Tauschjob, Reserve 05. und 06.01. Schritte, Rückwege, Dateien: FOLGEJOB-KAISCRIBE-ORDI-GLEICHSTAND-N1.md.
