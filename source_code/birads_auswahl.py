@@ -10,6 +10,7 @@ aus. Aufbau: {"mammo"|"sono": {"herd"|"kalk"|"asymmetrie"|"architektur"|"nonmass
 "mehrfach", "vorn" (steht im Satz vor den anderen, z. B. der Verlauf), "statt": [Merkmal-ids, die sich ausschließen], "werte": [{"id", "text", "unter", eins von "adj" (Grundform) | "nach"
 (nachgestellt) | "mit" (Dativ, nach „mit“), "syn": [diktierte Formen, „neu*“ = nur gebeugt], "nomen": [Auffälligkeits-Wörter, die das schon sagen]}]}]}}}"""
 import hashlib
+import contextvars
 import re
 from dataclasses import dataclass, field
 
@@ -48,6 +49,12 @@ _WORT = [
     (r"(?:Rest)?(?:[Dd]rüsenkörper|[Dd]rüsen|[Pp]arenchym)asymmetrie", "asymmetrie", "f"),
     (r"(?:Rest)?(?:[Dd]rüsenkörper|[Dd]rüsen|[Pp]arenchym)asymmetrien", "asymmetrie", "p"),
     (r"(?:Architektur|Struktur|Parenchym)?[Dd]istorsion", "architektur", "f"), (r"(?:Architektur|Struktur|Parenchym)?[Dd]istorsionen", "architektur", "p")]
+_WORT_N1 = len(_WORT)               # ab hier nur mit Schalter brust_regeln (kaiscribe-brust-regeln-0101-n1, Georg 01.01.2027 „Verkalkungszone“)
+_WORT += [(r"(?:Mikro|Makro)?[Vv]erkalkungszone", "kalk", "f"), (r"(?:Mikro|Makro)?[Vv]erkalkungszonen", "kalk", "p"),
+          (r"(?:Mikro|Makro)?(?:[Vv]erkalkungs|[Kk]alk)bezirk", "kalk", "m"), (r"(?:Mikro|Makro)?(?:[Vv]erkalkungs|[Kk]alk)bezirke", "kalk", "p"),
+          (r"(?:Mikro|Makro)?(?:[Vv]erkalkungs|[Kk]alk)(?:areal|feld|cluster)", "kalk", "n"),
+          (r"(?:Mikro|Makro)?(?:[Vv]erkalkungs|[Kk]alk)(?:areale|felder)", "kalk", "p")]
+MEHR = contextvars.ContextVar("birads_mehr_woerter", default=False)
 _NOMEN = re.compile(_L + "(?:" + "|".join(f"(?P<w{i}>{w})" for i, (w, _a, _g) in enumerate(_WORT)) + ")" + _R)
 _KOMPLEX = re.compile(_L + r"(?:komplexe?[rnsm]?|kompliziert\w*|solide?[rnsm]?)" + _R, re.I)
 # Diagnose-Wörter: nie Vorgeschichte/Familie, nie bloße Deutung („vereinbar mit …“); Karzinom nur mit Maß oder Uhrzeit
@@ -86,6 +93,7 @@ class Lauf:
     """Ein Rendern: Katalog der Datendatei + Klicks."""
     katalog: dict
     klicks: list = field(default_factory=list)
+    text: str = ""               # Grundlage vor dem Rechnen (von Hand Geschriebenes)
 
 
 @dataclass
@@ -111,6 +119,7 @@ class Fund:
     wahl: dict = field(default_factory=dict)
     neu: str = ""
     hinweis: str = ""
+    neu_diktiert: bool = False   # Auswahl stammt vom früheren Diktat derselben Auffälligkeit
 
 
 def norm(s):
@@ -135,6 +144,11 @@ def ist_brust(intern, leistungen):
 
 def _nr(m):
     return next(i for i in range(len(_WORT)) if m.group(f"w{i}"))
+
+
+def _nomen(t):
+    """Wörter einer Auffälligkeit im Text."""
+    return [m for m in _NOMEN.finditer(t) if MEHR.get() or _nr(m) < _WORT_N1]
 
 
 def _seite(t):
@@ -187,7 +201,7 @@ def _funde_im_satz(satz):
     """→ [(Wort-Anfang, -Ende, Art, Form, Teil-Anfang, Teil-Ende)]."""
     if _ANGABEN.match(satz):
         return []
-    alle = [(m, *_WORT[_nr(m)][1:]) for m in _NOMEN.finditer(satz)]
+    alle = [(m, *_WORT[_nr(m)][1:]) for m in _nomen(satz)]
     gut = []
     for m, art, form in alle:
         if not _gilt(satz, m, art):
@@ -468,10 +482,12 @@ def vorbereiten(ereignisse, intern, katalog):
         neu, alt = str(e.get("satz_neu") or ""), str(a.get("satz") or "")
         if e.get("fest") and neu and alt and neu != alt:
             i = intern.find(neu)
+            if MEHR.get() and i >= 0 and intern.rfind("\n## ", 0, i) == intern.rfind("\n## Ergebnis", 0, i) >= 0:
+                i = -1                      # steht nur noch im Ergebnis: dort nie aufbauen (brust-regeln-0101-n1)
             e["_da"] = i >= 0
             if i >= 0:
                 intern = intern[:i] + alt + intern[i + len(neu):]
-    return rest, intern, Lauf(katalog, klicks)
+    return rest, intern, Lauf(katalog, klicks, intern)
 
 
 def _felder(zeile):
@@ -539,6 +555,8 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
             quelle = next((x for x in dn if n == x or n in x or x in n and len(x) > 3), None) \
                 or next((x for x in dn if _aehnlich(n, x) >= 0.7), None)
             ank = next((y for x, y in an if x == n), None) or next((y for x, y in an if _aehnlich(x, n) >= 0.5 or _aehnlich(y.get("neu"), n) >= 0.5), None)
+            if ank is None and an and MEHR.get():
+                ank = _anker_ort(kern, an, norm(intern), nur or absatz)
             if quelle is None and ank is None:
                 zuletzt = None
                 continue
@@ -551,7 +569,7 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
                 if not treffer:
                     continue
             if not treffer:
-                if zuletzt is not None and not _NOMEN.search(kern) and not _EMPF.search(kern):
+                if zuletzt is not None and not _nomen(kern) and not _EMPF.search(kern):
                     zuletzt.folge.append(satz)
                     if not zuletzt.mod and _SONO.search(satz):
                         zuletzt.mod = "sono"
@@ -586,7 +604,7 @@ def finden(intern, saetze_fn, diktiert, katalog, anker=(), titel=""):
     return funde, alle
 
 
-def _zuordnen(funde, klicks):
+def _zuordnen(funde, klicks, hand=""):
     """Klick → Auffälligkeit: gleiche Kennung, sonst die ähnlichste derselben Art/Seite (nach „Korrigiere …“); sonst verfällt er."""
     ids = {f.id: f for f in funde}
     genannt = {str(e.get("id")) for e in klicks}
@@ -600,9 +618,38 @@ def _zuordnen(funde, klicks):
             frei = [(max(_aehnlich(a.get("satz"), f.satz), _aehnlich(e.get("satz_neu"), f.satz)), f) for f in funde
                     if f.id not in genannt and f not in aus.values() and f.art == a.get("art") and f.k == int(a.get("k") or 0)
                     and (not a.get("seite") or not f.seite or a["seite"] == f.seite)]
+            if MEHR.get() and any(f.mod and f.mod == a.get("mod") for _w, f in frei):      # dieselbe Läsion steht oft in beiden Absätzen
+                frei = [x for x in frei if x[1].mod == a["mod"]]
             frei = sorted((x for x in frei if x[0] >= (0.5 if not a.get("uhr") or x[1].uhr == a["uhr"] else 0.7)), key=lambda x: -x[0])
             aus[k] = frei[0][1] if frei and (len(frei) == 1 or frei[0][0] > frei[1][0]) else None
+            if aus[k] is None and MEHR.get():
+                aus[k] = _neu_diktiert(a, e, [f for f in funde if f.id not in genannt and f not in aus.values() and not (e.get("fest") and f.satz in hand)])
     return aus
+
+
+def _anker_ort(satz, an, text, absatz):
+    """Anker derselben Auffälligkeit (Art, Seite, Ort, Verfahren), wenn ihr alter Satz nicht mehr dasteht."""
+    import brust_sprache as sp      # noqa: PLC0415
+    o, arten = sp.ort(satz), {x[2] for x in _funde_im_satz(satz)}
+    if not o[0] or not o[1]:
+        return None
+    da = [y for x, y in an if x not in text and y.get("art") in arten and sp.ort(str(y.get("satz") or "")) == o
+          and (absatz not in ("mammo", "sono") or not y.get("mod") or y["mod"] == absatz)]
+    return da[0] if len(da) == 1 else None
+
+
+def _neu_diktiert(a, e, funde):
+    """Dieselbe Auffälligkeit neu diktiert (gleiche Art, Seite, Quadrant/Uhrzeit, Verfahren): die Auswahl bleibt (brust-regeln-0101-n1)."""
+    import brust_sprache as sp      # noqa: PLC0415 – dort wird dieses Modul gebraucht
+    alt, mod = sp.ort(str(a.get("satz") or "")), e.get("mod") or a.get("mod")
+    if not alt[0] or not alt[1]:
+        return None
+    da = [f for f in funde if f.art == a.get("art") and sp.ort(f.satz) == alt and (not mod or not f.mod or f.mod == mod)]
+    da = [f for f in da if mod and f.mod == mod] or da
+    if len(da) != 1:
+        return None
+    da[0].neu_diktiert = True
+    return da[0]
 
 
 def _wahl_lesen(f, klicks, zu, katalog):
@@ -612,7 +659,7 @@ def _wahl_lesen(f, klicks, zu, katalog):
         if e.get("fest"):
             alt = str((e.get("anker") or {}).get("satz") or "")
             f.wahl = {str(k): [str(x) for x in v] for k, v in (e.get("wahl") or {}).items() if isinstance(v, list)} \
-                if e.get("_da") or str(e.get("satz_neu") or alt) == alt else {}
+                if e.get("_da") or str(e.get("satz_neu") or alt) == alt or f.neu_diktiert else {}
             if e.get("mod") in ("mammo", "sono") and not f.mod:
                 f.mod = e["mod"]
             continue
@@ -633,6 +680,11 @@ def _wahl_lesen(f, klicks, zu, katalog):
         f.wahl[mid] = akt
         if not akt:
             f.wahl.pop(mid)
+    if f.neu_diktiert and f.wahl:       # was neu diktiert ist, geht der alten Auswahl vor
+        merkmale = {m["id"]: m for m in _merkmale(katalog, f.mod, f.art)}
+        gesagt = _diktiert(f.satz[f.s0:f.s1], list(merkmale.values()), f.satz[f.n0:f.n1])
+        f.wahl = {k: v for k, v in f.wahl.items() if k in merkmale and (merkmale[k].get("mehrfach") or k not in gesagt)
+                  and not any(x in gesagt for x in merkmale[k].get("statt") or [])}
 
 
 def _titel(f):
@@ -665,7 +717,7 @@ def anwenden(intern, diktiert, lauf, saetze_fn, titel=""):
     kat = lauf.katalog
     anker = [dict(e.get("anker") or {}, neu=e.get("satz_neu") or "", mod=e.get("mod") or "") for e in lauf.klicks if e.get("fest")]
     funde, alle = finden(intern, saetze_fn, diktiert, kat, anker, titel)
-    zu = _zuordnen(funde, lauf.klicks)
+    zu = _zuordnen(funde, lauf.klicks, lauf.text)
     for f in funde:
         _wahl_lesen(f, lauf.klicks, zu, kat)
     zeilen = intern.split("\n")
@@ -724,7 +776,7 @@ def anwenden(intern, diktiert, lauf, saetze_fn, titel=""):
         if f.mod and not merkmale:
             continue
         z = {"id": f.id, "titel": _titel(f), "satz": f.neu, "mod": f.mod, "hinweis": f.hinweis, "wahl": f.wahl, "merkmale": [],
-             "anker": {"satz": f.satz, "art": f.art, "seite": f.seite, "uhr": f.uhr, "k": f.k}}
+             "anker": {"satz": f.satz, "art": f.art, "seite": f.seite, "uhr": f.uhr, "k": f.k, **({"mod": f.mod} if MEHR.get() and f.mod else {})}}
         if not f.mod:
             z["bereiche"] = [{"id": k, "text": v} for k, v in MOD_NAME.items() if _merkmale(kat, k, f.art)]
             if not z["bereiche"]:
@@ -852,6 +904,8 @@ def normal_kuerzen(satz, arten, seiten, grund=""):
                 if weg[0]:                        # „ohne suspekte Herde, Verkalkungen“ → „ohne suspekte Verkalkungen“, nie eine stärkere Aussage
                     adj = re.match(r"(?:[a-zäöüß]+\s+)*", liste[0]).group(0)
                     neu[0] = adj + neu[0] if adj and not re.match(r"[a-zäöüß]", neu[0]) else neu[0]
+                    if re.search(r"(?<![\wäöüß])ein\w*\s*$", m.group(0), re.I):      # „Nachweis einer suspekten Herdläsion, einer Architekturstörung“
+                        neu[0] = re.sub(r"^\s*ein(?:e[rsnm]?)?\s+", "", neu[0])
                 if weg[-1] and re.fullmatch(r"[a-zäöüß]+", neu[-1]):      # „zystischer oder solider Läsionen“ → „zystischer Läsionen“
                     neu[-1] += " " + liste[-1].split()[-1]
                 if m.group("nw") or m.group("neg").lower() == "ohne" or not weg[0] \
@@ -890,6 +944,9 @@ def _br_raus(satz):
     t = re.sub(r"(?:\s*[,;/]\s*|\s+(?:und|sowie|entsprechend)\s*)(?=[.,;]|$)", "", t)
     t = re.sub(r"^\s*[,;/]\s*", "", re.sub(r"\s{2,}", " ", t)).strip()
     return "" if _leer(t) else t
+
+
+_GUTARTIG = re.compile(r"(?<![\wäöüß])(?:insuspekt|(?:typisch\s+)?benign|gutartig)", re.I)
 
 
 def herd_abgleich(intern, saetze_fn, diktiert, erg_diktat=(), grund=None, hand=(), wert=False, ergaenzen=True, titel=""):
@@ -944,6 +1001,8 @@ def herd_abgleich(intern, saetze_fn, diktiert, erg_diktat=(), grund=None, hand=(
             q = n and (n in dn or any((n in x or x in n) and min(len(n), len(x)) > 3 for x in dn) or any(_aehnlich(n, x) >= 0.7 for x in dn))
             for n0, _n1, kind, _form, s0, s1 in _funde_im_satz(s) if q else []:
                 x0, x1 = _stueck(s, n0)
+                if MEHR.get() and _GUTARTIG.search(s[x0:x1]):
+                    continue                      # „insuspekte Verkalkungen“: kein Anlass, den übernommenen Wert zu leeren
                 funde.append((kind, _seite(s[max(x0, s0):min(x1, s1)]) or _seite(s[s0:s1]) or _seite(s) or zs, s, art,
                               bool(re.search(r"(?:^|\s)(?:der|die|das|dieser|diese|dieses)\s+(?:[a-zäöüß]+\s+){0,2}$", s[:n0], re.I))))
         hand_herd = gn is not None and any(norm(x[4]) not in gn and _funde_im_satz(x[4]) for x in saetze)

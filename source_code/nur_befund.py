@@ -594,6 +594,7 @@ _LAUF_RHO = contextvars.ContextVar("nb_lauf_rho", default=None)         # rho_au
 _LAUF_HAND = contextvars.ContextVar("nb_lauf_hand", default=False)     # Grundlage = von Hand geänderter Stand (ganzes_diktat)
 _LAUF_KLASS = contextvars.ContextVar("nb_lauf_klass", default=None)   # klassifikation_erkennen.Lauf (Klicks, „ohne Genant“) oder None = aus
 _LAUF_BIRADS = contextvars.ContextVar("nb_lauf_birads", default=None)   # birads_auswahl.Lauf oder None = aus
+_LAUF_BRUST = contextvars.ContextVar("nb_lauf_brust", default=None)     # brust_regeln.Lauf oder None = aus
 _LAUF_BILD = contextvars.ContextVar("nb_lauf_bild", default=None)   # Senf-Ablage (Seitenmarker) dieses Laufs
 
 
@@ -2703,7 +2704,16 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
     birads = Merkmal-Katalog (kaiscribe-birads-auswahl-n1: Übungsdienst bzw. X:\\KaiScribe\\Daten; None = Auswahl aus).
     bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
-    ns_an, am_cursor = False, None
+    ns_an, am_cursor, br_lauf = False, None, None
+    if funktion_an("brust_regeln", kuerzel) and (ba.ist_brust(intern, leistungen) or ba.ist_brust(basis, [])):
+        import brust_regeln as bre  # noqa: PLC0415 – baut auf diesem Modul auf
+        intern = bre.geruest_abschnitt(intern, leistungen)      # „… – Screening“ / „…, kurativ“ schon im Grundgerüst
+        if ereignisse:
+            intern, basis, ereignisse, br_lauf = bre.vorbereiten(intern, basis, ereignisse, leistungen)
+    unt_weg = []
+    if ereignisse and funktion_an("brust_regeln", kuerzel):     # „das Hüftgelenk bitte rauslöschen“ bei mehreren Untersuchungen
+        import brust_regeln as bre  # noqa: PLC0415
+        intern, basis, ereignisse, unt_weg = bre.untersuchung_weg(intern, basis, ereignisse)
     if _nachsatz_ort(kuerzel) or any((e or {}).get("art") == "cursor" for e in ereignisse or []):
         import nachsatz as nas  # noqa: PLC0415 – baut auf diesem Modul auf
         ns_an = _nachsatz_ort(kuerzel)
@@ -2719,7 +2729,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
     # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund von selbst; KI und Regeln sehen ihn nie
     intern, ereignisse, r_lauf = ra.vorbereiten(intern, ereignisse, bool(hand or (basis or "").strip()), senf, cas)
-    b_lauf = None
+    b_lauf, marke_w = None, ba.MEHR.set(funktion_an("brust_regeln", kuerzel)) if ba is not None else None
     if birads_auswahl_an(kuerzel) and ba.ist_brust(intern, leistungen):     # birads-auswahl-n2: „Herdlesion“ → „Herdläsion“, nur Brust
         ereignisse = ba.hoerfehler(ereignisse)
     if birads and birads_auswahl_an(kuerzel):
@@ -2727,6 +2737,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     elif any((e or {}).get("art") == "birads" for e in ereignisse or []):
         ereignisse = [e for e in ereignisse if (e or {}).get("art") != "birads"]
     marke_b = _LAUF_BIRADS.set(b_lauf)
+    marke_br = _LAUF_BRUST.set(br_lauf)
     marke = _LAUF_BILD.set(bild if isinstance(bild, dict) else senf)
     marke_h = _LAUF_HAND.set(bool((basis or "").strip()))
     marke_r = _LAUF_RHO.set(r_lauf)
@@ -2738,6 +2749,9 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
                      vorbefund=vorbefund, leistungen=list(leistungen or []), antworten=antworten, kuerzel=kuerzel)
     finally:
         _LAUF_BIRADS.reset(marke_b)
+        _LAUF_BRUST.reset(marke_br)
+        if marke_w is not None:
+            ba.MEHR.reset(marke_w)
         _LAUF_BILD.reset(marke)
         _LAUF_HAND.reset(marke_h)
         _LAUF_RHO.reset(marke_r)
@@ -2756,8 +2770,15 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
         h = f"Keine Vorlage für Leistung {', '.join(ohne)} – Titel bitte diktieren („Titel …“)"
         if h not in st.hinweise:
             st.hinweise.append(h)
+    st.meldungen += [x for x in unt_weg if x not in st.meldungen]
+    if br_lauf is not None:
+        st.meldungen += [x for x in br_lauf.meldungen if x not in st.meldungen]
     if am_cursor is not None:
         st = nas.abschliessen(st, am_cursor)
+        if br_lauf is not None and am_cursor["woertlich"]:     # Text gilt wörtlich: nur die Hinweise
+            _t, _n, h_br, k_br = bre.abschliessen(st.intern, br_lauf)
+            st.hinweise += [h for h in h_br if h not in st.hinweise]
+            st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + k_br)) or None
     if ns_an:
         st.cursor = {"an": True, **({"pos": am_cursor["pos"]} if am_cursor and am_cursor["woertlich"] and am_cursor["pos"] is not None else {})}
     return st
@@ -3897,6 +3918,18 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
             intern_neu, gek = b_text, gek + [n for _a, n in b_neu]
         except Exception:   # noqa: BLE001 – die Auswahl ist Zusatz, der Befund gilt immer
             st.birads = {}
+    br_h, br_k = [], []
+    if _LAUF_BRUST.get() is not None and intern_neu.strip():     # kaiscribe-brust-regeln-0101-n1: ein Ergebnispunkt je Läsion, Titel, Hinweise daneben
+        import brust_regeln as bre  # noqa: PLC0415
+        intern_neu, n_w, w_hin = bre.auswahl_im_ergebnis(intern_neu, lauf_b.klicks if lauf_b is not None else [], (st.birads or {}).get("zeilen") or [])
+        intern_neu, n_br, br_h, br_k = bre.abschliessen(intern_neu, _LAUF_BRUST.get(), [(z["anker"]["satz"], z["satz"]) for z in (st.birads or {}).get("zeilen") or []])
+        gek, br_h, br_k = gek + n_w + n_br, br_h + w_hin, br_k + w_hin
+        st.rot = [r for r in st.rot if not r.strip().startswith("⚠") or r.strip() in intern_neu]
+    if intern_neu.strip() and funktion_an("brust_regeln", kuerzel):     # Georg 01.01.2027: Empfehlungen nur im Ergebnis, alle Untersuchungen
+        import brust_regeln as bre  # noqa: PLC0415
+        intern_neu, n_br = bre.empfehlungen_ins_ergebnis(intern_neu, [x for s in D if s.herkunft not in _VORSCHLAG for x in (s.text, _um(s.text, um))],
+                                                          _LAUF_BRUST.get() is not None)
+        gek = gek + n_br
     if _LAUF_RHO.get() is not None:            # kaiscribe-rho-immer-automatisch-n1: ganz am Ende, einmal
         intern_neu = _LAUF_RHO.get().anwenden(intern_neu, "\n".join(s.text for s in D if s.herkunft not in _VORSCHLAG))
     st.intern = intern_neu
@@ -3905,6 +3938,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     # RH43 (Georg 18.12.2026): rg → Ergebnis je Untersuchung (Schalter ergebnis_je_untersuchung), sonst Variante (b)
     st.text = br.ergebnis_nummerieren(ng.ergebnis_anzeige(intern_neu, kuerzel))
     st.text = mammo_anzeige(st.text, kuerzel) if mk_an else st.text       # „Vorbefund vom … übernommen“ nur innen
+    if _LAUF_BRUST.get() is not None:
+        st.text = re.sub(r"(?m)^(## Befund)\n\n+(?=[^#\s])", r"\1\n", st.text)       # erster Absatz gestrichen: keine Leerzeile stehen lassen
     if st.birads:
         st.birads["zeilen"] = ba.lage(st.birads["zeilen"], st.text)
     st.hinweise = (list(lv.hinweise) if lv is not None else []) + list(st.hinweise_beschreibung) + nd_h
@@ -3925,6 +3960,9 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if br_fehlt:                               # Georg 01.01.2027: nie ein übernommener Wert neben einem Herd, nie einer als Vorschlag
         st.hinweise += [BIRADS_FEHLT] if BIRADS_FEHLT not in st.hinweise else []
         st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + [BIRADS_FEHLT]))
+    if br_h:
+        st.hinweise += [h for h in br_h if h not in st.hinweise]
+        st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + br_k)) or None
     nh = ng.nbf_hinweise(cas)           # kaiscribe-nachbefund-n1: „… bereits befundet am …“ bleibt in der Leiste
     if nh:
         st.hinweise = nh + [h for h in st.hinweise if h not in nh]

@@ -76,6 +76,7 @@ with tempfile.TemporaryDirectory() as td:
     for name, sid in BRUST.items():
         exe = S.exe_ist(fa, dict(copy.deepcopy(SOLL[sid]), kuerzel="rg", art=None, diktat="", ereignisse=[]))["text"]
         exe = fa.mammo_anzeige(exe, "rg")      # mammo-befundkonstanz-n1: in der Übung (rg) ohne die Zeile „Vorbefund vom … übernommen“
+        exe = fa.brust_geruest(exe, SOLL[sid]["leistungen"], "rg")      # kaiscribe-brust-regeln-0101-n1: Titelzusatz der Sitzung
         for arzt in ("rg", "kp", "yy"):
             fid = f"{name}/{arzt}"
             g, st = vor[ids[fid]]["rg"], nb(fid)

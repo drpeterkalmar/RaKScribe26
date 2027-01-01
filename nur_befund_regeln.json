@@ -101,6 +101,15 @@
    "ereignis": "seite_wechseln"
   },
   {
+   "zeichen": "U✕",
+   "name": "Ultraschall weg",
+   "wirkung": "Mammographie: Absatz Sonographie und Mammasonographie im Titel entfernen (mit ↶ zurückholbar)",
+   "sprache": "„Sonographie streichen“ / „Die Sonographie bitte rauslöschen“",
+   "taste": "–",
+   "ereignis": "sono_weg",
+   "schalter": "brust_regeln"
+  },
+  {
    "zeichen": "↶",
    "name": "Rückgängig",
    "wirkung": "letzten Schritt (Satz, Korrektur, Befehl) zurücknehmen",
@@ -1021,6 +1030,15 @@
  "mammo_geruest": {
   "_doc": "§14 Mammo / Mamma-Sono im Nur-Befund-Gerüst (kaiscribe-besprochenes-bauen-n2, Georg 17.12.2026 Bau-Go „Alles was wir in den letzten Tagen besprochen haben bitte bauen“): Mammo-Auftrag öffnet in der Nur-Befund-Ansicht mit EINEM Abschnitt (Titel Langform aus CAS), unauffälliger Vorbefund (BI-RADS 1/2, Doppelbefundung nach der Zweitlesung) wörtlich bis „ACR … BI-RADS …“ + rote Zeile „⚠ Prüfen: Vorbefund vom … übernommen – bitte prüfen“; kein Vorbefund (keiner, BI-RADS ≥ 3/0/unklar, Brief ≠ Doppelbefundung, auffälliger Vorschlag, Vara ≥ 76) → nur rote Zeile „kein Vorbefund übernommen – Befund bitte diktieren“. Mamma-Sono allein: Normaltext wie jede Sono. Diktat: Sätze ersetzen das passende Feld (Inspektion/Mammographie/Sonographie), BI-RADS/ACR diktiert gilt. Rechnung: normalgeruest.mammo_abschnitt + voruntersuchung.mammo_geruest + nur_befund (EXE ≡ Übung). Schalter je Kürzel (nur mit Nur-Befund-Ansicht): rg an, kp aus (kp behält Kompakt-Mammo 3.35.27). Leere Liste = alter Weg (alte Ansicht für Mammo). kaiscribe-kp-evolution-kompakt-n1: kp bleibt bewusst aus – Peter 16./17.12.: unauffällige Mammo = Vorbefund wörtlich + rote Prüfzeile über kompakt.vorschlag (3.35.27); Diktat danach rechnet die Kompakt-Kette.",
   "kuerzel": [
+   "rg"
+  ]
+ },
+ "brust_regeln": {
+  "_doc": "kaiscribe-brust-regeln-0101-n1 (Georg Riegler 01.01.2027, Übung und Ordi): Mammographie/Mammasonographie – Beschreibung steht im Befund, Wertung („Die Veränderung als suspekt zu werten.“, Grad nur wie diktiert) und Empfehlung nur im Ergebnis beim Punkt der Läsion; dieselbe Läsion aus Mammographie und Sonographie (gleiche Seite, gleicher Ort) ist EIN Punkt, suspekt zuerst, übernommener Text danach; nachdiktierte Größe kommt in den Satz der Läsion; ACR und BIRADS je eigene Zeile unter dem letzten Punkt, nie vorbelegt; Titel „… – Screening“ / „…, kurativ“ aus Diktat oder CAS; Sonographie nur mit Leistung oder Diktat, mit „Die Sonographie bitte streichen“ ganz entfernbar; „Unauffälliger Befund“ ohne Vorbefund = Standardbefund. Für alle Untersuchungen: Empfehlungen stehen nur im Ergebnis. Hinweise stehen neben dem Befund, nie darin. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
    "rg"
   ]
  },

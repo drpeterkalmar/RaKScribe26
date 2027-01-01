@@ -2,7 +2,7 @@
 // Merkmale, Zuordnung und Satz rechnet source_code/birads_auswahl.py der Fassung (Merkmal-Datei nur am Übungsserver, nie im Repo).
 // Hier nur die Anzeige: die Zeile steht im angezeigten Befund unter ihrem Satz, nie im Befundtext (Kopie, Abgabe, Bearbeiten).
 // Test: web_app/birads_auswahl_test.mjs
-export type BrAnker = { satz: string; art: string; seite: string; uhr: string; k: number };
+export type BrAnker = { satz: string; art: string; seite: string; uhr: string; k: number; mod?: string };
 export type BrWert = { id: string; text: string; an: boolean; diktiert: boolean; unter?: string };
 export type BrZeile = {
   id: string; titel: string; satz: string; nr: number; mod: string; hinweis: string; wahl: Record<string, string[]>; anker: BrAnker;

@@ -5627,13 +5627,13 @@ class RaKScribeApp(ctk.CTk):
         self.nb_leer_label.bind("<Button-1>", lambda e: self.result_text.focus_set())
         self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
         self.nb_knoepfe = {}
-        self._nb_schalter_knoepfe = []      # nur mit ganzem Diktat sichtbar (⟲), je Fall ein-/ausgeblendet
+        self._nb_schalter_knoepfe = []      # nur mit Schalter sichtbar (⟲ ganzes Diktat, U✕ Ultraschall weg), je Fall ein-/ausgeblendet
         for z in _nbs.leiste(alle=True):
             b = ctk.CTkButton(self.nb_leiste, text=z.get("zeichen", "?"), width=38, height=38, corner_radius=8,
                               font=(UI_FONT, 17, "bold"), fg_color="transparent", hover_color=BGC_CARD,
                               text_color=TEXT_PRIMARY, command=lambda e=z.get("ereignis"): self._nb_leiste(e))
             if z.get("schalter"):
-                self._nb_schalter_knoepfe.append(b)
+                self._nb_schalter_knoepfe.append((z.get("ereignis"), b))
             else:
                 b.pack(padx=4, pady=(6, 0))
             _Tipp(b, _nbs.tooltip(z))
@@ -5978,11 +5978,12 @@ class RaKScribeApp(ctk.CTk):
             txt = ganz or txt
             farbe = (RECORDING_RED if z == _js.RECORDING else WARN_AMBER if (offen or eol or z == _js.PAUSED or ganz[:1] in ("⟳", "⚠"))
                      else TEXT_MUTED if txt == _nbs.OHNE_FALL else READY_GREEN)
-            an = bool(s is not None and s.ganz)
-            if an != getattr(self, "_nb_schalter_sichtbar", False):
+            an = {z["ereignis"] for z in _nbs.leiste(s.kuerzel, text=self.result_text.get("1.0", "end-1c")) if z.get("schalter")} if s is not None else set()
+            an = {e for e in an if e != "neu_ordnen" or s.ganz}
+            if an != getattr(self, "_nb_schalter_sichtbar", set()):
                 self._nb_schalter_sichtbar = an
-                for b in self._nb_schalter_knoepfe:
-                    if an:
+                for e, b in self._nb_schalter_knoepfe:
+                    if e in an:
                         b.pack(padx=4, pady=(6, 0), before=self.nb_knoepfe["fertig"])
                     else:
                         b.pack_forget()

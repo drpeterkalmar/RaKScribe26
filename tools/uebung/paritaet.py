@@ -366,6 +366,8 @@ def oeffnen_pruefen(basis, tag, quelle, version, roh, ablage=None, rechner=None,
             if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and hasattr(f, "mammo_anzeige"):
                 # kaiscribe-mammo-befundkonstanz-n1: die Übung (rg) zeigt genau die Zeile „Vorbefund vom … übernommen“ nicht, der Rest ist gleich
                 soll["text"] = f.mammo_anzeige(soll["text"], k)
+            if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and hasattr(f, "brust_geruest"):
+                soll["text"] = f.brust_geruest(soll["text"], leist, k)      # kaiscribe-brust-regeln-0101-n1: Titelzusatz der Sitzung
             if soll["text"].strip() != ist.strip() and soll["ansicht"] != "kompakt" and "rho_auto" in f.namen:
                 # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): die EXE zeigt das Gerüst über die Nur-Befund-Sitzung, dort
                 # kommt der Rho-Schlussbefund von selbst dazu (RaKScribe._nb_anwenden → nur_befund, gleiche Funktion)

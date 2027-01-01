@@ -225,14 +225,20 @@ export type LeistenZeichen = { zeichen: string; name: string; wirkung: string; s
 
 const R = regelnJson as unknown as { kuerzel_standard: string[]; leiste: LeistenZeichen[]; spickzettel_sprache: [string, string][];
   handbuch?: { seiten: { zeilen?: { sagen: string; spick?: string }[] }[][] };
-  vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] }; nachdiktat?: { uebung?: string[] } };
+  vorschau?: { kuerzel?: string[]; muster?: string }; ganzes_diktat?: { uebung?: string[] }; nachdiktat?: { uebung?: string[] };
+  brust_regeln?: { uebung?: string[] } };
 /** Nachdiktat aus der Vidierliste für dieses Kürzel in der Übung? (≡ nachdiktat.an) */
 export const ndAn = (kuerzel: string): boolean => (R.nachdiktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
 /** Ganzes Diktat lesen für dieses Kürzel in der Übung? (≡ ganzes_diktat.an) */
 export const ganzAn = (kuerzel: string): boolean => (R.ganzes_diktat?.uebung || []).includes((kuerzel || '').trim().toLowerCase());
 export const LEISTE: LeistenZeichen[] = R.leiste.filter(z => !z.schalter);
-/** Leiste je Kürzel: Zeichen mit Schalter nur, wo er an ist. */
-export const leisteFuer = (kuerzel: string): LeistenZeichen[] => R.leiste.filter(z => !z.schalter || (z.schalter === 'ganzes_diktat' && ganzAn(kuerzel)));
+/** Mammographie mit Ultraschall im Titel oder als Absatz? (≡ nb_sitzung.sono_im_text) */
+export const sonoImText = (text: string): boolean => /^##.*Mammographie.*Mammasonographie/m.test(text)
+  || (/^##.*Mammographie/m.test(text) && /^Sonographie:/m.test(text));
+/** Leiste je Kürzel: Zeichen mit Schalter nur, wo er an ist; U✕ nur, wenn im Befund (text) bei einer Mammographie ein Ultraschall steht. */
+export const leisteFuer = (kuerzel: string, text?: string): LeistenZeichen[] => R.leiste.filter(z => !z.schalter
+  || (z.schalter === 'ganzes_diktat' && ganzAn(kuerzel))
+  || (z.schalter === 'brust_regeln' && (R.brust_regeln?.uebung || []).includes((kuerzel || '').trim().toLowerCase()) && (text === undefined || sonoImText(text))));
 /** Spickzettel und Handbuch kommen aus derselben Quelle: die Beispiele des Handbuchs (spick) stehen oben, dann alle weiteren Befehle. */
 export const SPICKZETTEL: [string, string][] = [
   ...(R.handbuch?.seiten || []).flat().flatMap(a => a.zeilen || []).filter(z => z.spick).map(z => [`„${z.sagen}“`, z.spick] as [string, string]),
@@ -262,6 +268,7 @@ export function leistenText(ereignis: string, o: { saetze: number; titelAmCursor
     case 'unauffaellig': return o.saetze > 0 ? 'Rest unauffällig.' : 'Alles unauffällig.';
     case 'nicht_durchgefuehrt': return o.titelAmCursor ? `${o.titelAmCursor} nicht durchgeführt.` : null;
     case 'seite_wechseln': return 'Seite wechseln.';
+    case 'sono_weg': return 'Die Sonographie bitte streichen.';            // kaiscribe-brust-regeln-0101-n1
     case 'rueckgaengig': return 'Rückgängig.';
     case 'senf_alle': return 'Vorschlag übernehmen.';   // senf-rahmen-ohne-wort-n1                          // Teil B §8 (ohne ⚠/Trauma/Tumor)
     case 'senf_einarbeiten': return 'Vorschlag einarbeiten.';   // Georg 25.12.2026: wirkt wie diktiert

@@ -48,7 +48,10 @@ check("Kinnmuskulatur nur beim Nerv", z.kennmuskel("Atrophie der Kinnmuskulatur.
 
 # Schutzprobe 1: jeder Satz aller Soll-Fälle, den die Regel anfasst, steht hier mit Grund – neue Treffer machen rot
 ERLAUBT = {"Seite links.", "Den Gelenkerguss weglassen.", "Aortensklerose bitte streichen.", "Den Gelenkerguss bitte entfernen.",
-           "Thorax entferne die teilweise kantenverbindenden Spondylophyten."}   # Streichbefehl mit Region davor: wird ausgeführt
+           "Thorax entferne die teilweise kantenverbindenden Spondylophyten.",   # Streichbefehl mit Region davor: wird ausgeführt
+           # kaiscribe-brust-regeln-0101-n1: Streich- und Ergänzbefehle zu einem Absatz der Brust, werden ausgeführt (test_brust_regeln)
+           "Mammographie beidseits Screening die Sonographie bitte rauslöschen", "Die Sonographie bitte streichen.", "Inspektion und Palpation bitte löschen",
+           "unauffälliger Befund, korrigiere bei der Inspektion und Palpation positive Familienanamnese"}
 faelle = json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]
 n, neu = 0, []
 for f in faelle:

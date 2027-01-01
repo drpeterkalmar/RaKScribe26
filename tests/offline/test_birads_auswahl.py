@@ -111,7 +111,8 @@ def nach(t, *wahl, vorlage=SO, nr=0):
 ALLES = (("form", "wolkig"), ("rand", "weich"), ("lage", "quer"))
 s2 = nach(D1, *ALLES)
 check("C Stichwort-Satz wird richtig gebildet", "Links auf 2 Uhr wolkiger, weich umrandeter, blauer Herd, quer zur Haut liegend, 8 mm." in befund(s2), s2["text"])
-check("C Ergebnis bleibt, wie es war", s2["text"].split("## Ergebnis")[1] == s1["text"].split("## Ergebnis")[1])
+# kaiscribe-brust-regeln-0101-n1 (Georg 01.01.2027): das Ergebnis nennt die Läsion mit den gewählten Merkmalen
+check("C Ergebnis geht mit der Auswahl mit", s2["text"].split("## Ergebnis")[1].strip() == "Links auf 2 Uhr wolkiger, weich umrandeter, blauer Herd, quer zur Haut liegend, 8 mm.", s2["text"])
 z2 = zeilen(s2)[0]
 check("C Gewähltes und Diktiertes markiert", an(z2) == {"form": ["wolkig"], "rand": ["weich"], "farbe": ["blau"], "lage": ["quer"]} and z2["id"] == z1[0]["id"], z2)
 check("C jede Rücknahme → Text wie diktiert", rechne([D1] + [klick(z1[0], *w) for w in ALLES] + [klick(z2, *w, an=False) for w in ALLES])["text"] == s1["text"])
@@ -191,8 +192,8 @@ for name, vl in (("Mammasonographie", SO), ("Mammographie + Sono", BEIDE)):
           and "Herdlesion" not in r19["text"] and len(z19) == 1 and z19[0]["mod"] == "sono" and an(z19[0]) == {"verlauf": ["neu"]}, (r19["text"], z19))
     kv = [klick(z19[0], "verlauf", "progredient")]
     g19 = rechne([RH19] + kv, vl, kat=KATV)
-    check(f"F RH19 {name}: Verlauf angetippt ersetzt, ohne Datum, Ergebnis bleibt", "rößenprogrediente Herdläsion mit 12 mm x 5 mm" in befund(g19) and "neu aufgetreten" not in befund(g19).lower()
-          and not re.search(r"\d\d\.\d\d\.\d{4}", g19["text"]) and g19["text"].split("## Ergebnis")[1:] == r19["text"].split("## Ergebnis")[1:], g19["text"])
+    check(f"F RH19 {name}: Verlauf angetippt ersetzt, ohne Datum, Ergebnis geht mit", "rößenprogrediente Herdläsion mit 12 mm x 5 mm" in befund(g19) and "neu aufgetreten" not in befund(g19).lower()
+          and not re.search(r"\d\d\.\d\d\.\d{4}", g19["text"]) and g19["text"].split("## Ergebnis")[1:] == [x.replace("Neu aufgetretene", "Größenprogrediente") for x in r19["text"].split("## Ergebnis")[1:]], g19["text"])
     check(f"F RH19 {name}: Rücknahme wörtlich", rechne([RH19] + kv + [klick(zeilen(g19)[0], "verlauf", "progredient", an=False)], vl, kat=KATV)["text"] == r19["text"])
     check(f"F RH19 {name}: ohne Klick Befund wie ohne Menü", r19["text"] == rechne([RH19], vl, kat=None)["text"])
 f1 = rechne([RH19, klick(zeilen(rechne([RH19], kat=KATV))[0], "form", "wolkig")], kat=KATV)

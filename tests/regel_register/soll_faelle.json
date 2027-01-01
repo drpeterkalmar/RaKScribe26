@@ -79430,11 +79430,11 @@
     "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 07.12.2022 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\nErgebnis:\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle bei unverändertem klinischem Befund nach den Vorgaben des österreichischen Brustkrebsfrüherkennungsprogrammes in zwei Jahren empfehlenswert.\n\nIhr Befund ist unauffällig. Your findings are normal.\n\nErstbefunder:\t\tZweitbefunder:\nDr. Erst Befunder\t\tDr. Zweit Befunder"
    },
    "ereignisse": [],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen.\n\n## Ergebnis\nMastopathie mit insuspekten Verkalkungen.\nACR: B\nBIRADS: 2",
    "uebung": "rg",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_geaendert": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MO-FREMDER-FALL-DIKTAT",
@@ -79475,11 +79475,11 @@
      "text": "Links bei 2 Uhr neue Zyste 4 mm."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen. Links bei 2 Uhr neue Zyste 4 mm.\n\n## Ergebnis\n1. Mastopathie mit insuspekten Verkalkungen.\n2. Links bei 2 Uhr neue Zyste 4 mm.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig, Axillen frei.\n\nMammographie: Verglichen zur Voruntersuchung vom 05.12.2024 beidseits unverändert vereinzelte insuspekte Verkalkungen. Involutiver Drüsenkörper. Cutis und Subcutis unauffällig.\n\nSonographie: Keine suspekten mammären oder axillären Veränderungen. Links bei 2 Uhr neue Zyste 4 mm.\n\n## Ergebnis\n1. Mastopathie mit insuspekten Verkalkungen.\n2. Links bei 2 Uhr neue Zyste 4 mm.\nACR: B\nBIRADS: 2",
    "uebung": "rg",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_geaendert": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MO-FREMDER-FALL-OHNE-VB",
@@ -79505,10 +79505,11 @@
    ],
    "vorbefund": null,
    "ereignisse": [],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren",
    "uebung": "rg",
    "soll_ziel": null,
-   "soll_fertig": false
+   "soll_fertig": false,
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MO-FREMDER-FALL-SONO",
@@ -79582,12 +79583,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-ZWEIMAL-GETRENNT",
@@ -79633,12 +79635,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-OHNE-SONO",
@@ -79674,12 +79677,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-ALTER-VERGLEICH",
@@ -79721,12 +79725,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-EIGENES-DATUM",
@@ -79768,13 +79773,14 @@
      "text": "Im Vergleich zur Voruntersuchung vom 1.2.2023 Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 01.02.2023 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 01.02.2023 Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024",
-    "Diktiertes Vergleichsdatum 01.02.2023, Vorbefund vom 03.05.2024"
-   ]
+    "Diktiertes Vergleichsdatum 01.02.2023, Vorbefund vom 03.05.2024 – bitte prüfen"
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-KEIN-DATUM",
@@ -79816,12 +79822,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz. Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-HERD-DAZU",
@@ -79867,13 +79874,14 @@
      "text": "Mammographie: Links oben außen neuer Herdbefund mit 6 mm. BI-RADS 2."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Cutis und Subcutis blande. Links oben außen neuer Herdbefund mit 6 mm.\n\n## Ergebnis\nLinks oben außen neuer Herdbefund mit 6 mm.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 03.05.2024 Befundkonstanz. Cutis und Subcutis blande. Links oben außen neuer Herdbefund mit 6 mm.\n\n## Ergebnis\nLinks oben außen neuer Herdbefund mit 6 mm.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
+    "Sonographie bitte diktieren",
     "Text stammt vom Vorbefund vom 03.05.2024"
    ],
-   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-OHNE-VERGLEICH",
@@ -79910,12 +79918,13 @@
     "text": "Mammographie beidseits – Screening\n\nInspektion und Palpation: Unauffällig.\n\nMammographie: Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\nErgebnis:\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2\n\nVerlaufskontrolle in zwei Jahren empfehlenswert."
    },
    "ereignisse": [],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Kein suspekter Herdbefund. Cutis und Subcutis blande.\n\nSonographie: Keine suspekte Läsion.\n\n## Ergebnis\nUnauffällige Mammae beidseits.\nACR: B\nBIRADS: 2",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 03.05.2024"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-BIRADS-3",
@@ -79957,12 +79966,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorbefund vom 03.05.2024 mit BI-RADS 3) – Befund bitte diktieren\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz.",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorbefund vom 03.05.2024 mit BI-RADS 3) – Befund bitte diktieren\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz.",
    "soll_ziel": null,
    "soll_fertig": false,
    "nicht_hinweise": [
     "Text stammt"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-VORSCHLAG-AUFFAELLIG",
@@ -80012,12 +80022,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorschlag auffällig) – Befund bitte diktieren\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz.",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (Vorschlag auffällig) – Befund bitte diktieren\nMammographie: Im Vergleich zur Voruntersuchung Befundkonstanz.",
    "soll_ziel": null,
    "soll_fertig": false,
    "nicht_hinweise": [
     "Text stammt"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MK-OHNE-VORBEFUND",
@@ -80049,12 +80060,13 @@
      "text": "Im Vergleich zur Voruntersuchung Befundkonstanz."
     }
    ],
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren\n⚠ Prüfen: Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\n⚠ Prüfen: kein Vorbefund übernommen (kein Vorbefund vorhanden) – Befund bitte diktieren\n⚠ Prüfen: Keine Voruntersuchung vorhanden – „unverändert“ nicht übernommen",
    "soll_ziel": null,
    "soll_fertig": false,
    "nicht_hinweise": [
     "Text stammt"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "ND-OEFFNEN",
@@ -84206,10 +84218,10 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nSonographie: Neu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nSonographie: Neu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 12 mm x 5 mm im oberen äußeren Quadranten rechts.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_geaendert": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "BA-HOERFEHLER-HERDEL",
@@ -85224,10 +85236,11 @@
     "hoerfehler": []
    },
    "uebung": "rg",
-   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Ergänzend MRT empfohlen. Unauffällige Weichteile.\n\n## Ergebnis\nMäßige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).",
+   "soll": "## Kniegelenk links in 2 Ebenen\n\n## Befund\nPatella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Mäßiggradige Gelenksspaltverschmälerung mit mäßigen Osteophyten und subchondraler Sklerosierung. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Mäßige Gonarthrose links (Arthrose Grad 3 nach Kellgren & Lawrence).\n2. Ergänzend MRT empfohlen.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_hinweise": []
+   "soll_hinweise": [],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Empfehlungen stehen nur im Ergebnis"
   },
   {
    "id": "ZD-ANGABE",
@@ -85972,13 +85985,14 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "BI-RADS bitte diktieren",
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-FREMDER-FALL-2",
@@ -86023,13 +86037,14 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "BI-RADS bitte diktieren",
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-HERD-RECHTS-3",
@@ -86074,13 +86089,14 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Solider Herd rechts bei 9 Uhr, 7 mm.\n\n## Ergebnis\nSolider Herd rechts bei 9 Uhr, 7 mm.\nACR: B",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Solider Herd rechts bei 9 Uhr, 7 mm.\n\n## Ergebnis\nSolider Herd rechts bei 9 Uhr, 7 mm.\nACR: B",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "BI-RADS bitte diktieren",
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-BIRADS-DIKTIERT-4",
@@ -86129,12 +86145,14 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: BI-RADS 4 diktiert – übernommene Teile des Vorbefunds bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B\nBIRADS: 4",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Verkalkungen.\n\nSonographie: Axillen beidseits frei. Neu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\n\n## Ergebnis\nNeu aufgetretene Herdläsion mit 9 mm x 4 mm im unteren inneren Quadranten rechts.\nACR: B\nBIRADS: 4",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
+    "BI-RADS 4 diktiert – übernommene Teile des Vorbefunds bitte prüfen",
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-ZYSTE-5",
@@ -86179,12 +86197,13 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\n⚠ Prüfen: neuer Befund, BI-RADS nicht diktiert (Wert aus dem Vorbefund) – bitte prüfen\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei. Einfache Zyste rechts 8 mm.\n\n## Ergebnis\n1. Unauffälliger Befund.\n2. Einfache Zyste rechts 8 mm.\nACR: B\nBIRADS: 1",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei. Einfache Zyste rechts 8 mm.\n\n## Ergebnis\n1. Unauffälliger Befund.\n2. Einfache Zyste rechts 8 mm.\nACR: B\nBIRADS: 1",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-UNAUFFAELLIG-6",
@@ -86229,12 +86248,13 @@
     "text": "Inspektion und Palpation: Unauffällig.\n\nMammographie: Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\nErgebnis:\nUnauffälliger Befund.\nACR: B\nBI-RADS: 1"
    },
    "uebung": "rg",
-   "soll": "## Mammographie beidseits und Mammasonographie beidseits\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 12.11.2025 unveränderter Befund. Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: B\nBIRADS: 1",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig.\n\nMammographie: Im Vergleich zum 12.11.2025 unveränderter Befund. Mäßig dichtes Drüsenparenchym beidseits. Keine suspekten Herdbefunde oder Verkalkungen.\n\nSonographie: Beidseits keine Auffälligkeiten. Axillen beidseits frei.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: B\nBIRADS: 1",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
     "Text stammt vom Vorbefund vom 12.11.2025"
-   ]
+   ],
+   "soll_geaendert": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   {
    "id": "MH-ORDI-UNVERAENDERT-7",
@@ -88119,6 +88139,1484 @@
    ],
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert.",
    "soll_texte": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert."
+  },
+  {
+   "id": "BR-STANDARD-MIT-SONO-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-STANDARD-OHNE-SONO-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-STANDARD-WERTE-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mammographie und Sonographie unauffällig. ACR B. BIRADS 1"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\nSonographie: Kein Nachweis einer soliden oder zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nUnauffälliger Befund.\nACR: B\nBIRADS: 1",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "BR-STANDARD-EINSEITIG-4",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie rechts",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "rechts",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie rechts, kurativ\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-STANDARD-HERD-5",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund. Herdläsion im oberen äußeren Quadranten rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig. Herdläsion im oberen äußeren Quadranten rechts.\n\nSonographie: Kein Nachweis einer zystischen Herdläsion. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nHerdläsion im oberen äußeren Quadranten rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-STANDARD-ZUSATZ-6",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "unauffälliger Befund, korrigiere bei der Inspektion und Palpation positive Familienanamnese"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen. Positive Familienanamnese.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-STANDARD-MIT-VORBEFUND-7",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Unauffälliger Befund."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk. Unauffälliger Befund.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-SONO-STREICHEN-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-abschnitt-streichen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mammographie beidseits Screening die Sonographie bitte rauslöschen"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-SONO-STREICHEN-KURZ-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-abschnitt-streichen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Ultraschall weg"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-SONO-STREICHEN-ZURUECK-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-abschnitt-streichen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Die Sonographie bitte streichen."
+    },
+    {
+     "art": "diktat",
+     "text": "Rückgängig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-INSPEKTION-STREICHEN-4",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-abschnitt-streichen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Inspektion und Palpation bitte löschen"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-KEIN-BEFEHL-5",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-abschnitt-streichen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie: Kleine Zyste links weg vom Drüsenkörper."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär. Kleine Zyste links weg vom Drüsenkörper.\n\n## Ergebnis\n1. Mastopathie beidseits.\n2. Kleine Zyste links weg vom Drüsenkörper.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-TITEL-SCREENING-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-titel-sono"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-TITEL-KURATIV-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-titel-sono"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mam4",
+     "text": "Mammographie Kontrolle bds.",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits, kurativ\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-OHNE-SONO-LEISTUNG-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-titel-sono"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-SONO-DIKTIERT-4",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-titel-sono"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie Doppelpunkt kleine Zyste im oberen äußeren Quadranten links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste im oberen äußeren Quadranten links.\n\n## Ergebnis\n1. Mastopathie beidseits.\n2. Kleine Zyste im oberen äußeren Quadranten links.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Ultraschall im CAS nicht eingetragen",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-SONO-NICHT-DIKTIERT-5",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-titel-sono"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mammographie Doppelpunkt aufgelockertes Drüsenparenchym beidseits."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nMammographie: Aufgelockertes Drüsenparenchym beidseits.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Ergebnis bitte diktieren",
+    "Sonographie bitte diktieren",
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "id": "BR-EMPFEHLUNG-BRUST-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "empfehlung-nur-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herdläsion im unteren inneren Quadranten links, weitere Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Herdläsion im unteren inneren Quadranten links.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\n1. Mastopathie beidseits.\n2. Herdläsion im unteren inneren Quadranten links. Weitere Abklärung empfohlen.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-EMPFEHLUNG-THORAX-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "empfehlung-nur-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thx",
+     "text": "Thorax in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "",
+     "vorlage": "thorax_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verschattung im linken Unterlappen, Verlaufskontrolle in 3 Wochen empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Befund\nVerschattung im linken Unterlappen.\n\n## Ergebnis\nVerlaufskontrolle in 3 Wochen empfohlen.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "BR-EMPFEHLUNG-ANLASS-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "empfehlung-nur-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thx",
+     "text": "Thorax in 2 Ebenen",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "",
+     "vorlage": "thorax_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verschattung im linken Unterlappen zur Verlaufskontrolle."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Befund\nVerschattung im linken Unterlappen zur Verlaufskontrolle.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "BR-WERTUNG-SUSPEKT-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-wertung-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verglichen zur Voruntersuchung neu aufgetretene lanzettenförmige Verkalkungszone im unteren inneren Quadranten links als suspekt zu werten, weiterführende Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen zur Voruntersuchung vom 12.05.2025 neu aufgetretene lanzettenförmige Verkalkungszone im unteren inneren Quadranten links.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\n1. Verglichen zur Voruntersuchung neu aufgetretene lanzettenförmige Verkalkungszone im unteren inneren Quadranten links. Die Veränderung als suspekt zu werten. Weiterführende Abklärung empfohlen.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-WERTUNG-HOCHSUSPEKT-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-wertung-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene gruppierte Verkalkungen im oberen inneren Quadranten rechts. Als hoch suspekt zu werten. Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Neu aufgetretene gruppierte Verkalkungen im oberen inneren Quadranten rechts.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\n1. Neu aufgetretene gruppierte Verkalkungen im oberen inneren Quadranten rechts. Die Veränderung als hochsuspekt zu werten. Abklärung empfohlen.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-WERTUNG-VERNEINT-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-wertung-ergebnis"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Insuspekte Verkalkungen links. Keine suspekte Herdläsion."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Insuspekte Verkalkungen links. Keine suspekte Herdläsion.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\n## Ergebnis\nMastopathie beidseits.\nACR: B\nBIRADS: 2",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-EINE-LAESION-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-eine-laesion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verglichen zur Voruntersuchung neu aufgetretene spekulierte Herdlesion im unteren inneren Quadranten links. Sonographie Doppelpunkt 7 mm messende echoarme unscharf begrenzte Herdlesion im unteren inneren Quadranten links. Als hoch suspekt zu werten weiterführende bioptische Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Verglichen zur Voruntersuchung vom 12.05.2025 neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten links.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär. 7 mm messende echoarme unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. Verglichen zur Voruntersuchung neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten links, sonographisch echoarm, unscharf begrenzt, 7 mm messend. Die Veränderung als hochsuspekt zu werten. Weiterführende bioptische Abklärung empfohlen.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-ANDERER-ORT-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-eine-laesion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verglichen zur Voruntersuchung neu aufgetretene spekulierte Herdlesion im unteren inneren Quadranten links. Sonographie Doppelpunkt 7 mm messende echoarme unscharf begrenzte Herdlesion im oberen äußeren Quadranten links. Als hoch suspekt zu werten weiterführende bioptische Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Verglichen zur Voruntersuchung vom 12.05.2025 neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten links.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär. 7 mm messende echoarme unscharf begrenzte Herdläsion im oberen äußeren Quadranten links.\n\n## Ergebnis\n1. 7 mm messende echoarme unscharf begrenzte Herdläsion im oberen äußeren Quadranten links. Die Veränderung als hochsuspekt zu werten. Weiterführende bioptische Abklärung empfohlen.\n2. Verglichen zur Voruntersuchung neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten links.\n3. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Mammographie und Sonographie: dieselbe Läsion? Ort nicht gleich angegeben – bitte prüfen",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-ANDERE-SEITE-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-eine-laesion"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "mss",
+     "text": "Sonographie Mamma bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammasonographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verglichen zur Voruntersuchung neu aufgetretene spekulierte Herdlesion im unteren inneren Quadranten rechts. Sonographie Doppelpunkt 7 mm messende echoarme unscharf begrenzte Herdlesion im unteren inneren Quadranten links. Als hoch suspekt zu werten weiterführende bioptische Abklärung empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits und Mammasonographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Verglichen zur Voruntersuchung vom 12.05.2025 neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten rechts.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär. 7 mm messende echoarme unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. 7 mm messende echoarme unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Die Veränderung als hochsuspekt zu werten. Weiterführende bioptische Abklärung empfohlen.\n2. Verglichen zur Voruntersuchung neu aufgetretene spikulierte Herdläsion im unteren inneren Quadranten rechts.\n3. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-MASZ-1",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links."
+    },
+    {
+     "art": "diktat",
+     "text": "mit 14 mm x 9 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Neu aufgetretene unscharf begrenzte 14 x 9 mm große Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. Neu aufgetretene, unscharf begrenzte, 14 x 9 mm große Herdläsion im unteren inneren Quadranten links.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-MASZ-MISST-2",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links."
+    },
+    {
+     "art": "diktat",
+     "text": "Die Läsion misst 14 mm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Neu aufgetretene unscharf begrenzte 14 mm große Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. Neu aufgetretene, unscharf begrenzte, 14 mm große Herdläsion im unteren inneren Quadranten links.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-MASZ-ZWEI-3",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Neu aufgetretene Herdläsion im oberen äußeren Quadranten rechts."
+    },
+    {
+     "art": "diktat",
+     "text": "mit 14 mm x 9 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Neu aufgetretene Herdläsion im oberen äußeren Quadranten rechts. Mit 14 mm x 9 mm.\n\n## Ergebnis\n1. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n2. Neu aufgetretene Herdläsion im oberen äußeren Quadranten rechts.\n3. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Größe „14 x 9 mm“: Läsion nicht eindeutig – bitte prüfen",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-WERTE-LETZTE-ZEILE-4",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links."
+    },
+    {
+     "art": "diktat",
+     "text": "Hoch suspekt zu werten weiterführende bioptische Abklärung empfohlen AC3 BIRADS 4"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Die Veränderung als hochsuspekt zu werten. Weiterführende bioptische Abklärung empfohlen.\n2. Mastopathie beidseits.\nACR: 3\nBIRADS: 4",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS 4 diktiert – übernommene Teile des Vorbefunds bitte prüfen",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "id": "BR-RESISTENZEN-5",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Keine palpablen Resistenzen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B. Keine palpablen Resistenzen.\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Kein suspekter Mikrokalk. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\n1. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n2. Mastopathie beidseits.\nACR: B",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "Text stammt vom Vorbefund vom 12.05.2025"
+   ]
+  },
+  {
+   "basis": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Dichtes Drüsenparenchym beidseits. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\nNeu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.",
+   "id": "BR-FELD-MASZ-6",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "mit 14 mm x 9 mm"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Dichtes Drüsenparenchym beidseits. Neu aufgetretene unscharf begrenzte 14 x 9 mm große Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\nNeu aufgetretene unscharf begrenzte 14 x 9 mm große Herdläsion im unteren inneren Quadranten links.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
+   "basis": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Dichtes Drüsenparenchym beidseits. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\nNeu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.",
+   "id": "BR-FELD-WERTUNG-7",
+   "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
+   "regeln": [
+    "brust-nachdiktat"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hoch suspekt zu werten weiterführende bioptische Abklärung empfohlen AC3 BIRADS 4"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "vorbefund": {
+    "datum": "12.05.2025",
+    "untersuchung": "Mammographie beidseits",
+    "kurz": "mam2",
+    "text": "Inspektion und Palpation: O.B..\n\nMammographie: Aufgelockertes Drüsenparenchym beidseits. Verglichen mit 03.04.2023 ergibt sich keine Änderung. Kein suspekter Mikrokalk.\n\nSonographie: Kleine Zyste rechts. Unauffällige Lymphknoten beidseits axillär.\n\nErgebnis:\nMastopathie beidseits.\nACR: B\nBIRADS: 2"
+   },
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: O.B.\n\nMammographie: Dichtes Drüsenparenchym beidseits. Neu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links.\n\n## Ergebnis\nNeu aufgetretene unscharf begrenzte Herdläsion im unteren inneren Quadranten links. Die Veränderung als hochsuspekt zu werten. Weiterführende bioptische Abklärung empfohlen.\nACR: 3\nBIRADS: 4",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
   }
  ]
 }

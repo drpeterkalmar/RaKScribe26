@@ -288,6 +288,11 @@ class Ks:
                     if kw.get("mammo"):              # kaiscribe-mammo-befundkonstanz-n1: wie /api/nurbefund ohne die Prüfzeile
                         import nur_befund as nbm  # noqa: PLC0415
                         text = nbm.mammo_anzeige(text, k, uebung=True) if hasattr(nbm, "mammo_anzeige") else text
+                        try:                         # kaiscribe-brust-regeln-0101-n1: „… – Screening“ / „…, kurativ“
+                            import brust_regeln as bre  # noqa: PLC0415
+                            text = bre.geruest_abschnitt(text, ctx.leistungen or leist) if nbm.funktion_an("brust_regeln", k, True) else text
+                        except (ImportError, AttributeError):   # ältere Fassung
+                            pass
                     try:                             # kaiscribe-rho-immer-automatisch-n1: Rho-Schlussbefund von selbst
                         import rho_auto as ra  # noqa: PLC0415
                         text = ra.einsetzen(text, ra.score_fuer(fertig, ctx.cas))

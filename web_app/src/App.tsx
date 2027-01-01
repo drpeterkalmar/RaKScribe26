@@ -2653,7 +2653,7 @@ export default function App() {
           <div className={nbSicht ? 'nb-reihe' : 'nb-ohne'}>
           {nbSicht && (
             <nav className="nb-leiste" aria-label="Kurzbefehle">
-              {leisteFuer(ueAngemeldet).map(z => {
+              {leisteFuer(ueAngemeldet, structuredReport).map(z => {
                 const aus = !!z.folgt || (z.ereignis === 'fertig' && !ohneFall && (!structuredReport || nbEolVor))
                   || (z.ereignis !== 'fertig' && status === 'processing');
                 return (

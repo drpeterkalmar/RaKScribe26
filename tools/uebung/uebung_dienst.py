@@ -758,7 +758,8 @@ def _birads_ereignis(e):
         return None
     x = {"art": "birads", "id": kid, "an": bool(e.get("an")), "text": "",
          "anker": {**{k: str(a.get(k) or "")[:n] for k, n in (("satz", 2000), ("art", 20), ("seite", 12), ("uhr", 4))},
-                   "k": a["k"] if type(a.get("k")) is int and 0 <= a["k"] < 50 else 0}}
+                   "k": a["k"] if type(a.get("k")) is int and 0 <= a["k"] < 50 else 0,
+                   **({"mod": a["mod"]} if a.get("mod") in ("mammo", "sono") else {})}}
     if e.get("fest"):
         w = e.get("wahl") if isinstance(e.get("wahl"), dict) else {}
         x.update(fest=True, satz_neu=str(e.get("satz_neu") or "")[:4000], mod=str(e.get("mod") or "")[:8],

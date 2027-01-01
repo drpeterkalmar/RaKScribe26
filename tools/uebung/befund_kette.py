@@ -454,6 +454,20 @@ def _mammo_anzeige(self, text, kuerzel):
 Fassung.mammo_anzeige = _mammo_anzeige
 
 
+def _brust_geruest(self, text, leistungen, kuerzel):
+    """kaiscribe-brust-regeln-0101-n1: Grundgerüst der Brust mit Titelzusatz (Screening/kurativ), wie es die Nur-Befund-Sitzung der
+    EXE beim Öffnen zeigt (nur_befund.fall_rendern → brust_regeln.geruest_abschnitt)."""
+    if not text or "brust_regeln" not in self.namen:
+        return text
+    with self._eingesetzt():
+        import brust_regeln as bre  # noqa: PLC0415
+        import nur_befund as nb  # noqa: PLC0415
+        return bre.geruest_abschnitt(text, leistungen) if kuerzel and nb.funktion_an("brust_regeln", kuerzel, kuerzel) else text
+
+
+Fassung.brust_geruest = _brust_geruest
+
+
 def _nd_fassung(self, ereignisse, leistungen, b, ibl_alle, ibl_liste, vorbefund, kuerzel, basis, ziel, senf, antworten, uebung,
                 texte, alter, geschlecht):
     """kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): bestehender Befund wie die EXE (nb_sitzung.Sitzung mit bestand

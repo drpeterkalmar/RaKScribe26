@@ -1793,7 +1793,7 @@ cn("Gerüst beim Öffnen sichtbar (Titel, Normaltext, Ergebnis)", tn("offen").st
    and "## Ergebnis" in tn("offen"), tn("offen")[:300])
 # ab 3.35.125 ganzes Diktat in der Ordi für rg: dazu ⟲ Neu ordnen; ohne Schlüssel (hier) rechnet die EXE nach Regeln weiter
 cn("Leiste: ✓ ≡ ⊘ S S✎ ⇄ ↶ ⏎ ⚠✕ ⟲ (+ ⋯)", sorted(o.get("leiste") or []) == sorted(
-   ["neu_ordnen", "unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "senf_einarbeiten", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg"]),
+   ["neu_ordnen", "unauffaellig", "unveraendert", "nicht_durchgefuehrt", "senf_alle", "senf_einarbeiten", "seite_wechseln", "rueckgaengig", "fertig", "pruef_weg", "sono_weg"]),
    str(o.get("leiste")))
 te = tn("eingearbeitet")
 # kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen Diagnose und du beschreibst“): diktierte Diagnose →

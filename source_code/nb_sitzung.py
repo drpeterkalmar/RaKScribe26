@@ -119,7 +119,7 @@ def ganz_schalter(pfad, kuerzel):
 # ───────────── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „Am 7.1. … muss alles ganz gleich sein“) ─────────────
 # Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
 FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
-              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes")
+              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes", "brust_regeln")
 
 
 def funktionen_schalter(pfad, kuerzel):
@@ -480,13 +480,21 @@ def vorschau_an(kuerzel):
 
 
 # ───────────────────────────── Oberfläche (≡ web_app/src/nurBefund.ts) ─────────────────────────────
-def leiste(kuerzel="", alle=False):
-    """Zeichen mit „schalter“ (⟲ Neu ordnen) nur, wo der Schalter in der Ordi an ist (ganzes_diktat.ordi). alle = auch die
-    übrigen (die EXE baut die Leiste vor dem ersten Fall und blendet sie je Fall ein)."""
+def leiste(kuerzel="", alle=False, text=None):
+    """Zeichen mit „schalter“ (⟲ Neu ordnen, U✕ Ultraschall weg) nur, wo der Schalter in der Ordi an ist. alle = auch die
+    übrigen (die EXE baut die Leiste vor dem ersten Fall und blendet sie je Fall ein). text = Befund im Feld: U✕ nur, wenn dort
+    bei einer Mammographie ein Ultraschall steht (≡ nurBefund.ts leisteFuer)."""
     if alle:
         return list(nb.regeln().get("leiste") or [])
-    an = nb.gd is not None and nb.gd.an(kuerzel, uebung=False)
-    return [z for z in nb.regeln().get("leiste") or [] if not z.get("schalter") or an]
+    an = {"ganzes_diktat": nb.gd is not None and nb.gd.an(kuerzel, uebung=False),
+          "brust_regeln": nb.funktion_an("brust_regeln", kuerzel, uebung=False) and (text is None or sono_im_text(text))}
+    return [z for z in nb.regeln().get("leiste") or [] if not z.get("schalter") or an.get(z["schalter"])]
+
+
+def sono_im_text(text):
+    """Mammographie mit Ultraschall im Titel oder als Absatz?"""
+    return bool(re.search(r"^##.*Mammographie.*Mammasonographie", text or "", re.M)
+                or re.search(r"^##.*Mammographie", text or "", re.M) and re.search(r"^Sonographie:", text or "", re.M))
 
 
 def spickzettel(kuerzel=""):
@@ -510,6 +518,7 @@ def leisten_text(ereignis, saetze=0, titel_cursor=""):
     return {"unauffaellig": "Rest unauffällig." if saetze > 0 else "Alles unauffällig.",
             "nicht_durchgefuehrt": f"{titel_cursor} nicht durchgeführt." if titel_cursor else None,
             "seite_wechseln": "Seite wechseln.",
+            "sono_weg": "Die Sonographie bitte streichen.",  # kaiscribe-brust-regeln-0101-n1 (Georg 01.01.2027)
             "rueckgaengig": "Rückgängig.",
             "senf_alle": "Vorschlag übernehmen.",
             "neu_ordnen": "Befund neu ordnen.",             # kaiscribe-ganzes-diktat-n1

@@ -8625,6 +8625,139 @@
      "doch in den Befund"
     ]
    }
+  },
+  {
+   "id": "brust-standardbefund",
+   "titel": "Mammographie/Mammasonographie ohne übernommenen Vorbefund: „Unauffälliger Befund“ schreibt den freigegebenen Normalbefund (Inspektion und Palpation, Mammographie, Sonographie nur bei Ultraschall-Leistung, Ergebnis). Zusätze wie die Familienanamnese kommen in ihren Absatz; ein diktierter Herd verdrängt den widersprechenden Normalsatz. ACR und BI-RADS werden nie vorbelegt, der Hinweis steht neben dem Befund. Einseitig: Seite aus der Leistung, ohne den Satz zur Symmetrie.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def standardbefund("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "brust-abschnitt-streichen",
+   "titel": "„Die Sonographie bitte rauslöschen/streichen/weg“ (auch Inspektion und Palpation, Mammographie) entfernt Überschrift, alle Sätze des Absatzes und die Untersuchung aus dem Titel, auch wenn die Titelansage im selben Satz steht; „Rückgängig“ holt alles zurück. Doppelter Punkt aus dem Vorbefund („O.B..“) wird ein Punkt.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def untersuchung_weg("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "brust-titel-sono",
+   "titel": "Brust-Titel mit Zusatz „– Screening“ oder „, kurativ“ aus Diktat, sonst CAS-Leistung; ohne beides kein Zusatz, Hinweis neben dem Befund. Ohne Ultraschall-Leistung und ohne Diktat kein Absatz Sonographie und kein Ultraschall im Titel, auch nicht aus dem Vorbefund. Diktiert ohne Leistung: bleibt, Hinweis daneben. Leistung ohne Diktat: kein erfundener Text, Hinweis daneben.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def geruest_abschnitt("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "empfehlung-nur-ergebnis",
+   "titel": "Alle Untersuchungen: Empfehlungen („… empfohlen/indiziert“, „Kontrolle in …“) stehen nur im Ergebnis, nie in der Beschreibung, auch als Nebensatz. Sie gehen nie verloren. Ein Anlass („zur Verlaufskontrolle“) ist keine Empfehlung.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def empfehlungen_ins_ergebnis("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "brust-wertung-ergebnis",
+   "titel": "Brust: Die Wertung einer Läsion („als suspekt/hoch suspekt zu werten“) steht nur im Ergebnis als eigener Satz „Die Veränderung als hochsuspekt zu werten.“, Grad nur wie diktiert. Neue verdächtige Läsion = Ergebnis Punkt 1, übernommener BI-RADS-Wert geleert, Hinweis neben dem Befund. Verneintes und Gutartiges bleibt im Befund.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def abschliessen("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "brust-eine-laesion",
+   "titel": "Brust: Dieselbe Läsion aus Mammographie und Sonographie (gleiche Seite, gleicher Quadrant/Uhrzeit) ist EIN Ergebnispunkt mit allen Merkmalen, Wertung und Empfehlung; sonst getrennt mit Hinweis. Hörfehler „spekuliert“ = „spikuliert“. Das Datum der Voruntersuchung steht im neuen Satz, der alte Vergleichssatz „keine Änderung“ fällt weg.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def auswahl_im_ergebnis("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
+  },
+  {
+   "id": "brust-nachdiktat",
+   "titel": "Brust: Nachdiktierte Größe kommt in den Satz der Läsion (Befund und Ergebnis), bei mehreren Läsionen Hinweis statt raten; nachdiktierte Wertung und Empfehlung gehören zum Läsionspunkt. ACR und BI-RADS stehen ohne Nummer je in eigener Zeile unter dem letzten Punkt („AC3“ = „ACR: 3“). „Keine palpablen Resistenzen“ steht unter Inspektion und Palpation.",
+   "quelle": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter brust_regeln (Übung rg, Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/brust_regeln.py": [
+     "def _rechnen("
+    ],
+    "nur_befund_regeln.json": [
+     "\"brust_regeln\""
+    ],
+    "tests/offline/test_brust_regeln.py": [
+     "ALLES GRÜN"
+    ]
+   }
   }
  ],
  "verworfen": [

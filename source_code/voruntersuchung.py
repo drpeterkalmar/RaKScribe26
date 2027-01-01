@@ -701,6 +701,12 @@ def _m_normal_punkt(p):
     return bool(re.match(r"^\s*unauffällige[rs]?\s+(?:befund|mammo\w*|sono\w*)\b", rest, re.I)) and not _m_relevant(rest)
 
 
+def _brust_regeln():
+    """kaiscribe-brust-regeln-0101-n1 (Georg Riegler 01.01.2027): der neue Befund ist Punkt 1, der übernommene Text bleibt danach stehen."""
+    import nur_befund as nb      # noqa: PLC0415
+    return nb._LAUF_BRUST.get() is not None
+
+
 def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
     """Mammo-Abschnitt (intern, ## Titel/## Befund/## Ergebnis) + diktierte Sätze [(text, nur_ergebnis)] → (Abschnitt,
     [diktierte Stücke im Text], [rote Prüfzeilen]). Ohne KI, deterministisch."""
@@ -799,7 +805,7 @@ def mammo_live(abschnitt, saetze, leistungen=None, definition=None):
     rot = []
     if erg_diktat:
         punkte = erg_diktat
-    elif hat_vb and d_birads and d_birads != vb_birads:
+    elif hat_vb and d_birads and d_birads != vb_birads and not (neue_punkte and _brust_regeln()):
         punkte = neue_punkte
         if not punkte:
             rot.append(MAMMO_PRUEF_ERGEBNIS)
