@@ -205,7 +205,7 @@ export class UebungDienst {
     this.token = j.token; this.kuerzel = j.kuerzel; this.variante = j.variante; this.sttRestS = j.stt_rest_s;
     return j;
   }
-  tage() { return this.rufen<{ tage: string[]; stt_rest_s: number }>('/api/tage'); }
+  tage() { return this.rufen<{ tage: string[]; stt_rest_s: number; info?: TageInfo }>('/api/tage'); }
   faelle(tag: string) { return this.rufen<{ faelle: UebungFallKurz[]; variante: string }>(`/api/faelle?tag=${tag}`); }
   fall(tag: string, id: string) { return this.rufen<{ fall: UebungFall }>(`/api/fall?tag=${tag}&id=${encodeURIComponent(id)}`); }
   async stt(sekunden: number) {
@@ -301,6 +301,17 @@ export const ansichtText = (f: UebungFall | null | undefined): string =>
 /** Uhrzeit in ms (eigene Funktion: Aufnahmedauer für den Übungs-Deckel). */
 export const jetztMs = (): number => Date.now();
 
+/** kaiscribe-startansicht-n1 (Georg 01.01.2027): Hinweis im leeren Befundfeld, bevor ein Fall offen ist (≡ nb_sitzung.OHNE_FALL). */
+export const OHNE_FALL = 'Bitte Fall wählen';
+/** Von Hand gewählter Übungstag (nur diese Registerkarte) – bleibt beim Versionswechsel. */
+export const UEBUNG_TAG_SPEICHER = 'uebung_tag';
+/** Zahlen je Übungstag (/api/tage): Fälle gesamt und je damals diktierendem Arzt. */
+export type TageInfo = Record<string, Record<string, unknown> | undefined>;
+/** Tag beim Anmelden: von Hand gewählt (falls noch da), sonst der jüngste mit Fällen dieses Kürzels, sonst der erste der Liste. */
+export function startTag(tage: string[], info: TageInfo | undefined, kuerzel: string, gewaehlt: string | null = null): string | undefined {
+  if (gewaehlt && tage.includes(gewaehlt)) return gewaehlt;
+  return tage.filter(t => Number(info?.[t]?.[kuerzel]) > 0).sort().pop() ?? tage[0];
+}
 export const tagAnzeige = (t: string) => (/^\d{8}$/.test(t) ? `${t.slice(6, 8)}.${t.slice(4, 6)}.${t.slice(0, 4)}` : t);
 
 // ───────────────────────────── Korrigieren (kaiscribe-uebung-n2) ─────────────────────────────

@@ -2139,6 +2139,8 @@ class RaKScribeApp(ctk.CTk):
                     self._nb_alte_ansicht("Selbsttest")
                 elif art == "nb_wieder_an":
                     self._nb_wieder_an()
+                elif art == "nb_ohne_patient":    # kaiscribe-startansicht-n1: ⋯ → Diktieren ohne Patient
+                    self._nb_ohne_patient()
                 elif art == "nb_ziel":
                     self._nb_ziel_umschalten()
                 elif art == "nb_diktat":
@@ -2419,6 +2421,8 @@ class RaKScribeApp(ctk.CTk):
         if self._job.vorschau("text") is None:
             self._kurzhinweis("Audio laden: erst Aufnahme bzw. Verarbeitung abwarten")
             return
+        if self._nb_ohne_fall_gemeldet():     # kaiscribe-startansicht-n1
+            return
         if self._maske_aktiv():
             self._kurzhinweis("Mammo-Maske offen: Audio laden geht im freien Diktat (F4 bzw. Command)", 6000)
             return
@@ -2523,6 +2527,7 @@ class RaKScribeApp(ctk.CTk):
                         if stripped.startswith("⚠"):
                             tb.tag_add(KP_PRUEF_TAG, f"{ln}.0", f"{ln}.end")
                 self._kp_senf_markieren()
+                self._nb_leer_zeigen()
                 tb.edit_modified(False)
             except Exception:
                 pass
@@ -2852,6 +2857,8 @@ class RaKScribeApp(ctk.CTk):
         """Aufnahme starten bzw. beenden — F10 (ereignis "toggle") und SpeechMike (record/ins) über DENSELBEN Weg.
         v3.8.0: basis = bisheriges Diktat (SpeechMike-Nachdiktat, F10: immer leer), kontrolle = Ergebnis nur anzeigen
         und NICHT einfügen (SpeechMike-INS; F10: False = wie bisher kopieren + einfügen)."""
+        if aktion == "start" and self._nb_ohne_fall_gemeldet():   # kaiscribe-startansicht-n1
+            return
         if aktion == "start" and not keys_ready():
             self.refresh_key_state()
             return
@@ -4001,6 +4008,8 @@ class RaKScribeApp(ctk.CTk):
         (Fehlhör-Liste → Bausteine → Regionen → Bypass/Gemini), immer strukturiert — auch wenn „Nur Text“ an ist."""
         if self._maske_aktiv():                # v3.15.0: mit Mammo-Maske = INS (Befund aus den Feldern)
             return self._maske_ins()
+        if self._nb_ohne_fall_gemeldet():     # kaiscribe-startansicht-n1
+            return "break"
         text = self.transcript_text.get("1.0", "end-1c").strip()
         if not text:
             if kontrolle:  # v3.8.0 SpeechMike-INS ohne Diktat: Hinweis statt Dialog
@@ -4415,6 +4424,8 @@ class RaKScribeApp(ctk.CTk):
             return None
         if getattr(self, "_cas", None) is not None:
             return self._cas_senden()
+        if not self.result_text.get("1.0", "end-1c").strip() and self._nb_ohne_fall_gemeldet():   # kaiscribe-startansicht-n1
+            return
         if wav_modus():   # v3.16.0: unbeaufsichtigt nie in ein fremdes Fenster einfügen
             log("[WAV] EOL ohne CAS-Auftrag – nichts weitergeschickt.")
             self._kurzhinweis("WAV-Modus: EOL nur mit CAS-Auftrag")
@@ -5555,6 +5566,7 @@ class RaKScribeApp(ctk.CTk):
                 "rot": len(getattr(st, "rot", []) or []), "notizen": list(getattr(st, "notizen", []) or []),
                 "leiste": sorted((getattr(self, "nb_knoepfe", {}) or {}).keys()),
                 "schalter": self._nb_schalter(), "einbau": str(getattr(self, "_einbau", "") or ""),
+                "ohne_fall": self._nb_ohne_fall(), "leer_schild": sichtbar("nb_leer_label"),
                 "druck": self._druck_zustand()}
 
     def _nb_unten_selbsttest_klick(self, text):
@@ -5607,6 +5619,8 @@ class RaKScribeApp(ctk.CTk):
         self.nb_notiz_label = ctk.CTkLabel(rc, text="", font=(UI_FONT, 12, "bold"), text_color=WARN_AMBER, anchor="w",
                                            justify="left")
         self._nb_unten_bauen(rc)
+        self.nb_leer_label = ctk.CTkLabel(self.result_text, text=_nbs.OHNE_FALL, font=(UI_FONT, 20), text_color=TEXT_MUTED)
+        self.nb_leer_label.bind("<Button-1>", lambda e: self.result_text.focus_set())
         self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
         self.nb_knoepfe = {}
         self._nb_schalter_knoepfe = []      # nur mit ganzem Diktat sichtbar (⟲), je Fall ein-/ausgeblendet
@@ -5889,8 +5903,9 @@ class RaKScribeApp(ctk.CTk):
                 for w in (self.nb_kopf, self.nb_leiste, self.nb_notiz_label):
                     w.pack_forget()
                 self._nb_unten_zeigen()
-                self._left_card.grid()
-                rc.grid_configure(column=1, columnspan=1, padx=(8, 0))
+                if not getattr(self, "_kompakt", False):   # kaiscribe-startansicht-n1: rg → kp, Kompakt-Layout steht schon
+                    self._left_card.grid()
+                    rc.grid_configure(column=1, columnspan=1, padx=(8, 0))
                 self._nb_diktat_zeigen = False
                 tb = self.result_text._textbox
                 for t in ("nb_grau", "nb_diktiert", "nb_gekoppelt", "nb_standard", "nb_rot"):
@@ -5903,6 +5918,7 @@ class RaKScribeApp(ctk.CTk):
             log_exception("[NURBEFUND] Ansicht umschalten")
         log(f"[NURBEFUND] Ansicht: {'Nur Befund' if an else 'alt (Diktat | Befund)'}")
         self._nb_kopf_aktualisieren()
+        self._nb_leer_zeigen()
 
     def _nb_diktat_umschalten(self):
         """Diktatfenster für die Diagnose ein-/ausblenden (Georg: „eigentlich sinnlos“ – standardmäßig aus)."""
@@ -5925,6 +5941,7 @@ class RaKScribeApp(ctk.CTk):
         if not getattr(self, "_nb_widgets", False) or not getattr(self, "_nb_ansicht", False):
             self._nb_unten_zeigen()
             return
+        self._nb_leer_zeigen()
         try:
             z = self._job.zustand
             s = getattr(self, "_nb", None)
@@ -5942,7 +5959,7 @@ class RaKScribeApp(ctk.CTk):
                                              else "🎙 F10 / SpeechMike"))
             eol = bool(s is not None and s.eol.vorgemerkt)
             if s is None:
-                txt = "Alte Ansicht für diesen Fall (kein Gerüst)" if getattr(self, "_cas", None) is not None else ""
+                txt = "Alte Ansicht für diesen Fall (kein Gerüst)" if getattr(self, "_cas", None) is not None else _nbs.OHNE_FALL
             else:
                 txt = _nbs.status_text(z in (_js.RECORDING, _js.PAUSED), z == _js.PAUSED, offen, eol)
             if s is not None and z == _js.RECORDING and not offen and not eol and s.ganz and (s.marke or s.cursor):
@@ -5951,7 +5968,7 @@ class RaKScribeApp(ctk.CTk):
                 and z not in (_js.RECORDING, _js.PROCESSING) else ""
             txt = ganz or txt
             farbe = (RECORDING_RED if z == _js.RECORDING else WARN_AMBER if (offen or eol or z == _js.PAUSED or ganz[:1] in ("⟳", "⚠"))
-                     else READY_GREEN)
+                     else TEXT_MUTED if txt == _nbs.OHNE_FALL else READY_GREEN)
             an = bool(s is not None and s.ganz)
             if an != getattr(self, "_nb_schalter_sichtbar", False):
                 self._nb_schalter_sichtbar = an
@@ -5998,6 +6015,9 @@ class RaKScribeApp(ctk.CTk):
         self._nb_diktat, self._nb_protokolliert = "", False   # rh59-herkunft: Diktat des vorigen Falls nie mitprotokollieren
         an = self._nb_fuer(a)
         self._nb_fall_an = an
+        self._nb_frei = False
+        if an:
+            self._nb_aus_lokal = False
         if not an:
             self._nb_layout(False)
         else:
@@ -6245,6 +6265,69 @@ class RaKScribeApp(ctk.CTk):
         """Auftrag zu Ende (EOL/Abbrechen): Sitzung weg, Ansicht bleibt bis zum nächsten Fall."""
         self._nb, self._nb_warten, self._nb_lauf = None, [], False
         self._nb_kopf_aktualisieren()
+        self.after(0, self._nb_startansicht)   # kaiscribe-startansicht-n1: nach DEXA (alte Ansicht), sobald die Felder leer sind
+
+    # ── kaiscribe-startansicht-n1 (Georg 01.01.2027 „Warum schaut das Fenster am Anfang … eigentlich immer so aus?“): vor dem
+    # ersten Fall und nach EOL ohne nächsten Fall schon die Nur-Befund-Ansicht, leeres Feld „Bitte Fall wählen“ (≡ Übung).
+    # Aufnahme/INS/EOL ohne Fall = nur der Hinweis; Diktieren ohne Patient bleibt über ⋯ (alte Ansicht bis zum nächsten Fall).
+    def _nb_ohne_fall(self):
+        """Nur-Befund-Ansicht ohne CAS-Auftrag? (WAV-Ablauf der Abnahme: nie)"""
+        return bool(getattr(self, "_nb_ansicht", False) and getattr(self, "_nb_widgets", True)
+                    and getattr(self, "_cas", None) is None and not getattr(self, "_kompakt", False) and not wav_modus())
+
+    def _nb_ohne_fall_gemeldet(self):
+        if not self._nb_ohne_fall():
+            return False
+        self._kurzhinweis(_nbs.OHNE_FALL + " (Diktieren ohne Patient: ⋯ links)", 6000)
+        return True
+
+    def _nb_letzter(self):
+        """Kürzel des zuletzt an diesem PC (Windows-Benutzer) diktierenden Arztes."""
+        return str(einstellung_lesen("kp_letzter_benutzer", "") or "").strip().lower()
+
+    def _nb_start(self):
+        """Programmstart (auch minimiert wartend): Ansicht des zuletzt diktierenden Arztes. Der zentrale Schalter liegt auf X:
+        → im Hintergrund lesen, das Fenster wartet nie darauf."""
+        kz = self._nb_letzter()
+        if not kz or wav_modus() or (os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NB_START") != "1"):
+            return
+
+        def lauf():
+            if self._nb_fuer(_types.SimpleNamespace(benutzer=kz)):
+                self.after(0, self._nb_startansicht, True)
+        threading.Thread(target=lauf, daemon=True).start()
+
+    def _nb_startansicht(self, geprueft=False):
+        """Kein Fall offen, nichts läuft, beide Felder leer, Arzt mit Nur Befund → leere Nur-Befund-Ansicht."""
+        if getattr(self, "_nb_ansicht", False) or not getattr(self, "_nb_widgets", True) or getattr(self, "_cas", None) is not None \
+                or getattr(self, "_kompakt", False) or getattr(self, "_nb_frei", False) or getattr(self, "_nb_aus_lokal", False) \
+                or self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING) or any(t.strip() for t in self._beide_felder()):
+            return False
+        if not geprueft and not self._nb_fuer(_types.SimpleNamespace(benutzer=self._nb_letzter())):
+            return False
+        self._nb_layout(True)
+        return True
+
+    def _nb_ohne_patient(self):
+        """⋯ → „Diktieren ohne Patient“: alte Ansicht wie bisher, bis zum nächsten CAS-Fall (nicht gemerkt)."""
+        if not self._nb_ohne_fall():
+            return
+        self._nb_frei = True
+        self._nb_layout(False)
+        self._kurzhinweis("Diktieren ohne Patient: Diktat links, Befund rechts – gilt bis zum nächsten Fall", 8000)
+
+    def _nb_leer_zeigen(self):
+        """„Bitte Fall wählen“ im leeren Befundfeld – eigenes Schild, nie Text im Feld (ginge sonst mit EOL hinaus)."""
+        lbl = getattr(self, "nb_leer_label", None)
+        if lbl is None:
+            return
+        zeigen = self._nb_ohne_fall() and not self.result_text.get("1.0", "end-1c").strip()
+        if zeigen != getattr(self, "_nb_leer_da", False):
+            self._nb_leer_da = zeigen
+            if zeigen:
+                lbl.place(relx=0.5, rely=0.35, anchor="center")
+            else:
+                lbl.place_forget()
 
     # ── Anzeige ──
     def _nb_anwenden(self, st, schritt=True, vorschau=False):
@@ -6475,6 +6558,8 @@ class RaKScribeApp(ctk.CTk):
         if ereignis == "fertig":
             return self.befund_fertig()
         s = self._nb
+        if self._nb_ohne_fall_gemeldet():
+            return None
         if s is None or not self._nb_aktiv():
             self._kurzhinweis("Nur Befund: für diesen Fall nicht aktiv (alte Ansicht)")
             return None
@@ -6820,6 +6905,8 @@ class RaKScribeApp(ctk.CTk):
         if self._druck_an():
             m.add_command(label="Vorschau (Druckansicht) – nur ansehen", command=lambda: self._druck_vorschau("Menü"))
         m.add_separator()
+        if self._nb_ohne_fall():
+            m.add_command(label="Diktieren ohne Patient (bis zum nächsten Fall)", command=self._nb_ohne_patient)
         m.add_command(label="Alte Ansicht (Diktat | Befund wie bisher)", command=lambda: self._nb_alte_ansicht("Menü"))
         try:
             b = self.nb_mehr_btn
@@ -6938,8 +7025,8 @@ class RaKScribeApp(ctk.CTk):
         umschalten – läuft gerade eine Aufnahme, sobald sie zu Ende eingearbeitet ist."""
         a = getattr(self, "_cas", None)
         kz = str(getattr(a, "benutzer", "") or "").strip().lower() if a is not None else ""
-        if not kz and self._nb is not None:
-            kz = self._nb.kuerzel
+        if not kz:                     # kaiscribe-startansicht-n1: auch ohne offenen Fall für den Arzt an diesem PC merken
+            kz = self._nb.kuerzel if self._nb is not None else self._nb_letzter()
         try:
             if kz:
                 _nbs.schalter_schreiben(self._nb_schalter_pfad(), kz, _nbs.AUS, wer=os.environ.get("COMPUTERNAME", ""))
@@ -6962,6 +7049,11 @@ class RaKScribeApp(ctk.CTk):
     def _nb_wieder_an(self):
         """☰ → „Nur-Befund-Ansicht“: Schalter für diesen Arzt wieder an (gilt ab dem nächsten Fall)."""
         a = getattr(self, "_cas", None)
+        if a is None and getattr(self, "_nb_frei", False):   # zurück aus „Diktieren ohne Patient“
+            self._nb_frei = False
+            if not self._nb_startansicht():
+                self._kurzhinweis("Nur-Befund-Ansicht wieder an – gilt ab dem nächsten Fall", 8000)
+            return
         kz = str(getattr(a, "benutzer", "") or einstellung_lesen("kp_letzter_benutzer", "") or "").strip().lower()
         if not kz:
             self._kurzhinweis("Nur-Befund-Ansicht: erst ein CAS-Diktat öffnen")
@@ -6973,6 +7065,7 @@ class RaKScribeApp(ctk.CTk):
         self._nb_aus_lokal = False
         log(f"[NURBEFUND] Nur-Befund-Ansicht für {kz} wieder an (ab dem nächsten Fall)")
         self._kurzhinweis("Nur-Befund-Ansicht wieder an – gilt ab dem nächsten Fall", 8000)
+        self._nb_startansicht()
 
     def _ibl_markieren(self):
         """Auffällige IB-Lab-Zeilen im Befund-Feld hervorheben (nur Anzeige). → Zahl der markierten Stellen."""
@@ -7418,6 +7511,8 @@ class RaKScribeApp(ctk.CTk):
             self._kp_gemerkt().get("") == _kp.KOMPAKT
         if an:
             self._kp_umschalten(True, f"Start, zuletzt {benutzer or '–'}")
+        else:
+            self._nb_start()             # kaiscribe-startansicht-n1
 
     def _kp_ansicht_fuer(self, a):
         """Neuer CAS-Auftrag: Ansicht nach Kürzel (config.ini KOMPAKT bzw. Peters gemerkte Wahl)."""

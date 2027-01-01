@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { geminiNoetig } from './src/llmAnbieter.ts';
-import { uebungBasis, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS } from './src/uebung.ts';
+import { uebungBasis, startTag, OHNE_FALL, sperreEinrichten, UebungDienst, ERLAUBTE_HOSTS, UEBUNG_BALKEN, abschnitte, ausAbschnitten, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS } from './src/uebung.ts';
 
 let fail = 0, n = 0;
 const check = (ok, label, got) => { n++; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', '|', label, ok ? '' : `\n      got ${JSON.stringify(got)?.slice(0, 400)}`); };
@@ -321,6 +321,26 @@ check(ansichtText({ id: 'RH1', ansicht: 'kompakt' }).startsWith('Kompakt') && an
   const lv = await cli.live('20261209', 'RH57', 'Alles unauffällig.');
   check(rufe[0][0].endsWith('/api/live') && JSON.parse(rufe[0][1].body).diktat === 'Alles unauffällig.' && lv.text === 'X',
     'Client: POST /api/live {tag, id, diktat}', rufe.map(r => r[0]));
+}
+
+// ── kaiscribe-startansicht-n1 (Georg 01.01.2027): Tag beim Anmelden, leere Nur-Befund-Ansicht vor dem ersten Fall ──
+{
+  const tage = ['20270101', '20261231', '20261230'];
+  const info = { 20270101: { faelle: 0, rg: 0 }, 20261231: { faelle: 9, kp: 9, rg: 0 }, 20261230: { faelle: 20, kp: 5, rg: 15 } };
+  check(startTag(tage, info, 'rg') === '20261230', 'Starttag: jüngster Tag mit Fällen dieses Arztes', startTag(tage, info, 'rg'));
+  check(startTag(tage, info, 'kp') === '20261231', 'Starttag: je Kürzel');
+  check(startTag([...tage].reverse(), info, 'rg') === '20261230', 'Starttag: Reihenfolge der Liste egal');
+  check(startTag(tage, info, 'rg', '20261231') === '20261231', 'Starttag: von Hand gewählter Tag bleibt');
+  check(startTag(tage, info, 'rg', '20250101') === '20261230', 'Starttag: gewählter Tag nicht mehr da → jüngster mit Fällen');
+  check(startTag(tage, {}, 'rg') === '20270101' && startTag(tage, undefined, 'rg') === '20270101' && startTag([], info, 'rg') === undefined,
+    'Starttag: gar keine Fälle bzw. alter Dienst ohne Zahlen → wie bisher der erste');
+  const app = readFileSync(new URL('./src/App.tsx', import.meta.url), 'utf8');
+  const py = readFileSync(new URL('../source_code/nb_sitzung.py', import.meta.url), 'utf8');
+  check(OHNE_FALL === 'Bitte Fall wählen' && py.includes(`OHNE_FALL = "${OHNE_FALL}"`), 'Hinweis in Übung und Ordi gleich');
+  check(/const nbAn = nbArzt && !!ueFall\?\.geruest_normal;/.test(app) && /const ohneFall = nbArzt && !ueFall;/.test(app)
+    && /const nbSicht = nbAn \|\| ohneFall;/.test(app), 'App: nur die Ansicht gilt ohne Fall, gerechnet wird am offenen Fall');
+  for (const f of ['const startRecording = async', 'const befundFertig = async', 'const nbLeiste ='])
+    check(app.slice(app.indexOf(f), app.indexOf(f) + 140).includes('ohneFallGemeldet()'), `App: ohne Fall nur der Hinweis (${f})`);
 }
 
 console.log(`\n${n - fail}/${n} PASS`);

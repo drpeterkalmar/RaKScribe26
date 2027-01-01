@@ -776,6 +776,123 @@ def nb_aufnahme_lauf(pg, nb_fall, alt_fall, wav_s, tag="", vergleich=""):
     return beleg
 
 
+# ── kaiscribe-startansicht-n1 (Georg 01.01.2027 „Warum schaut das Fenster am Anfang … eigentlich immer so aus?“): schon vor dem
+# ersten Fall die Nur-Befund-Ansicht, leeres Feld „Bitte Fall wählen“, Aufnahme/EOL ohne Fall nur mit Hinweis ──
+OHNE_FALL = "Bitte Fall wählen"
+TAG_LEER, TAG_KP = "20991231", "20991230"          # jüngere Tage ohne Fälle bzw. nur mit kp-Fällen
+
+
+def startansicht_tage(basis, tag):
+    daten = pathlib.Path(basis) / "daten"
+    d = json.loads((daten / tag / "anonym.json").read_text(encoding="utf-8"))
+    for t, faelle in ((TAG_LEER, []), (TAG_KP, [dict(d["faelle"][0], kuerzel="kp")])):
+        (daten / t).mkdir(parents=True)
+        (daten / t / "anonym.json").write_text(json.dumps(dict(d, tag=t, faelle=faelle), ensure_ascii=False), encoding="utf-8")
+
+
+def _start_zustand(pg):
+    return pg.evaluate("""() => { const q = s => document.querySelector(s), v = e => !!e && e.offsetParent !== null;
+      const r = q('.panel-report').getBoundingClientRect(), f = q('.nb-feld').getBoundingClientRect();
+      return { nb: v(q('.nb-status')), leiste: v(q('.nb-leiste')), diktatfenster: v(q('textarea.editor:not(.editor-report)')),
+        feld: q('.nb-feld').innerText.trim(), meldung: (q('.nb-meldung') || {}).innerText || '', nimmt_auf: !!q('.is-recording'),
+        tag: (q("select[aria-label='Übungstag']") || {}).value, fall: !!q('.uebung-karte'),
+        lage: [r.x, r.y, r.width, f.x, f.y].map(Math.round), breit: [document.documentElement.scrollWidth, window.innerWidth] }; }""")
+
+
+def _start_ok(z):
+    return z["nb"] and z["leiste"] and not z["diktatfenster"] and z["feld"] == OHNE_FALL and not z["fall"] and not z["nimmt_auf"]
+
+
+def startansicht_lauf(pg, tag, nb_fall, alt_fall):
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    time.sleep(0.5)
+    z = _start_zustand(pg)
+    check("A1 Anmelden: jüngster Tag mit eigenen Fällen (nicht der leere, nicht der nur mit kp-Fällen)", z["tag"] == tag, z["tag"])
+    check("A2 Anmelden ohne Fall: Nur-Befund-Ansicht, „Bitte Fall wählen“, kein Diktatfenster", _start_ok(z), z)
+    pg.screenshot(path=str(SHOTS / "startansicht_anmelden.png"), full_page=True)
+    lage = z["lage"]
+    for name, tun in (("F10", lambda: pg.keyboard.press("F10")), ("Aufnahme-Knopf", lambda: pg.click(".nb-aufnahme")),
+                      ("SpeechMike Record", lambda: pg.evaluate("() => window.__smDruck('RECORD')")),
+                      ("SpeechMike EOL", lambda: pg.evaluate("() => window.__smDruck('EOL')")),
+                      ("F12", lambda: pg.keyboard.press("F12")), ("Abgeben", lambda: pg.click("button:has-text('Abgeben')"))):
+        pg.keyboard.press("F9")                       # alte Meldung weg („Bereit“)
+        time.sleep(0.3)
+        vor = _start_zustand(pg)["meldung"]
+        tun()
+        time.sleep(1)
+        z = _start_zustand(pg)
+        check(f"A3 ohne Fall {name}: nur der Hinweis, keine Aufnahme, keine Abgabe", vor != OHNE_FALL and z["meldung"] == OHNE_FALL
+              and _start_ok(z) and not pg.locator("text=Abgelegt:").count(), z)
+    pg.click(".nb-knopf[aria-label='Weitere']")
+    pg.click(".nb-menue button:has-text('Diktatfenster zeigen')")
+    auf = _start_zustand(pg)["diktatfenster"]
+    pg.click(".panel-head button:has-text('ausblenden')")
+    check("A4 Menü „Diktatfenster zeigen“ geht auch ohne Fall, wieder zu", auf and _start_ok(_start_zustand(pg)))
+    _fall_oeffnen(pg, nb_fall)
+    _nb_warten(pg)
+    z = _start_zustand(pg)
+    check(f"A5 {nb_fall} öffnen: Gerüst da, nichts springt", z["nb"] and z["fall"] and not z["diktatfenster"] and z["feld"] != OHNE_FALL
+          and z["lage"][:3] == lage[:3] and abs(z["lage"][3] - lage[3]) <= 1, (lage, z))
+    pg.fill(".nb-tippen", "Kleiner Gelenkerguss.")
+    pg.press(".nb-tippen", "Enter")
+    _nb_warten(pg)
+    check(f"A6 {nb_fall}: diktierter Satz eingearbeitet", "elenkerguss" in feld_lesen(pg)[0], feld_lesen(pg)[0])
+    pg.keyboard.press("F12")
+    pg.wait_for_selector(".uebung-korr", timeout=60000)
+    check(f"A7 {nb_fall}: EOL → abgelegt", pg.locator("text=Abgelegt:").count() == 1)
+    pg.click(".uebung-korr .gate-close")
+    pg.select_option("select[aria-label='Übungstag']", TAG_LEER)
+    pg.wait_for_selector("text=Keine Fälle für rg", timeout=10000)
+    z = _start_zustand(pg)
+    check("A8 nach EOL anderer Tag ohne Fälle: wieder die leere Ansicht, kein alter Befund", _start_ok(z) and z["tag"] == TAG_LEER, z)
+    pg.screenshot(path=str(SHOTS / "startansicht_tag_leer.png"), full_page=True)
+    pg.select_option("select[aria-label='Übungstag']", tag)
+    pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+    if alt_fall:
+        _fall_oeffnen(pg, alt_fall)
+        z = _start_zustand(pg)
+        check(f"A9 {alt_fall} ohne Gerüst: öffnet wie bisher (alte Ansicht mit Diktatfenster)", not z["nb"] and z["diktatfenster"] and z["fall"], z)
+        pg.select_option("select[aria-label='Übungstag']", TAG_KP)
+        time.sleep(1.5)
+        check("A10 danach Tageswechsel: leere Nur-Befund-Ansicht", _start_ok(_start_zustand(pg)), _start_zustand(pg))
+        pg.select_option("select[aria-label='Übungstag']", tag)
+        pg.wait_for_selector(".uebung-fall", state="attached", timeout=20000)
+        time.sleep(0.5)
+    gross = pg.viewport_size
+    pg.set_viewport_size({"width": 390, "height": 844})
+    time.sleep(0.5)
+    z = _start_zustand(pg)
+    check("A11 Handy-Breite: „Bitte Fall wählen“, kein seitliches Scrollen", _start_ok(z) and z["breit"][0] <= z["breit"][1] + 1, z)
+    pg.click(".uebung-handyleiste button:has-text('Diktat')")
+    time.sleep(0.5)
+    z = _start_zustand(pg)
+    check("A12 Handy-Knopf Diktat ohne Fall: nur der Hinweis", z["meldung"] == OHNE_FALL and _start_ok(z), z)
+    pg.screenshot(path=str(SHOTS / "startansicht_handy.png"), full_page=True)
+    pg.set_viewport_size(gross)
+    time.sleep(0.5)
+
+
+def startansicht_kp(pg, url, key):
+    """Gegenprobe: kp sieht beim Anmelden dasselbe wie bisher (alte Ansicht, erster Tag der Liste)."""
+    pg.goto(url.replace("&nurbefund=1", ""))
+    pg.locator(".uebung-balken").wait_for(timeout=15000)
+    time.sleep(1)
+    if pg.locator("text=Schlüssel einfügen").count():
+        pg.click("text=Schlüssel einfügen")
+        pg.fill(".paste-area", key)
+        pg.click("text=Übernehmen")
+    pg.wait_for_selector("#ue-titel", timeout=20000)
+    pg.select_option("select[aria-label='Kürzel']", "kp")
+    pg.fill("input[aria-label='Kennwort']", "probe-kp")
+    pg.click("button:has-text('Anmelden')")
+    pg.wait_for_selector("#ue-titel", state="detached", timeout=20000)
+    time.sleep(1.5)
+    z = pg.evaluate("""() => ({ nb: document.querySelectorAll('.nb-status, .nb-leiste').length, leer: document.body.innerText.includes('Bitte Fall wählen'),
+      diktat: document.querySelector('textarea.editor').offsetParent !== null, tag: document.querySelector("select[aria-label='Übungstag']").value })""")
+    check("A13 kp unverändert: Diktatfenster + Befund, kein „Bitte Fall wählen“, erster Tag", z == {"nb": 0, "leer": False, "diktat": True, "tag": TAG_LEER}, z)
+    pg.screenshot(path=str(SHOTS / "startansicht_kp.png"), full_page=True)
+
+
 def oeffnen_lesen(pg, tag, fall, datei):
     """Echte Übung (VM): einen Fall öffnen und das Befundfeld beim Öffnen wörtlich ausgeben (Beleg für Georgs Fälle)."""
     pg.select_option("select[aria-label='Übungstag']", tag)
@@ -877,6 +994,7 @@ def main():
         prog = json.loads((pathlib.Path(td) / "basis" / "daten" / S.SOLL_TAG / "geruest" / "prog.json").read_text(encoding="utf-8"))
         a.alt_fall = a.alt_fall or next(fid for fid, e in sorted(prog["faelle"].items(), key=lambda x: int(x[0][2:]))
                                         if not (e.get("rg") or {}).get("normal"))
+        startansicht_tage(pathlib.Path(td) / "basis", S.SOLL_TAG)
     elif a.soll or a.vorschau:
         srv, url, ids = soll_aufbauen(td)
         url += "&nurbefund=0"     # klassische Soll-Fälle ohne Nur Befund; NB-Fälle danach mit nurbefund=1
@@ -894,7 +1012,7 @@ def main():
     groesse = "handy" if a.handy else "pc"
     herkunft = re.match(r"^(https?://[^/]+)", url).group(1)
     anfragen, fremd = [], []
-    args = ["--mute-audio", "--autoplay-policy=no-user-gesture-required", "--use-angle=metal", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+    args = ["--mute-audio", "--autoplay-policy=no-user-gesture-required", *(["--use-angle=metal"] if sys.platform == "darwin" else []), "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
     if a.resolve:
         h, ip = a.resolve.split("=")
         args.append(f"--host-resolver-rules=MAP {h} {ip}")
@@ -992,9 +1110,13 @@ def main():
             pg.wait_for_selector(".uebung-balken", timeout=20000)
             print("VERSIONSKNOPF_NEU:", pg.locator("#uv-knopf").inner_text())
         if a.nb_aufnahme:
+            if nb_lokal:
+                startansicht_lauf(pg, a.tag, ids["NB-SCHREIB-GELB"], a.alt_fall)
             beleg = nb_aufnahme_lauf(pg, a.nb_fall, a.alt_fall, wav_sekunden(a.live), a.tag, NB_TESTDIKTAT if nb_lokal else "")
             if a.beleg_json:
                 pathlib.Path(a.beleg_json).write_text(json.dumps(beleg, ensure_ascii=False, indent=1), encoding="utf-8")
+            if nb_lokal:
+                startansicht_kp(pg, url, key)
             check("9 keine Anfrage an fremde Ziele", not fremd, fremd[:5])
             if a.version and not a.version_bleibt and vorige["art"]:
                 version_waehlen(vorige["art"].splitlines()[0].lstrip("● ").strip())

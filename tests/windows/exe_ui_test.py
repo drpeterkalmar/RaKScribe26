@@ -775,6 +775,60 @@ def fall_n(state, work, hwnd=None):
     return n
 
 
+def fall_o(state, work, hwnd=None):
+    """kaiscribe-startansicht-n1 (Georg 01.01.2027): Start an einem PC, an dem zuletzt rg diktiert hat – vor dem ersten Fall."""
+    ordner = work / "localappdata" / "RaKScribe"
+    ordner.mkdir(parents=True, exist_ok=True)
+
+    def datei(name, d):
+        tmp = ordner / (name + ".tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, ordner / name)
+
+    def ph(name, warten=0.0):
+        if warten:
+            time.sleep(warten)
+        pathlib.Path(str(state) + ".trigger").write_text(name, encoding="utf-8")
+        return wait_json(state, name, 30)
+
+    def bild(name):
+        try:
+            if hwnd:
+                screenshot(hwnd, OUT / name)
+        except Exception:
+            pass
+
+    o = {"start": ph("cas_status#o0", 3.0)}
+    bild("O_startansicht.png")
+    ph("chirp#" + TESTDIKTAT_N)
+    o["record"] = ph("sm_RECORD#o1")
+    o["eol_leer"] = ph("cas_eol#o1")
+    o["leiste"] = ph("nb_leiste#unauffaellig#o1")
+    o["diktatfenster"] = ph("nb_diktat#o1")
+    o["diktatfenster_zu"] = ph("nb_diktat#o2")
+    aid, nr = "no1", "20270101401"
+    datei("cas_auftrag.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "benutzer": "rg", "bruecke_pid": os.getpid(),
+                               "zeit": time.time(), "zeit_text": "", "testbefund": False})
+    o["auftrag"] = ph("cas_status#o2", 1.5)          # Leistungen noch nicht da: die Ansicht springt nicht
+    datei(f"cas_leistungen_{aid}.json", {"protokoll": 1, "auftrag_id": aid, "nr": nr, "leistungen": [L_KNIE_N], "zeit": time.time()})
+    o["fall"] = ph("cas_status#o3", 2.5)
+    bild("O_fall_offen.png")
+    ph("sm_RECORD#o3a")
+    ph("sm_RECORD#o3b", 2.0)
+    o["diktiert"] = ph("cas_status#o3c", 2.0)
+    ph("cas_eol#o3", 1.0)
+    o["nach_eol"] = ph("cas_status#o4", 4.0)
+    try:
+        o["antwort"] = json.loads((ordner / f"cas_antwort_{aid}.json").read_text(encoding="utf-8"))
+    except Exception:
+        o["antwort"] = {}
+    bild("O_nach_eol.png")
+    o["ohne_patient"] = ph("nb_ohne_patient#1")
+    o["ohne_patient_record"] = ph("sm_RECORD#o5")
+    bild("O_ohne_patient.png")
+    return o
+
+
 def menu_foto(zustand, hwnd):
     """☰-Menü der echten EXE öffnen (Mausklick), Bildschirmbereich fotografieren (O_menu_haekchen.png) und die hellen
     Pixel in der Häkchen-Spalte zählen (weiße Häkchen ≠ schwarz auf dunkel); danach ESC."""
@@ -1118,7 +1172,7 @@ def fall_g():
 
 
 def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False, fake_audio=False, mit_fall_e=False,
-             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False, mit_fall_k=False, mit_fall_n=False):
+             sm_gesperrt=False, mit_fall_f=False, mit_fall_m=False, mit_fall_k=False, mit_fall_n=False, mit_fall_o=False):
     work = pathlib.Path(tempfile.mkdtemp(prefix=f"rks_{case}_"))
     shutil.copy(EXE, work / EXE.name)
     if old_prompt:
@@ -1130,6 +1184,8 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         # beim Start nach %APPDATA%\KaiScribe\kaiscribe-praxis-key.json (alt bleibt) und muss damit entsperrt sein
         (appdata / "RaKScribe").mkdir()
         (appdata / "RaKScribe" / "rakscribe-praxis-key.json").write_text(json.dumps(dummy_key()), encoding="utf-8")
+    if mit_fall_o:      # Profil eines PCs, an dem zuletzt rg diktiert hat (alter Ordner, zieht beim Start mit um)
+        (appdata / "RaKScribe" / "einstellungen.json").write_text(json.dumps({"kp_letzter_benutzer": "rg"}), encoding="utf-8")
     state = work / "selftest.json"
     env = dict(os.environ, APPDATA=str(appdata), LOCALAPPDATA=str(work / "localappdata"), RAKSCRIBE_SELFTEST=str(state),
                RAKSCRIBE_SELFTEST_GEOMETRY="zoomed", RAKSCRIBE_SELFTEST_DEMO="1" if demo else "0",
@@ -1141,6 +1197,8 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
     # kaiscribe-nur-befund-exe-n1: Schalter/Ziel der Nur-Befund-Ansicht nie auf X: (eigene Dateien je Lauf)
     env["KAISCRIBE_NUR_BEFUND_DATEI"] = str(work / "nur_befund.json")
     env["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"] = str(work / "nur_befund_ziel.json")
+    if mit_fall_o:
+        env["KAISCRIBE_NB_START"] = "1"
     if mit_fall_n:                              # erfundener Merkmal-Katalog, nie die echte Datei
         sys.path.insert(0, str(REPO / "tests" / "offline"))
         from katalog_attrappe import KAT
@@ -1182,8 +1240,9 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         mm = fall_m(state, work, hwnd) if mit_fall_m else None
         kk = fall_k(state, work, hwnd) if mit_fall_k else None
         nn = fall_n(state, work, hwnd) if mit_fall_n else None
-        if mit_fall_n and (work / "rakscribe.log").exists():
-            shutil.copy(work / "rakscribe.log", OUT / "N_log.txt")
+        oo = fall_o(state, work, hwnd) if mit_fall_o else None
+        if (mit_fall_n or mit_fall_o) and (work / "rakscribe.log").exists():
+            shutil.copy(work / "rakscribe.log", OUT / ("N_log.txt" if mit_fall_n else "O_log.txt"))
         if e:
             try:
                 screenshot(hwnd, OUT / f"{case}_ende.png")
@@ -1195,7 +1254,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
                   neu.exists() and alt.exists() and neu.read_bytes() == alt.read_bytes(),
                   f"neu={neu.exists()} alt={alt.exists()}")
         return {"state": st, "after_f10": after, "fall_d": d, "sm_gesperrt": sm, "fall_e": e, "fall_f": f, "fall_m": mm,
-                "fall_k": kk, "fall_n": nn,
+                "fall_k": kk, "fall_n": nn, "fall_o": oo,
                 "screenshot": f"{case}.png",
                 "size": size, "t_start": round(t_start, 1)}
     finally:
@@ -1791,6 +1850,42 @@ cn("… nächster Fall öffnet mit Gerüst, nichts vom abgebrochenen Fall", gn("
    and tn("ab_naechster") == tn("ab_geruest") and gn("ab_naechster", "ereignisse") == 0, tn("ab_naechster"))
 cn("… und wird normal diktiert", "Gelenkerguss" in tn("ab_weiter") and gn("ab_weiter", "ereignisse") == 1 and SATZ_N_ERG not in tn("ab_weiter"),
    tn("ab_weiter"))
+
+
+# O (kaiscribe-startansicht-n1): Nur-Befund-Ansicht schon vor dem ersten Fall („Bitte Fall wählen“)
+OO = (run_case("O_startansicht", with_key=True, demo=False, send_f10=False, fake_audio=True, mit_fall_o=True) or {}).get("fall_o") or {}
+
+
+def co(name, ok_, detail=""):
+    check("O_startansicht", name, ok_, detail if isinstance(detail, str) else json.dumps(detail, ensure_ascii=False)[:600])
+
+
+def go(phase):
+    return (OO.get(phase) or {}).get("nur_befund") or {}
+
+
+def leer_ok(z):
+    return (z.get("ohne_fall") is True and z.get("sitzung") is False and z.get("leer_schild") is True and z.get("leiste_sichtbar") is True
+            and z.get("kopf_sichtbar") is True and z.get("diktat_links_sichtbar") is False and z.get("status") == "Bitte Fall wählen")
+
+
+co("Start ohne Fall: Nur-Befund-Ansicht, Diktatfenster aus, „Bitte Fall wählen“, Befundfeld leer", leer_ok(go("start"))
+   and not str((OO.get("start") or {}).get("result_voll") or "").strip(), go("start"))
+for _p, _n in (("record", "SpeechMike Record"), ("eol_leer", "EOL"), ("leiste", "Leiste ✓")):
+    co(f"ohne Fall {_n}: keine Aufnahme, Ansicht bleibt", leer_ok(go(_p)) and not (OO.get(_p) or {}).get("is_recording")
+       and (OO.get(_p) or {}).get("status") == "READY", go(_p))
+co("„Diktat einblenden“ geht auch ohne Fall und wieder zu", go("diktatfenster").get("diktat_links_sichtbar") is True
+   and leer_ok(go("diktatfenster_zu")), go("diktatfenster"))
+co("Auftrag kommt: kein Umbau der Ansicht, Schild weg, sobald der Fall da ist", go("auftrag").get("ansicht") is True
+   and go("auftrag").get("diktat_links_sichtbar") is False and go("fall").get("aktiv") is True and go("fall").get("leer_schild") is False
+   and go("fall").get("diktat_links_sichtbar") is False, go("fall"))
+co("Gerüst → Aufnahme → Pause → EOL wie vorher", str((OO.get("fall") or {}).get("result_voll") or "").startswith("## Kniegelenk rechts")
+   and SATZ_N_ERG in str((OO.get("diktiert") or {}).get("result_voll") or "") and (OO.get("antwort") or {}).get("status") == "fertig",
+   OO.get("antwort") or {})
+co("nach EOL ohne nächsten Fall wieder „Bitte Fall wählen“", leer_ok(go("nach_eol")), go("nach_eol"))
+co("⋯ → Diktieren ohne Patient: alte Ansicht, Aufnahme läuft", go("ohne_patient").get("ansicht") is False
+   and go("ohne_patient").get("diktat_links_sichtbar") is True and go("ohne_patient").get("leer_schild") is False
+   and (OO.get("ohne_patient_record") or {}).get("is_recording") is True, go("ohne_patient"))
 
 
 # H (v3.13.0): Selbsttest endet von selbst (RAKSCRIBE_SELFTEST_ENDE) — für den Ordi-Probelauf am Büro-PC

@@ -63,7 +63,7 @@ import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
 import { nbAktiv, ndAn, ndNachHand, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
-import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
+import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, OHNE_FALL, UEBUNG_TAG_SPEICHER, startTag, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
 import { biradsMitnehmen, biradsKlick, biradsZeile, biradsStelle, biradsPlatz, biradsEinsetzen, type NbBirads } from './biradsAuswahl.ts';
 
@@ -751,8 +751,14 @@ export default function App() {
     }
   };
 
+  // kaiscribe-startansicht-n1: kein Fall offen (Nur Befund) → Aufnahme/Abgabe/Leiste ohne Wirkung, nur der Hinweis
+  const ohneFallGemeldet = (): boolean => {
+    if (ohneFallRef.current) setStatusText(OHNE_FALL);
+    return ohneFallRef.current;
+  };
   // Start Audio Recording — v3.8.0: basis = bisheriges Diktat (SpeechMike-Nachdiktat; F10/Knopf: leer wie bisher)
   const startRecording = async (basis = '') => {
+    if (ohneFallGemeldet()) return;
     try {
       if (!vertexApiKey) {
         hinweis("Fehler: Bitte tragen Sie Ihren Vertex AI API-Key in den Einstellungen ein!", 'Schlüssel fehlt – ⋯ → Schlüssel einfügen');
@@ -783,6 +789,7 @@ export default function App() {
         const d = ueDienstRef.current;
         if (!d?.token || !ueFallRef.current) { setStatusText('Übung: erst anmelden und links einen Fall wählen'); return; }
         const j = await d.stt(0).catch(() => null);
+        if (ohneFallGemeldet()) return;   // Tag in der Zwischenzeit gewechselt
         setUeSttRest(j?.stt_rest_s ?? 0);
         if (!j || j.stt_rest_s <= 0) { setStatusText('Übung: Spracherkennungs-Kontingent für heute aufgebraucht'); return; }
         ueAufnahmeStartRef.current = jetztMs();
@@ -1164,7 +1171,7 @@ export default function App() {
   // Nur-Text-Kette (Fehlhör-Liste → Call 0 → Satz-Bausteine, Peter 11.10. Nachtrag 4). Knopf/Strg+Enter wie bisher.
   const befundAusText = async (kontrolle = false) => {
     if (statusRef.current === 'processing' || statusRef.current === 'recording' || statusRef.current === 'paused'
-      || !keysReadyRef.current) return;
+      || !keysReadyRef.current || ohneFallGemeldet()) return;
     const text = transcript.trim();
     if (!text) {
       setStatusText(kontrolle ? 'Kein Diktat – erst Record drücken' : 'Bitte zuerst den Diktattext links eintippen oder einfügen.');
@@ -1367,9 +1374,15 @@ export default function App() {
   // ── kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): „Nur Befund“ für rg – Befund rechts = nur_befund der Fassung
   // (Übungsdienst /api/nurbefund, wie die EXE, ohne Modell) aus Gerüst + Ereignissen (eingearbeitete Diktat-Abschnitte,
   // Leisten-Klicks, Markierung überdiktiert). Diktatfenster ausgeblendet (für Diagnose einblendbar), INS ohne Funktion.
-  const nbAn = !!UEBUNG_BASIS && !!ueAngemeldet && nbAktiv(ueAngemeldet, typeof window !== 'undefined' ? window.location.href : '')
-    && !!ueFall?.geruest_normal;
+  const nbArzt = !!UEBUNG_BASIS && !!ueAngemeldet && nbAktiv(ueAngemeldet, typeof window !== 'undefined' ? window.location.href : '');
+  const nbAn = nbArzt && !!ueFall?.geruest_normal;
   const nbAnRef = useLatest(nbAn);
+  // kaiscribe-startansicht-n1 (Georg 01.01.2027): ohne offenen Fall dieselbe Ansicht mit leerem Feld „Bitte Fall wählen“ –
+  // nur die ANSICHT (nbSicht); Rechnung, Aufnahme, EOL und Leiste hängen weiter am offenen Fall (nbAn).
+  const ohneFall = nbArzt && !ueFall;
+  const nbSicht = nbAn || ohneFall;
+  const nbArztRef = useLatest(nbArzt);
+  const ohneFallRef = useLatest(ohneFall);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
   const nbNdRef = useRef<NbStand | null>(null);
   const nbRueckTextRef = useRef<string | null>(null);   // mit Strg+Z zurückgeholter Stand (#969)
@@ -1478,7 +1491,10 @@ export default function App() {
       setUeSttRest(j.stt_rest_s);
       const t = await d.tage();
       setUeTage(t.tage);
-      if (t.tage[0]) await uebungTagWaehlen(t.tage[0]);
+      // kaiscribe-startansicht-n1: letzter Tag mit Fällen dieses Arztes; nach dem Versionswechsel der von Hand gewählte Tag
+      const tag = nbAktiv(j.kuerzel, window.location.href)
+        ? startTag(t.tage, t.info, j.kuerzel, wechsel ? sessionStorage.getItem(UEBUNG_TAG_SPEICHER) : null) : t.tage[0];
+      if (tag) await uebungTagWaehlen(tag);
     } catch (err) {
       setUeFehler(fehlermeldung(err));
     }
@@ -1486,6 +1502,13 @@ export default function App() {
   const uebungTagWaehlen = async (tag: string) => {
     const d = ueDienstRef.current;
     if (!d) return;
+    if (nbArztRef.current) {   // kaiscribe-startansicht-n1: kein Fall mehr offen → leeres Feld; laufendes Diktat geht vor
+      if (statusRef.current !== 'ready' || nbOffenRef.current > 0 || nbEolRef.current.vorgemerkt) {
+        setStatusText('Erst die laufende Aufnahme/Verarbeitung beenden'); return;
+      }
+      handleReset(); nbFallStart('', ''); d.bestandSetzen('');
+      setLiveMarken(null); liveLetzterRef.current = null; setUeKorr(null);
+    }
     setUeTag(tag); setUeFall(null); setUeErgebnis(null); setUeLoesung(null);
     try { setUeFaelle((await d.faelle(tag)).faelle); } catch (err) { setUeFehler(fehlermeldung(err)); setUeFaelle([]); }
   };
@@ -1795,6 +1818,7 @@ export default function App() {
   };
   /** Leisten-Klick = derselbe Sprachbefehl (ein Weg für Klick und Sprache). */
   const nbLeiste = (ereignis: string) => {
+    if (ohneFallGemeldet()) return;
     if (ereignis === 'fertig') { nbEol(); return; }
     const ed = reportEditorRef.current;
     const pos = ed ? ed.selectionStart : 0;
@@ -1876,7 +1900,7 @@ export default function App() {
     } catch (err) { d.bestandSetzen(''); setUeFehler(fehlermeldung(err)); setStatusText('Aus der Vidierliste nicht geöffnet – ' + fehlermeldung(err)); }
   };
   const nbZuruecksetzen = () => {   // ⋯ → Reset: Gerüst des Falls, alle Ereignisse weg (Strg+Z = Stand davor)
-    if (!ueFallRef.current) return;
+    if (ohneFallGemeldet() || !ueFallRef.current) return;
     nbGanzAus(); nbGanzStandRef.current = null; nbUngeordnetSetzen(false);
     nbEvRef.current = []; nbBasisRef.current = ''; nbLetzterRef.current = null; nbCursorRef.current = null;
     const d = ueDienstRef.current, f = ueFallRef.current;
@@ -1988,6 +2012,7 @@ export default function App() {
   // Vidierliste“ hinein. Heute: den SICHTBAREN (ggf. geänderten) Befund kopieren und alles leeren — in fremde Fenster
   // einfügen kann der Browser nicht. Ohne fertigen Befund (Aufnahme/Pause/Verarbeitung/leer) wird nichts geschickt.
   const befundFertig = async () => {
+    if (ohneFallGemeldet()) return;
     if (UEBUNG_BASIS && nbAnRef.current) { nbEol(); return; }   // Nur Befund: EOL ggf. vormerken (§3)
     const akt = ergEolAktion();   // ergaenzung-ohne-ins-n1 (Sync: RaKScribe.py _eol_vorbereiten)
     if (akt === 'warten') { ergEolRef.current = true; setStatusText(ERGAENZUNG_EOL); return; }
@@ -2014,6 +2039,7 @@ export default function App() {
       setStatusText(an ? 'Nur Text: an' : 'Nur Text: aus (strukturierter Befund)');
       return;
     }
+    if (e !== 'reset' && ohneFallGemeldet()) return;
     if (e === 'eol') { void befundFertig(); return; }
     if (e === 'ins' && nbAnRef.current) { setStatusText('INS nicht nötig – wird nach jeder Pause automatisch eingearbeitet'); return; }
     const aktion = uiAktion(appZustand, e);
@@ -2341,13 +2367,13 @@ export default function App() {
       </header>
 
       {/* Workspace */}
-      <main className={`workspace ${UEBUNG_BASIS ? 'mit-uebung' : ''} ${nbAn && !nbDiktatZeigen ? 'nb-an' : ''}`} aria-hidden={!keysReady}>
+      <main className={`workspace ${UEBUNG_BASIS ? 'mit-uebung' : ''} ${nbSicht && !nbDiktatZeigen ? 'nb-an' : ''}`} aria-hidden={!keysReady}>
         {UEBUNG_BASIS && (
           <section className="panel uebung-panel" aria-label="Übungsfälle">
             <div className="panel-head">
               <h2>Übung</h2>
               {ueAngemeldet && ueTage.length > 0 && (
-                <select className="mic-select" value={ueTag} onChange={e => void uebungTagWaehlen(e.target.value)} aria-label="Übungstag">
+                <select className="mic-select" value={ueTag} onChange={e => { sessionStorage.setItem(UEBUNG_TAG_SPEICHER, e.target.value); void uebungTagWaehlen(e.target.value); }} aria-label="Übungstag">
                   {ueTage.map(t => <option key={t} value={t}>{tagAnzeige(t)}</option>)}
                 </select>
               )}
@@ -2390,10 +2416,10 @@ export default function App() {
             )}
           </section>
         )}
-        <section className={`panel ${nbAn && !nbDiktatZeigen ? 'nb-versteckt' : ''}`} aria-hidden={nbAn && !nbDiktatZeigen}>
+        <section className={`panel ${nbSicht && !nbDiktatZeigen ? 'nb-versteckt' : ''}`} aria-hidden={nbSicht && !nbDiktatZeigen}>
           <div className="panel-head">
             <h2><Mic size={16} /> Diktat</h2>
-            {nbAn && <button className="btn btn-ghost btn-sm" onClick={() => setNbDiktatZeigen(false)} title="Diktatfenster wieder ausblenden (Nur Befund)">ausblenden</button>}
+            {nbSicht && <button className="btn btn-ghost btn-sm" onClick={() => setNbDiktatZeigen(false)} title="Diktatfenster wieder ausblenden (Nur Befund)">ausblenden</button>}
             {(status === 'recording' || status === 'paused') && (
               <div className="level" aria-label="Pegel">
                 <div className="level-track"><div className="level-bar" ref={levelBarRef} style={{ width: '0%' }} /></div>
@@ -2482,7 +2508,7 @@ export default function App() {
               <button role="tab" aria-selected={reportView === 'text'} className={reportView === 'text' ? 'on' : ''} onClick={() => setReportView('text')} title="Befund mit der Tastatur bearbeiten">Bearbeiten</button>
             </div>
           </div>
-          {nbAn && (
+          {nbSicht && (
             <div className="nb-status" role="status" aria-live="polite">
               {/* kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.): das Diktatfenster ist im NB-Modus aus → Aufnahme-Knopf HIER */}
               {status === 'recording' || status === 'paused' ? (
@@ -2491,7 +2517,7 @@ export default function App() {
                   {status === 'paused' ? <CirclePause size={15} /> : <MicOff size={15} />} {status === 'paused' ? 'Pause – stoppen' : 'Aufnahme läuft – stoppen'} <kbd>F10</kbd>
                 </button>
               ) : (
-                <button onMouseDown={einfuegeZielMerken} onClick={() => void startRecording()} disabled={status === 'processing' || !keysReady || !ueFall}
+                <button onMouseDown={einfuegeZielMerken} onClick={() => void startRecording()} disabled={status === 'processing' || !keysReady}
                   className="btn btn-sm btn-record nb-aufnahme" title="Aufnahme starten – jede Pause/jedes Stopp wird automatisch eingearbeitet (F10, SpeechMike Record)">
                   <Mic size={15} /> Aufnahme starten <kbd>F10</kbd>
                 </button>
@@ -2501,7 +2527,7 @@ export default function App() {
                 : <button className="btn btn-ghost btn-sm nb-sm-verbinden" onClick={() => void smRef.current?.verbinden()}
                     title="SpeechMike mit dem Browser verbinden (einmal erlauben)"><Headset size={14} /> SpeechMike verbinden</button>)}
               <span className={`nb-zustand ${nbOffen > 0 || nbGanzLaeuft || nbEolVor ? 'laeuft' : status === 'recording' ? 'auf' : ''}`}>
-                {nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor,
+                {ohneFall ? 'Kein Fall offen' : nbStatus({ aufnahme: status === 'recording' || status === 'paused', pause: status === 'paused', offen: nbOffen, eolVorgemerkt: nbEolVor,
                   ordnet: nbGanzLaeuft, versuche: nbGanzVersuche, ungeordnet: nbUngeordnet })}
               </span>
               {nbStand?.birads && (   /* kaiscribe-birads-auswahl-n1: jederzeit ein/aus, die Aufnahme läuft weiter */
@@ -2523,11 +2549,11 @@ export default function App() {
               <span className="nb-meldung">{statusText}</span>
             </div>
           )}
-          <div className={nbAn ? 'nb-reihe' : 'nb-ohne'}>
-          {nbAn && (
+          <div className={nbSicht ? 'nb-reihe' : 'nb-ohne'}>
+          {nbSicht && (
             <nav className="nb-leiste" aria-label="Kurzbefehle">
               {leisteFuer(ueAngemeldet).map(z => {
-                const aus = !!z.folgt || (z.ereignis === 'fertig' && (!structuredReport || nbEolVor))
+                const aus = !!z.folgt || (z.ereignis === 'fertig' && !ohneFall && (!structuredReport || nbEolVor))
                   || (z.ereignis !== 'fertig' && status === 'processing');
                 return (
                   <button key={z.zeichen} className={`nb-knopf ${z.ereignis === 'fertig' && nbOffen + (nbGanzLaeuft ? 1 : 0) > 0 ? 'wartet' : ''}`} title={tooltip(z)}
@@ -2551,7 +2577,7 @@ export default function App() {
             </nav>
           )}
           <div className="nb-feld">
-          {reportView === 'formatiert' ? (
+          {ohneFall ? <div className="report-view report-empty">{OHNE_FALL}</div> : reportView === 'formatiert' ? (
             structuredReport
               ? <div className="report-view" tabIndex={0} onKeyDown={strgZ} title="Klicken zum Bearbeiten oder um an dieser Stelle zu diktieren" onMouseUp={formatiertAngeklickt} onClick={brKlick}
                 onMouseDown={e => { if ((e.target as Element).closest?.('.br-zeile')) e.preventDefault(); }} dangerouslySetInnerHTML={{ __html: biradsEinsetzen(reportToHtml(
@@ -2569,7 +2595,7 @@ export default function App() {
           )}
           </div>
           </div>
-          {nbAn && (
+          {nbSicht && (
             <div className="nb-unten">
               {brUnten.map(({ z, i }) => (   /* beim Bearbeiten steht die Auswahl unter dem Feld, sonst direkt unter dem Satz */
                 <div key={z.id} className="br-unten" onMouseDown={e => e.preventDefault()} onClick={brKlick} dangerouslySetInnerHTML={{ __html: brHtml(i, true) }} />
@@ -2644,13 +2670,13 @@ export default function App() {
                   <button onClick={() => void uebungWord()} className="btn btn-ghost" title="Optional: Word-Datei aufs Gerät laden"><Download size={16} /> Word</button>
                 </>
               ) : <span className="hint">Übung: EOL / F12 legt den Befund ab – nichts wird gesendet</span>}
-              {nbAn && !ueErgebnis && (
+              {nbSicht && !ueErgebnis && (
                 <button className={`btn btn-ghost nb-ziel ${nbZiel}`} onClick={nbZielUmschalten}
                   title={'Wohin geht dieser Befund? Klick wechselt (bleibt als Einstellung gemerkt).\nSprache: „Zur Korrektur“ (Schreibraum) / „Direkt vidieren“ (Vidierliste)'}>
                   {ZIEL_NAME[nbZiel]}
                 </button>
               )}
-              <button onClick={() => void befundFertig()} disabled={!structuredReport || !ueFall || (status !== 'ready' && !nbAn) || nbEolVor} className="btn btn-primary">
+              <button onClick={() => void befundFertig()} disabled={!ohneFall && (!structuredReport || !ueFall || (status !== 'ready' && !nbAn) || nbEolVor)} className="btn btn-primary">
                 <Check size={16} /> Abgeben <kbd>F12</kbd>
               </button>
             </div>
@@ -2670,10 +2696,10 @@ export default function App() {
         <div className="uebung-handyleiste" role="toolbar" aria-label="Übung">
           {status === 'recording' || status === 'paused'
             ? <button className="btn btn-record is-recording" onClick={() => stopRecording()}><MicOff size={18} /> Diktat stoppen</button>
-            : <button className="btn btn-record" onClick={() => startRecording()} disabled={status === 'processing' || !ueFall}><Mic size={18} /> Diktat</button>}
+            : <button className="btn btn-record" onClick={() => startRecording()} disabled={status === 'processing' || (!ueFall && !ohneFall)}><Mic size={18} /> Diktat</button>}
           {ueErgebnis
             ? <button className="btn btn-primary" onClick={() => void uebungKorrigieren()}><Pencil size={16} /> Korrigieren</button>
-            : <button className="btn btn-primary" onClick={() => void befundFertig()} disabled={!structuredReport || !ueFall || status !== 'ready'}><Check size={16} /> Abgabe</button>}
+            : <button className="btn btn-primary" onClick={() => void befundFertig()} disabled={!ohneFall && (!structuredReport || !ueFall || status !== 'ready')}><Check size={16} /> Abgabe</button>}
         </div>
       )}
 

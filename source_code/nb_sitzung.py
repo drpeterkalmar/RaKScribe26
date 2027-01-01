@@ -37,6 +37,7 @@ AN, AUS = "an", "aus"
 _AN_WORTE = ("an", "ein", "ja", "1", "true", "neu", "nur befund", "nurbefund")
 _AUS_WORTE = ("aus", "nein", "0", "false", "alt", "alte ansicht")
 
+OHNE_FALL = "Bitte Fall wählen"      # kaiscribe-startansicht-n1 (≡ uebung.ts OHNE_FALL)
 FALLS_ES_KLEMMT = "Falls etwas klemmt: ⋯ → Alte Ansicht (oder „alte Ansicht“ sagen), diktieren geht sofort weiter."
 
 

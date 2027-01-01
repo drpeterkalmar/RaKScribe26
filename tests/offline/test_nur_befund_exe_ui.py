@@ -15,12 +15,14 @@ Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich b
     zweites EOL sofort, Handänderung bleibt, KI-Ausfall. Teile 1–11 laufen mit der Rückweg-Datei {"rg": "aus"}.
  9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
 14  Abbrechen mit offener/pausierter Aufnahme → nächster Fall mit Gerüst, nichts vom alten (kaiscribe-abbrechen-pause-n1)
+15  Startansicht ohne Fall: Nur-Befund-Ansicht „Bitte Fall wählen“, Diktieren ohne Patient über ⋯ (kaiscribe-startansicht-n1)
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
 import json
 import os
 import sys
 import tempfile
 import time
+import types
 import pathlib
 
 HIER = pathlib.Path(__file__).resolve().parent
@@ -1057,9 +1059,105 @@ check("14 kp: unverändert (Aufnahme bleibt pausiert, kein Merker)", app._job.zu
 app.reset_dictation()
 S.pump(app, lambda: False, 0.2)
 
+# ───── 15. Startansicht ohne Fall (kaiscribe-startansicht-n1, Georg 01.01.2027): Nur-Befund-Ansicht „Bitte Fall wählen“ ─────
+MERKER = {}
+mod.einstellung_lesen = lambda name, standard=None: MERKER.get(name, standard)
+mod.einstellung_schreiben = lambda name, wert: MERKER.__setitem__(name, wert)
+with open(SCHALTER, "w", encoding="utf-8") as f:
+    json.dump({}, f)
+OHNE = mod._nbs.OHNE_FALL
+
+
+def start15(letzter, **merker):
+    MERKER.clear()
+    MERKER.update({"kp_letzter_benutzer": letzter}, **merker)
+    a = neue_app()
+    a._nb_start()
+    S.pump(a, lambda: getattr(a, "_nb_ansicht", False), 1.0)
+    return a
+
+
+fertige_ki()
+app = start15("rg")
+check("15: Start, zuletzt rg → Nur-Befund-Ansicht ohne Sitzung, Felder leer", app._nb_ansicht and app._nb is None
+      and app._nb_ohne_fall() and app._beide_felder() == ("", ""))
+n_stt = len(STT)
+MODELL.clear()
+for name, fn in (("F10/Knopf", app.toggle_recording), ("SpeechMike Record", app.sm_record), ("INS", app.sm_ins), ("EOL", app.befund_fertig),
+                 ("Leiste", lambda: app._nb_leiste("unauffaellig")), ("Audio laden", lambda: app.audio_laden("x.wav"))):
+    app._letzter_hinweis = ""
+    fn()
+    S.pump(app, lambda: False, 0.1)
+    check(f"15: ohne Fall {name} → nur der Hinweis, nichts läuft", OHNE in app._letzter_hinweis and app._job.zustand == "READY"
+          and app._aufnahme is None and not app.is_recording, (app._letzter_hinweis, app._job.zustand))
+check("15: nichts erkannt, kein Modell", len(STT) == n_stt and not MODELL, MODELL)
+oeffnen(app, "20270101301", "s1", KNIE)
+check("15: Fall kommt → gleiche Ansicht mit Gerüst", app._nb_aktiv() and app.result_text.text == GERUEST, app.result_text.text)
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+app.befund_fertig()
+S.pump(app, lambda: antwort("s1").get("status") == "fertig", 4)
+S.pump(app, lambda: False, 0.2)
+check("15: Diktat → EOL wie vorher, danach wieder leere Startansicht", antwort("s1").get("status") == "fertig" and app._nb_ohne_fall()
+      and app._beide_felder() == ("", ""), antwort("s1"))
+
+# Diktieren ohne Patient bleibt möglich: ⋯ → alte Ansicht, bis zum nächsten Fall
+app._nb_ohne_patient()
+check("15: ⋯ „Diktieren ohne Patient“ → alte Ansicht, nicht gemerkt", not app._nb_ansicht and not app._nb_schalter())
+app.toggle_recording()
+aufnehmen(app)
+check("15: … Aufnahme läuft wie bisher", app._job.zustand == "RECORDING", app._job.zustand)
+app.reset_dictation()
+S.pump(app, lambda: False, 0.2)
+app._nb_startansicht()
+check("15: … bleibt bis zum nächsten Fall (kein Zurückspringen)", not app._nb_ansicht)
+app._nb_wieder_an()
+check("15: ☰ → zurück zur Startansicht", app._nb_ohne_fall() and not app._nb_schalter())
+app._nb_ohne_patient()
+app.toggle_recording()
+aufnehmen(app)
+oeffnen(app, "20270101302", "s2", KNIE)
+check("15: Diktat schon begonnen, dann kommt der Fall → Diktat bleibt (wie bisher)", app._job.zustand == "RECORDING"
+      and app._cas_aufnahmen == [app._aufnahme], app._job.zustand)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.3)
+
+# nach einem Fall in der alten Ansicht (DEXA, kein Gerüst): mit EOL/Abbrechen zurück zur Startansicht, nie über stehendem Text
+app = start15("rg")
+app._cas = cas_auftrag = types.SimpleNamespace(nr="20270101303", benutzer="rg")
+app._nb_layout(False)
+app._cas = None
+app.result_text.text = "Noch stehender Text."
+app._nb_ende()
+S.pump(app, lambda: False, 0.2)
+check("15: alte Ansicht mit Text → bleibt", not app._nb_ansicht)
+app.result_text.text = ""
+app._nb_ende()
+S.pump(app, lambda: False, 0.2)
+check("15: alte Ansicht, Felder leer → Startansicht", app._nb_ohne_fall())
+
+# kp, unbekannt, Notausgang, Abnahme-Ablauf: wie bisher
+check("15: zuletzt kp bzw. niemand → keine Startansicht", not getattr(start15("kp"), "_nb_ansicht", False)
+      and not getattr(start15(""), "_nb_ansicht", False))
+app = start15("kp")
+app.toggle_recording()
+aufnehmen(app)
+check("15: kp diktiert ohne Patient wie bisher", app._job.zustand == "RECORDING", app._job.zustand)
+app.reset_dictation()
+S.pump(app, lambda: False, 0.2)
+app = start15("rg")
+app._nb_alte_ansicht("Test")
+check("15: „Alte Ansicht“ ohne Fall → für rg gemerkt, keine Startansicht", app._nb_schalter().get("rg") == "aus"
+      and not app._nb_ansicht and not app._nb_startansicht() and not getattr(start15("rg"), "_nb_ansicht", False))
+app._nb_wieder_an()
+check("15: ☰ → wieder an, Startansicht gleich da", app._nb_ohne_fall() and app._nb_schalter().get("rg") == "an")
+
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
-      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu", "nb_tippen", "nb_knopf", "nb_birads", "nb_spickzettel")))
+      all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu", "nb_tippen", "nb_knopf", "nb_birads", "nb_spickzettel",
+                                          "nb_ohne_patient")))
 
 print(f"\n{'ALLES GRÜN' if not fails else f'FEHLER: {fails}'}")
 sys.exit(1 if fails else 0)
