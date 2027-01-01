@@ -3271,6 +3271,42 @@
    "rg"
   ]
  },
+ "nerven_regeln": {
+  "_doc": "kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027 19:30 „bauen. als regel in der Übung und in der Ordi.“): Hörfehler des Nervendiktats, auch verhörte Ansage zählt, Osborne Faszie gegen Normalsatz, Luxation des N. ulnaris nur im Befund, „vom N. … versorgt“ nie gekürzt, Maße ganz aus dem Ergebnis, „kompatibel mit …“ nur im Ergebnis, Auswahl bei nicht erkanntem Nerv, offene Punkte gelb im Schreibraum (diktat_ansage.py, nervensono.regeln_0101). Übung und Ordi nur rg, nur mit seiner Textquelle; kp unverändert. Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json; sonst Kürzel herausnehmen.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
+ "ansage_nie_im_befund": {
+  "_doc": "kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027 19:30 „bauen. als regel in der Übung und in der Ordi.“): alle Untersuchungen – die Ansage („Sonographie des …“, „MRT des …“) bestimmt nur die Überschrift und steht nie in Befund oder Ergebnis, auch ohne Satzzeichen dahinter (diktat_ansage.py, ergebnis_ort.ansage_weg). Übung und Ordi nur rg, nur mit seiner Textquelle; kp unverändert. Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json; sonst Kürzel herausnehmen.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
+ "empfehlung_ergebnis": {
+  "_doc": "kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027 19:30 „bauen. als regel in der Übung und in der Ordi.“): alle Untersuchungen – „… empfohlen/empfehlenswert/indiziert“ und „(Verlaufs)Kontrolle in …“ stehen nur im Ergebnis, auch als Nebensatz; nie verloren, nie der Anlass („zur Verlaufskontrolle“), nie der DEXA-Satz (ergebnis_ort.empfehlung). Übung und Ordi nur rg, nur mit seiner Textquelle; kp unverändert. Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json; sonst Kürzel herausnehmen.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
+ "ergebnis_diktiert": {
+  "_doc": "kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027 19:30 „bauen. als regel in der Übung und in der Ordi.“): alle Untersuchungen – ist das Ergebnis diktiert, kommt ein abgeleiteter Punkt nur dazu, wenn er dort noch nicht steht; „A und die B“ sind zwei Punkte, ein fehlender Grad kommt aus der Beschreibung (ergebnis_ort.teilen, diktiertes_ergebnis). Übung und Ordi nur rg, nur mit seiner Textquelle; kp unverändert. Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json; sonst Kürzel herausnehmen.",
+  "uebung": [
+   "rg"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
  "cursor_nachsatz": {
   "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:26 „Wenn ich was vom Karpalkanal sage gehört dass dort hin und alles andere vom text bleibt unberührt“): mit gesetztem Cursor nachdiktiert → genannter Ort bzw. genau die Cursorstelle, jeder andere Absatz bleibt Zeichen für Zeichen (source_code/nachsatz.py). uebung/ordi = Kürzel je Ort. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json. Rückweg sonst: Kürzel herausnehmen (dann zählt der Cursor nicht, wie bis 3.35.132).",
   "uebung": [

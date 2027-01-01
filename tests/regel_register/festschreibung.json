@@ -362,6 +362,19 @@
   "normalsatz-raus-allgemein",
   "normalsatz-wortlaut-tabelle",
   "notiz-an-hermes",
+  "nr-ansage",
+  "nr-ansage-verhoert",
+  "nr-empfehlung",
+  "nr-ergebnis-diktiert",
+  "nr-hoerfehler",
+  "nr-kompatibel",
+  "nr-luxation",
+  "nr-masse",
+  "nr-muskel-nerv",
+  "nr-nerv-waehlen",
+  "nr-normwert-stelle",
+  "nr-osborne",
+  "nr-seite",
   "nur-befund-ansicht",
   "nur-befund-eol-vorgemerkt",
   "nur-befund-kopplung",
@@ -5681,12 +5694,12 @@
    "vermerk": ""
   },
   "WD-OPT-FRIST": {
-   "fp": "5ebc0aef9552b588",
-   "vermerk": ""
+   "fp": "a2c841425f59bc8b",
+   "vermerk": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 5): Empfehlung nur ins Ergebnis"
   },
   "WD-OPT-FRIST-FEHLT": {
-   "fp": "18ff0444da9c6f5a",
-   "vermerk": ""
+   "fp": "d91a2f86c7e705bb",
+   "vermerk": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 5): Empfehlung nur ins Ergebnis"
   },
   "WD-OPT-BIRADS": {
    "fp": "99152a193e9e0606",
@@ -6089,12 +6102,12 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-OSBORNE": {
-   "fp": "57838b05ad9493d7",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "a72b0498eed6bb02",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 9d): Normalsatz zur Tricepsmuskulatur bleibt"
   },
   "ND-OSBORNE-BESTAETIGT": {
-   "fp": "5e7ebc42622a4780",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "c61a7cca3c7f9957",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 9d): Normalsatz zur Tricepsmuskulatur bleibt"
   },
   "ND-GUYON": {
    "fp": "c9a1da7edfd00bdc",
@@ -7013,8 +7026,8 @@
    "vermerk": ""
   },
   "NA-ULNARIS-BEIDSEITS": {
-   "fp": "b73d28657391003c",
-   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
+   "fp": "9023b1ca734a7fe6",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1 | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   "NA-KEIN-BEIDSEITS": {
    "fp": "ae3024da3ba32643",
@@ -7045,12 +7058,12 @@
    "vermerk": ""
   },
   "NA-LUXATION-SYNDROM": {
-   "fp": "a5e037583125bd38",
-   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
+   "fp": "6014ceed0393269a",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1 | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   "NA-LUXATION-ALLEIN": {
-   "fp": "28b4c0dbf03e1eb2",
-   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "21c1946f5c73c3fe",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   "NA-LUXATION-VERNEINT-GEGENPROBE": {
    "fp": "da347e01b08f8f43",
@@ -7201,8 +7214,8 @@
    "vermerk": ""
   },
   "NC-ALLGEMEIN-OHNE-NERV-GEGENPROBE": {
-   "fp": "24b978ccddf8068b",
-   "vermerk": ""
+   "fp": "b23ea3632f688636",
+   "vermerk": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 11c): Hinweis „Nerv nicht erkannt, bitte wählen“"
   },
   "ZD-ERGAENZEND-BLEIBT": {
    "fp": "7cff5f621a52bd2d",
@@ -7750,6 +7763,142 @@
   },
   "BR-FELD-WERTUNG-7": {
    "fp": "0816e5de6c9c880c",
+   "vermerk": ""
+  },
+  "NR-ULNARIS-OHNE-SATZZEICHEN": {
+   "fp": "6d5037a0b870c9cc",
+   "vermerk": ""
+  },
+  "NR-OSBORNE-NUR-ABFLACHUNG": {
+   "fp": "9dcd3697a0775354",
+   "vermerk": ""
+  },
+  "NR-OSBORNE-GEGENPROBE": {
+   "fp": "916f8f0adfa226e8",
+   "vermerk": ""
+  },
+  "NR-OSBORNE-TRICEPS-AUCH": {
+   "fp": "1dab7a3ad41d6641",
+   "vermerk": ""
+  },
+  "NR-ZWEI-NERVEN-NACH-NAHT": {
+   "fp": "c23702794d4065ab",
+   "vermerk": ""
+  },
+  "NR-MASSE-MIT-ORT": {
+   "fp": "4416c282d826ff6c",
+   "vermerk": ""
+  },
+  "NR-MASSE-DREI-WERTE": {
+   "fp": "719cb291929c51aa",
+   "vermerk": ""
+  },
+  "NR-HANDMUSKULATUR-ULNARIS": {
+   "fp": "2ff0226139c4f927",
+   "vermerk": ""
+  },
+  "NR-HANDMUSKULATUR-GEGENPROBE": {
+   "fp": "747aec8d12600760",
+   "vermerk": ""
+  },
+  "NR-LUXATION-ALLEIN": {
+   "fp": "e25c11049e082f1a",
+   "vermerk": ""
+  },
+  "NR-LUXATION-NORMALES-MASS": {
+   "fp": "7f8dd21f73700708",
+   "vermerk": ""
+  },
+  "NR-LUXATION-MASS-10": {
+   "fp": "d793939c8916b59c",
+   "vermerk": ""
+  },
+  "NR-LUXATION-ABFLACHUNG": {
+   "fp": "4abbc4c4ba314f51",
+   "vermerk": ""
+  },
+  "NR-LUXATION-ERGEBNIS-DIKTIERT": {
+   "fp": "640ca6ea88c04bd7",
+   "vermerk": ""
+  },
+  "NR-RADIALIS-VERHOERTE-ANSAGE": {
+   "fp": "09ce3a4c1b4cc12f",
+   "vermerk": ""
+  },
+  "NR-ANSAGE-UNBEKANNT-KLINGT-NICHT": {
+   "fp": "5dff39a019aa8095",
+   "vermerk": ""
+  },
+  "NR-ANSAGE-GEGENPROBE-BEFUND": {
+   "fp": "edfd0866402bf368",
+   "vermerk": ""
+  },
+  "NR-ANSAGE-TIBIALIS-OHNE-PUNKT": {
+   "fp": "b32fe6526b99a48c",
+   "vermerk": ""
+  },
+  "NR-NERV-UNBEKANNT-AUSWAHL": {
+   "fp": "421d0c932d52559f",
+   "vermerk": ""
+  },
+  "NR-RADIALIS-ERGEBNIS-DIKTIERT": {
+   "fp": "fdc60b2fefd43ca2",
+   "vermerk": ""
+  },
+  "NR-KNIE-ERGEBNIS-DIKTIERT": {
+   "fp": "69fef924e945f39b",
+   "vermerk": ""
+  },
+  "NR-KNIE-ERGEBNIS-GEGENPROBE": {
+   "fp": "e7361692af5e84e7",
+   "vermerk": ""
+  },
+  "NR-KNIE-EMPFEHLUNG-NEBENSATZ": {
+   "fp": "26182ef29e50e69b",
+   "vermerk": ""
+  },
+  "NR-KNIE-EMPFEHLUNG-INDIZIERT": {
+   "fp": "75c70bce0fe99852",
+   "vermerk": ""
+  },
+  "NR-KNIE-KONTROLLE-IN": {
+   "fp": "ff9ef07b5fc99574",
+   "vermerk": ""
+  },
+  "NR-KNIE-ANLASS-GEGENPROBE": {
+   "fp": "e4f297c0c9c1f158",
+   "vermerk": ""
+  },
+  "NR-KNIE-KEINE-ABKLAERUNG": {
+   "fp": "01d6ae170fdd21ba",
+   "vermerk": ""
+  },
+  "NR-NERV-EMPFEHLUNG": {
+   "fp": "5e0ba7c861b3f446",
+   "vermerk": ""
+  },
+  "NR-KNIE-ANSAGE-OHNE-PUNKT": {
+   "fp": "ff9a3beecbb73bff",
+   "vermerk": ""
+  },
+  "NR-MR-ANSAGE-OHNE-PUNKT": {
+   "fp": "0814a42d8aa505be",
+   "vermerk": ""
+  },
+  "NR-SCHULTER-ANSAGE-KOMMA": {
+   "fp": "2403fe2bbf4db3bd",
+   "vermerk": ""
+  },
+  "NR-MEDIANUS-KOMPATIBEL": {
+   "fp": "55510960a76740d7",
+   "vermerk": ""
+  },
+  "NR-KNIE-SCHULTER-ANSAGEN": {
+   "fp": "944feed54df32a35",
+   "vermerk": ""
+  },
+  "NR-STREICHE-KONTROLLE": {
+   "fp": "a1e27cb06f23218e",
    "vermerk": ""
   }
  },

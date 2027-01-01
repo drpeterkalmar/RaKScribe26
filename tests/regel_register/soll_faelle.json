@@ -61026,10 +61026,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kontrolle in 6 Monaten empfohlen.\n\n## Ergebnis\nKontrolle in 6 Monaten empfohlen.",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Beide Nieren von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\nKontrolle in 6 Monaten empfohlen.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_hinweise": []
+   "soll_hinweise": [],
+   "soll_geaendert": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 5): Empfehlung nur ins Ergebnis"
   },
   {
    "id": "WD-OPT-FRIST-FEHLT",
@@ -61083,10 +61084,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Nierenzyste rechts mit 12 mm. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten. Kontrolle empfohlen.\n\n## Ergebnis\nNierenzyste rechts mit 12 mm.",
+   "soll": "## Sonographie des Abdomens\n\n## Befund\nDie Leber von normaler Form, Größe und Struktur. Die Gallenblase normal weit, konkrementfrei. Die abführenden Gallenwege nicht ausgeweitet. Die Milz o. B. Das Pancreas sonomorphologisch unauffällig. Nierenzyste rechts mit 12 mm. Beide Nieren ansonsten von normaler Form, Größe und Struktur. Das zentrale Reflexband unauffällig. Die Aorta und Vena cava von normalem Verlauf und Kaliber. Die Harnblase glatt begrenzt, endoluminal unauffällig. Parailiacal beidseits keine Auffälligkeiten.\n\n## Ergebnis\n1. Nierenzyste rechts mit 12 mm.\n2. Kontrolle empfohlen.",
    "soll_ziel": null,
    "soll_fertig": false,
-   "soll_hinweise": []
+   "soll_hinweise": [],
+   "soll_geaendert": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 5): Empfehlung nur ins Ergebnis"
   },
   {
    "id": "WD-OPT-BIRADS",
@@ -66085,11 +66087,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringe Kompression des Nervs durch die Osborne-Faszie. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringes Sulcus-nervi-ulnaris-Syndrom links.",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringe Kompression des Nervs durch die Osborne-Faszie. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringes Sulcus-nervi-ulnaris-Syndrom links.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [],
-   "soll_geaendert": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "soll_geaendert": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 9d): Normalsatz zur Tricepsmuskulatur bleibt"
   },
   {
    "id": "ND-OSBORNE-BESTAETIGT",
@@ -66140,11 +66142,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringe Kompression des Nervs durch die Osborne-Faszie. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nErfundener Satz der Liste links.",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringe Kompression des Nervs durch die Osborne-Faszie. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nErfundener Satz der Liste links.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [],
-   "soll_geaendert": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "soll_geaendert": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 9d): Normalsatz zur Tricepsmuskulatur bleibt"
   },
   {
    "id": "ND-GUYON",
@@ -83338,11 +83340,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mittelgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 13 mm² (Normwert < 10 mm²). Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von 4 mm² (Normwert < 6 mm²). Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMittelgradiges Sulcus-nervi-ulnaris-Syndrom rechts.\n\n\n## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 10 mm² (Normwert < 10 mm²). Luxation des Nervs aus dem Sulcus. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von 4 mm² (Normwert < 6 mm²). Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Geringgradiges Sulcus-nervi-ulnaris-Syndrom links.\n2. Luxation des N. ulnaris aus dem Sulcus links.",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mittelgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 13 mm² (Normwert < 10 mm²). Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von 4 mm² (Normwert < 6 mm²). Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMittelgradiges Sulcus-nervi-ulnaris-Syndrom rechts.\n\n\n## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 10 mm² (Normwert < 10 mm²). Luxation des Nervs aus dem Sulcus. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von 4 mm² (Normwert < 6 mm²). Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringgradiges Sulcus-nervi-ulnaris-Syndrom links.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [],
-   "soll_geaendert": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
+   "soll_geaendert": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1 | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   {
    "id": "NA-KEIN-BEIDSEITS",
@@ -83653,11 +83655,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mittelgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 12 mm² (Normwert < 10 mm²). Zusätzliche Luxation des Nervs aus dem Sulcus nervi ulnaris. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Mittelgradiges Sulcus-nervi-ulnaris-Syndrom links.\n2. Luxation des N. ulnaris aus dem Sulcus nervi ulnaris links.",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mittelgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 12 mm² (Normwert < 10 mm²). Zusätzliche Luxation des Nervs aus dem Sulcus nervi ulnaris. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMittelgradiges Sulcus-nervi-ulnaris-Syndrom links.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [],
-   "soll_geaendert": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
+   "soll_geaendert": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1 | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   {
    "id": "NA-LUXATION-ALLEIN",
@@ -83693,11 +83695,11 @@
     "regeln": [],
     "hoerfehler": []
    },
-   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Luxation des Nervus ulnaris aus dem Sulcus bei Ellbogenflexion. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris aus dem Sulcus bei Ellbogenflexion rechts.",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Luxation des Nervus ulnaris aus dem Sulcus bei Ellbogenflexion. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris aus dem Sulcus nervi ulnaris bei Ellbogenflexion rechts ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [],
-   "soll_geaendert": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "soll_geaendert": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat) | Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 10d): Luxation nur im Befund bzw. allein mit Zusatz"
   },
   {
    "id": "NA-LUXATION-VERNEINT-GEGENPROBE",
@@ -85196,8 +85198,9 @@
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": [
-    "Nerv nicht erkannt – bitte prüfen: „Kleines Lipom subkutan.“"
-   ]
+    "Nerv nicht erkannt, bitte wählen"
+   ],
+   "soll_geaendert": "Georg 01.01.2027 (kaiscribe-nerven-regeln-0101-n1, Punkt 11c): Hinweis „Nerv nicht erkannt, bitte wählen“"
   },
   {
    "id": "ZD-ERGAENZEND-BLEIBT",
@@ -91076,6 +91079,1288 @@
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []
+  },
+  {
+   "id": "NR-ULNARIS-OHNE-SATZZEICHEN",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage",
+    "nr-hoerfehler",
+    "nr-osborne",
+    "nr-muskel-nerv",
+    "nr-seite"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie des Nervus ulnaris geringer die Sulcus nervi ulnaris Syndrom mit Verbreiterung des Nervs am Sulcus mit einer Querschnittsfläche von 13 mm² funktionell geringe Abflachung des Nervs bei Ellenbogen Flexion der Osborn-Faszie deutliche Atrophiezeichen der vom Nervus ulnaris versorgten Lumbrikalmuskulatur"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Verbreiterung des Nervs am Sulcus mit einer Querschnittsfläche von 13 mm² (Normwert < 10 mm²). Funktionell geringe Abflachung des Nervs bei Ellbogenflexion durch die Osborne Faszie. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDeutliche Atrophiezeichen der vom Nervus ulnaris versorgten Lumbrikalmuskulatur. Die Hypothenarmuskulatur sowie der M. adductor pollicis ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Geringgradiges Sulcus-nervi-ulnaris-Syndrom.\n2. Deutliche Atrophie der vom Nervus ulnaris versorgten Lumbrikalmuskulatur.",
+   "soll_hinweise": [
+    "Seite nicht diktiert"
+   ]
+  },
+  {
+   "id": "NR-OSBORNE-NUR-ABFLACHUNG",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-osborne"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris links. Mäßige Abflachung des Nervs durch die Osborne Faszie bei Ellbogenflexion."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mäßige Abflachung des Nervs durch die Osborne Faszie bei Ellbogenflexion. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMäßige Abflachung des Nervs durch die Osborne Faszie links bei Ellbogenflexion."
+  },
+  {
+   "id": "NR-OSBORNE-GEGENPROBE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-osborne"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris links. Keine Abflachung durch die Osborne Faszie. Verdickung des Nervs in der Loge de Guyon."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Abflachung durch die Osborne Faszie.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nVerdickung des Nervs in der Loge de Guyon. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung des Nervs in der Loge de Guyon links."
+  },
+  {
+   "id": "NR-OSBORNE-TRICEPS-AUCH",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-osborne"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Kompression des Nervs durch die Osborne Faszie. Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kompression des Nervs durch die Osborne Faszie. Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Sulcus-nervi-ulnaris-Syndrom rechts.\n2. Kompression des Nervs durch die mediale Tricepsmuskulatur rechts bei Armflexion."
+  },
+  {
+   "id": "NR-ZWEI-NERVEN-NACH-NAHT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-masse",
+    "nr-muskel-nerv",
+    "nr-luxation",
+    "nr-hoerfehler"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie des Nervus medianus rechts, Status post Nervenkoaptation am mittleren Unterarm mit narbigen Veränderungen an der proximalen und distalen Koaptationsstelle mit einer Querschnittsfläche von 31 mm² proximal und 22 mm² distal. Kein Nachweis in der Nerven Dehiszenz. Geringe Atrophiezeichen der Handmuskulatur. Sonographie des Nervus ulnaris rechts. Mäßiges Sulcus nervi ulnaris Syndrom mit einer Querschnittsfläche von 14 mm². Luxation des Nervs aus dem Sulcus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nStatus post Nervenkoaptation am mittleren Unterarm mit narbigen Veränderungen an der proximalen und distalen Koaptationsstelle mit einer Querschnittsfläche von 31 mm² proximal und 22 mm² distal. Kein Nachweis einer Nervendehiszenz. Ansonsten am Unterarm regelrechtes Kaliber des N. medianus.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nGeringe Atrophiezeichen der Handmuskulatur. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Status post Nervenkoaptation am mittleren Unterarm mit narbigen Veränderungen an der proximalen und distalen Koaptationsstelle rechts.\n2. Geringe Atrophie der vom N. medianus versorgten Handmuskulatur rechts.\n\n\n## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Mäßige Druckläsion des N. ulnaris im Sulcus nervi ulnaris mit einer Querschnittsfläche von 14 mm² (Normwert < 10 mm²). Luxation des Nervs aus dem Sulcus. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMäßiges Sulcus-nervi-ulnaris-Syndrom rechts.",
+   "nicht_hinweise": [
+    "fehlt aber"
+   ]
+  },
+  {
+   "id": "NR-MASSE-MIT-ORT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-masse"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Verdickung des Nervs mit einer Querschnittsfläche von 15 mm² am Sulcus und 9 mm² am Oberarm."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nVerdickung des Nervs mit einer Querschnittsfläche von 15 mm² (Normwert < 10 mm²) am Sulcus und 9 mm² am Oberarm. Ansonsten am Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung des Nervs am Sulcus und am Oberarm rechts."
+  },
+  {
+   "id": "NR-MASSE-DREI-WERTE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-masse"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv tibialis links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_tibialis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. tibialis links. Verdickung am Tarsaltunnel mit einer Querschnittsfläche von 24 mm² proximal, 21 mm² zentral und 18 mm² distal."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. tibialis links\n\n## Befund\nDarstellung des N. tibialis ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nDer Nervus tibialis zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal der Fossa poplitea ohne Nachweis einer faszikulären oder nervalen Auftreibung. Unauffälliger Abgang des Nervus cutaneus surae medialis.\n\nAm gesamten Verlauf am Unterschenkel ebenso unauffällige Darstellung des N. tibialis. Kein Nachweis eines Nerven-Muskel-Faszien-Konfliktes.\n\nVerdickung am Tarsaltunnel mit einer Querschnittsfläche von 24 mm² (Normwert < 16 mm²) proximal, 21 mm² zentral und 18 mm² distal. Entlang der Rr. calcanei mediales keine Auffälligkeiten. Kein Nachweis einer Tendovaginitis an den Sehnen des posterioren Tarsaltunnels. Kein Nachweis eines weit nach distal reichenden Muskelbauchs oder eines Zusatzmuskels. Kein Nachweis einer sekundären Nervenaffektion.\n\nIm Flexions- und Extensionsversuch kein Nachweis eines Schnappens des Nervs oder des Ramus plantaris medialis über das Sustentaculum tali/Tuberculum mediale.\n\nIm weiteren Verlauf nach distal stellen sich der Ramus plantaris medialis und lateralis inklusive seiner abgehenden Äste unauffällig dar. Kein Nachweis einer Tendovaginitis am Knot of Henry. Kein Nachweis eines Morton-Neuroms.\n\nDie dorsale Unterschenkelmuskulatur sowie die kleinen Fußmuskeln seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung am Tarsaltunnel links."
+  },
+  {
+   "id": "NR-HANDMUSKULATUR-ULNARIS",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-muskel-nerv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris links. Deutliche Atrophie der Handmuskulatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDeutliche Atrophie der Handmuskulatur. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nDeutliche Atrophie der vom N. ulnaris versorgten Handmuskulatur links."
+  },
+  {
+   "id": "NR-HANDMUSKULATUR-GEGENPROBE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-muskel-nerv"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus links. Geringe Atrophie der Thenarmuskulatur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. medianus links\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nGeringe Atrophie der Thenarmuskulatur. Die vom N. medianus versorgte Lumbrikalmuskulatur ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringe Atrophie der Thenarmuskulatur links."
+  },
+  {
+   "id": "NR-LUXATION-ALLEIN",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-luxation"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Luxation des Nervs aus dem Sulcus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Luxation des Nervs aus dem Sulcus. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris aus dem Sulcus nervi ulnaris rechts ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms.",
+   "nicht_hinweise": [
+    "fehlt aber"
+   ]
+  },
+  {
+   "id": "NR-LUXATION-NORMALES-MASS",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-luxation"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris links. Luxation des Nervs aus dem Sulcus bei Flexion. Querschnittsfläche am Sulcus 7 mm²."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Querschnittsfläche am Sulcus 7 mm² (Normwert < 10 mm²). Luxation des Nervs aus dem Sulcus bei Flexion. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris aus dem Sulcus nervi ulnaris bei Flexion links ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms."
+  },
+  {
+   "id": "NR-LUXATION-MASS-10",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-luxation"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris links. Luxation des Nervs aus dem Sulcus. Querschnittsfläche am Sulcus 10 mm²."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris links\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Querschnittsfläche am Sulcus 10 mm² (Normwert < 10 mm²). Luxation des Nervs aus dem Sulcus. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris aus dem Sulcus nervi ulnaris links.",
+   "soll_hinweise": [
+    "aber kein Sulcus-nervi-ulnaris-Syndrom diktiert"
+   ]
+  },
+  {
+   "id": "NR-LUXATION-ABFLACHUNG",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-luxation"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Luxation des Nervs aus dem Sulcus. Geringe Abflachung des Nervs im Sulcus."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringe Abflachung des Nervs im Sulcus. Luxation des Nervs aus dem Sulcus. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringe Abflachung des Nervs im Sulcus rechts.",
+   "soll_hinweise": [
+    "aber kein Sulcus-nervi-ulnaris-Syndrom diktiert"
+   ]
+  },
+  {
+   "id": "NR-LUXATION-ERGEBNIS-DIKTIERT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-luxation"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Luxation des Nervs aus dem Sulcus. Ergebnis: Luxation des Nervus ulnaris."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Luxation des Nervs aus dem Sulcus. Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 7 bis 8 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nLuxation des N. ulnaris rechts."
+  },
+  {
+   "id": "NR-RADIALIS-VERHOERTE-ANSAGE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage-verhoert",
+    "nr-kompatibel",
+    "nr-hoerfehler",
+    "nr-muskel-nerv",
+    "nr-seite"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sohn Fotografie des Nervus radialis. Messbare Auftreibung des Nervs am Sulcus mit einer Querschnittsfläche von 11 mm² mit verwaschener Faszikelstruktur kompatibel mit einer Neurapraxie Klammer auf z.B. Lagerungsschaden Klammer zu. Deutliche Atrophiezeichen mit mäßigem Denervationssyndrom des Musculus brachioradialis sowie der Handgelenks Extension."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. radialis\n\n## Befund\nDarstellung des N. radialis von der Axilla bis distal der Ellenbeuge inklusive sämtlicher abgehender Endäste.\n\nMäßiggradige Auftreibung des Nervs am Sulcus nervi radialis mit einer Querschnittsfläche von 11 mm² (Normwert < 6 mm²) mit verwaschener Faszikelstruktur. Ansonsten am Oberarm regelrechtes Kaliber des N. radialis. Entlang des N. cutaneus brachii lateralis inferior und N. cutaneus antebrachii posterior keine Auffälligkeiten.\n\nRegelrechte Aufteilung des Nervus radialis in einen Ramus profundus und Ramus superficialis in der Ellenbeuge.\n\nDer Ramus profundus zeigt einen normalen Verlauf in der Ellenbeuge. Ein Nerven-Arterien-Konflikt mit der Arteria radialis recurrens lässt sich nicht abgrenzen. Kein Nachweis einer höhergradigen Auftreibung des Nervs an der Frohse-Arkade. Beim Verlauf durch den M. supinator keine Auffälligkeiten. Der Nerv verliert sich distal des Musculus supinator. Am Handgelenk normale Darstellung des Nervs unterhalb des 4. Strecksehnenfaches. Kein Nachweis einer sekundären Nervenaffektion ebendort.\n\nDer Ramus superficialis lässt sich bis nach distal verfolgen. Dieser zeigt über seinen gesamten Verlauf keine Auffälligkeiten. Kein Nachweis einer sekundären Nervenaffektion durch eine Tendovaginitis. Kein Nachweis eines Wartenberg-Syndroms.\n\nDeutliche Atrophiezeichen mit mäßigem Denervationsödem des M. brachioradialis sowie der Handgelenksextensoren. Der M. triceps brachii und M. supinator ansonsten ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Mäßiggradige Auftreibung des N. radialis am Sulcus nervi radialis, kompatibel mit einer Neurapraxie (z. B. Lagerungsschaden).\n2. Deutliche Atrophie des M. brachioradialis sowie der Handgelenksextensoren.",
+   "soll_hinweise": [
+    "Seite nicht diktiert"
+   ],
+   "nicht_hinweise": [
+    "Nerv nicht erkannt"
+   ]
+  },
+  {
+   "id": "NR-ANSAGE-UNBEKANNT-KLINGT-NICHT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage-verhoert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kaffee Tasse des Nervus peroneus links. Geringe Auftreibung am Fibulaköpfchen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. peroneus links\n\n## Befund\nDarstellung des N. peroneus ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nGeringe Auftreibung am Fibulaköpfchen. Ansonsten unauffälliger Verlauf des N. peroneus vom Abgang aus dem N. ischiadicus bis distal des Collum fibulae. Unauffälliger Abgang des Nervus cutaneus surae lateralis. Der Nervus peroneus teilt sich regelrecht in einen Ramus profundus und Ramus superficialis.\n\nDer Ramus superficialis lässt sich über seinen gesamten Verlauf verfolgen und zeigt keine nervale Verdickung. Der Durchtritt durch die tiefe Faszie des Unterschenkels im distalen Drittel stellt sich unauffällig dar. Im weiteren Verlauf kein Nachweis eines Nerven-Knochenkonfliktes mit der distalen Fibula. Der Ramus superficialis teilt sich ca. 10 cm oberhalb des Sprunggelenks in einen Ramus cutaneus dorsalis medialis und intermedius. Entlang der Endäste keine Auffälligkeiten.\n\nDer Ramus profundus in den einsehbaren Abschnitten mit unauffälligem Verlauf und unauffälliger Darstellung des Nervs ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kein Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.\n\nDie Peroneal- und anteriore Unterschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringe Auftreibung am Fibulaköpfchen links.",
+   "soll_hinweise": [
+    "als Ansage der Untersuchung gelesen"
+   ]
+  },
+  {
+   "id": "NR-ANSAGE-GEGENPROBE-BEFUND",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage-verhoert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hypoplasie des Nervus medianus rechts."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nHypoplasie des N. medianus rechts. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.",
+   "nicht_hinweise": [
+    "als Ansage"
+   ]
+  },
+  {
+   "id": "NR-ANSAGE-TIBIALIS-OHNE-PUNKT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Hochauflösende Sonographie des Nervus tibialis links deutliche Verdickung am Tarsaltunnel"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. tibialis links\n\n## Befund\nDarstellung des N. tibialis ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nDer Nervus tibialis zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal der Fossa poplitea ohne Nachweis einer faszikulären oder nervalen Auftreibung. Unauffälliger Abgang des Nervus cutaneus surae medialis.\n\nAm gesamten Verlauf am Unterschenkel ebenso unauffällige Darstellung des N. tibialis. Kein Nachweis eines Nerven-Muskel-Faszien-Konfliktes.\n\nDeutliche Verdickung am Tarsaltunnel. Entlang der Rr. calcanei mediales keine Auffälligkeiten. Kein Nachweis einer Tendovaginitis an den Sehnen des posterioren Tarsaltunnels. Kein Nachweis eines weit nach distal reichenden Muskelbauchs oder eines Zusatzmuskels. Kein Nachweis einer sekundären Nervenaffektion.\n\nIm Flexions- und Extensionsversuch kein Nachweis eines Schnappens des Nervs oder des Ramus plantaris medialis über das Sustentaculum tali/Tuberculum mediale.\n\nIm weiteren Verlauf nach distal stellen sich der Ramus plantaris medialis und lateralis inklusive seiner abgehenden Äste unauffällig dar. Kein Nachweis einer Tendovaginitis am Knot of Henry. Kein Nachweis eines Morton-Neuroms.\n\nDie dorsale Unterschenkelmuskulatur sowie die kleinen Fußmuskeln seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nDeutliche Verdickung am Tarsaltunnel links."
+  },
+  {
+   "id": "NR-NERV-UNBEKANNT-AUSWAHL",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-nerv-waehlen"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringe Verdickung mit verwaschener Struktur."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Nervensonographie\n\n## Befund\nGeringe Verdickung mit verwaschener Struktur.",
+   "soll_hinweise": [
+    "Nerv nicht erkannt, bitte wählen"
+   ]
+  },
+  {
+   "id": "NR-RADIALIS-ERGEBNIS-DIKTIERT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ergebnis-diktiert",
+    "nr-normwert-stelle",
+    "nr-hoerfehler"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv allgemein",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": null,
+     "vorlage": "sonografie_nerv_allgemein",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie des Nervus radialis links. Status post Nagelung des Humerus. Der Nerv verläuft auf Höhe des Sulcus nahe am Material und ist eben dort leicht aufgespannt. Kein Nachweis einer nervalen Verdickung mit einer Querschnittsfläche von ca. 4 bis 5 mm². Mäßige Atrophiezeichen des Musculus supinator. In das Ergebnis kommt geringe Affektion des Nervus radialis am Oberarm bei Status post Nagelung des Humerus und die Atrophie des Musculus supinator."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. radialis links\n\n## Befund\nDarstellung des N. radialis von der Axilla bis distal der Ellenbeuge inklusive sämtlicher abgehender Endäste.\n\nStatus post Nagelung des Humerus. Der Nerv verläuft auf Höhe des Sulcus nahe am Material und ist ebendort leicht aufgespannt. Kein Nachweis einer nervalen Verdickung mit einer Querschnittsfläche von ca. 4 bis 5 mm² (Normwert < 6 mm²). Ansonsten am Oberarm regelrechtes Kaliber des N. radialis. Entlang des N. cutaneus brachii lateralis inferior und N. cutaneus antebrachii posterior keine Auffälligkeiten.\n\nRegelrechte Aufteilung des Nervus radialis in einen Ramus profundus und Ramus superficialis in der Ellenbeuge.\n\nDer Ramus profundus zeigt einen normalen Verlauf in der Ellenbeuge. Ein Nerven-Arterien-Konflikt mit der Arteria radialis recurrens lässt sich nicht abgrenzen. Kein Nachweis einer höhergradigen Auftreibung des Nervs an der Frohse-Arkade. Beim Verlauf durch den M. supinator keine Auffälligkeiten. Der Nerv verliert sich distal des Musculus supinator. Am Handgelenk normale Darstellung des Nervs unterhalb des 4. Strecksehnenfaches. Kein Nachweis einer sekundären Nervenaffektion ebendort.\n\nDer Ramus superficialis lässt sich bis nach distal verfolgen. Dieser zeigt über seinen gesamten Verlauf keine Auffälligkeiten. Kein Nachweis einer sekundären Nervenaffektion durch eine Tendovaginitis. Kein Nachweis eines Wartenberg-Syndroms.\n\nMäßige Atrophiezeichen des M. supinator. Der M. triceps brachii, M. brachioradialis sowie die Handgelenksextensoren ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Geringe Affektion des N. radialis am Oberarm bei Status post Nagelung des Humerus links.\n2. Mäßige Atrophie des M. supinator links."
+  },
+  {
+   "id": "NR-KNIE-ERGEBNIS-DIKTIERT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ergebnis-diktiert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Gelenkserguss. Ergebnis: Gelenkserguss."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nGeringer Gelenkserguss."
+  },
+  {
+   "id": "NR-KNIE-ERGEBNIS-GEGENPROBE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ergebnis-diktiert"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Gelenkserguss. Kleine Bakerzyste. Ergebnis: Kleine Bakerzyste."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Gelenkserguss. Kleine Bakerzyste. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringer Gelenkserguss.\n2. Kleine Bakerzyste."
+  },
+  {
+   "id": "NR-KNIE-EMPFEHLUNG-NEBENSATZ",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Geringer Gelenkserguss, Verlaufskontrolle in 4 Wochen empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Geringer Gelenkserguss.\n2. Verlaufskontrolle in 4 Wochen empfohlen."
+  },
+  {
+   "id": "NR-KNIE-EMPFEHLUNG-INDIZIERT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Fragliche Fissur am Tibiakopf. Weiterführende Abklärung mittels CT indiziert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nPatella ansonsten in regelrechter Position. Fragliche Fissur am Tibiakopf. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Unauffällige Weichteile.\n\n## Ergebnis\n1. Fragliche Fissur am Tibiakopf.\n2. Weiterführende Abklärung mittels CT indiziert."
+  },
+  {
+   "id": "NR-KNIE-KONTROLLE-IN",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss. Kontrolle in 3 Monaten."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Kleiner Gelenkserguss.\n2. Kontrolle in 3 Monaten."
+  },
+  {
+   "id": "NR-KNIE-ANLASS-GEGENPROBE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Zur Verlaufskontrolle. Kleiner Gelenkserguss."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Zur Verlaufskontrolle. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkserguss."
+  },
+  {
+   "id": "NR-KNIE-KEINE-ABKLAERUNG",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss. Keine weitere Abklärung indiziert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\n1. Kleiner Gelenkserguss.\n2. Keine weitere Abklärung indiziert."
+  },
+  {
+   "id": "NR-NERV-EMPFEHLUNG",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus rechts. Geringes Karpaltunnelsyndrom, Verlaufskontrolle in 6 Monaten empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nGeringe Druckläsion des N. medianus im Karpaltunnel. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n\n## Ergebnis\n1. Geringes Karpaltunnelsyndrom rechts.\n2. Verlaufskontrolle in 6 Monaten empfohlen."
+  },
+  {
+   "id": "NR-KNIE-ANSAGE-OHNE-PUNKT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Röntgen des Kniegelenks rechts in 2 Ebenen geringer Gelenkserguss"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nGeringer Gelenkserguss."
+  },
+  {
+   "id": "NR-MR-ANSAGE-OHNE-PUNKT",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "mr des kniegelenkes: links",
+     "appc": "",
+     "modalitaet": "MR",
+     "seite": "links",
+     "vorlage": "mr_des_kniegelenkes:",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Magnetresonanztomographie des Kniegelenks links Ruptur des Innenmeniskus"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## MR des Kniegelenkes links\n\n## Befund\nRuptur des Innenmeniskus. Kniegelenk: Ansonsten normale Konfiguration und Stellung der beteiligten Skelettabschnitte. Medulla ossium: regelrechtes Signal, reguläre Trabekelzeichnung. Lineae epiphysiales: normal. Kortikalis: glatte Kontur, normal breit. Keine subchondralen Signalveränderungen. Knorpelbelag der Patella, der Femurcondylen und des Tibiaplateaus: regelhaft breit, normale Signalgebung. Knorpeloberfläche: glatt. Meniscus medialis und Meniscus lateralis: im Querschnitt regelrechte, dreieckige Konfiguration, gleichmäßige, signalarme Binnenstruktur. Cornu anterius, Pars intermedia und Cornu posterius: jeweils glatte, intakte Oberfläche. Ligamentum cruciatum anterius und Ligamentum cruciatum posterius: durchgängig, normal breit, regelrechte Signalgebung. Ligamenta collateralia: intakt und normal breit. Weichteile Articulatio genus und abgebildete Vasa: unauffällig dargestellt.\n\n## Ergebnis\nRuptur des Innenmeniskus."
+  },
+  {
+   "id": "NR-SCHULTER-ANSAGE-KOMMA",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Sonographie der rechten Schulter, geringe Tendinose der Supraspinatussehne."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Sonographie des Schultergelenkes rechts\n\n## Befund\nGeringe Tendinose der Supraspinatussehne. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Ansonsten, soweit sonomorphologisch fassbar, regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\nGeringe Tendinose der Supraspinatussehne."
+  },
+  {
+   "id": "NR-MEDIANUS-KOMPATIBEL",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-kompatibel"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus rechts. Verdickung am Karpaltunnel mit einer Querschnittsfläche von 16 mm², kompatibel mit einem geringen Karpaltunnelsyndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nVerdickung am Karpaltunnel mit einer Querschnittsfläche von 16 mm² (Normwert < 12 mm²). Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringes Karpaltunnelsyndrom rechts."
+  },
+  {
+   "id": "NR-KNIE-SCHULTER-ANSAGEN",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-ansage",
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "x",
+     "text": "sonografie schultergelenk links",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "links",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kniegelenk rechts in 2 Ebenen geringer Gelenkserguss. Sonographie des Schultergelenks links geringe Tendinose der Supraspinatussehne, Kontrolle in 6 Wochen empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Geringer Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nGeringer Gelenkserguss.\n\n\n## Sonographie des Schultergelenkes links\n\n## Befund\nGeringe Tendinose der Supraspinatussehne. Die Sehne regelrecht im Sulcus intertubercularis verankert ohne Nachweis einer (Sub)Luxation in Außen- oder Innenrotation. Die Biceps-Pulleys erscheinen intakt. Das Rotatorenintervall unauffällig ohne Nachweis einer vermehrten Flüssigkeitsimbibition oder Fettgewebsobliteration. Die Subscapularissehne und die Infraspinatussehne intakt ohne Nachweis einer Tendinose oder einer Rissbildung. Ansonsten, soweit sonomorphologisch fassbar, regelrechte Darstellung des subacromialen Raums. Die Supraspinatusehne gleitet regelrecht bei Armabduktion durch den subacromialen Raum. Kein Nachweis eines Gelenksergusses im posterioren Recessus. Der Spinglenoidale Notch unauffällig. Die Bursa subacromialis-subdeltoidea ohne Wandverdickung oder vermehrter Flüssigkeitsansammlung. Das Lig. acromioclaviculare nicht verdickt. Kein Nachweis eines Step-sign (Anschieben der Bursa subacromialis-subdeltoidea am Acromion) bei aktiver und passiver Armabduktion. Das AC-Gelenk regelrecht ohne Nachweis einer Gelenkshypertrophie oder einer vermehrten Vaskularisation. Der Gelenksspalt bei Kompression stabil.\n\n## Ergebnis\n1. Geringe Tendinose der Supraspinatussehne.\n2. Kontrolle in 6 Wochen empfohlen."
+  },
+  {
+   "id": "NR-STREICHE-KONTROLLE",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-nerven-regeln-0101-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nr-empfehlung"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "kniegelenk in 2 ebenen rechts",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Kleiner Gelenkserguss, Kontrolle in 3 Monaten."
+    },
+    {
+     "art": "diktat",
+     "text": "Streiche Kontrolle in 3 Monaten."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "bestätigte Texte liegen am Übungsdienst je Arzt",
+   "texte": {
+    "arzt": "rg",
+    "texte": [],
+    "regeln": [],
+    "hoerfehler": []
+   },
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkserguss."
   }
  ]
 }

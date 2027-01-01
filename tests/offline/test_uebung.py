@@ -493,6 +493,8 @@ check("SPERRE statisch: nur_befund nur Stdlib + Befund-Regeln (ohne Netz)",
                  "nerv_diagnose",
                  # kaiscribe-nerven-diagnose-n2: Aussagen je Seite, gesprochene Selbstkorrektur – reine Textregeln, eigene Sperren unten
                  "nerv_aussagen", "selbstkorrektur",
+                 # kaiscribe-nerven-regeln-0101-n1: Ansage nie im Befund, Empfehlung nur ins Ergebnis – reine Textregeln, eigene Sperre unten
+                 "diktat_ansage", "ergebnis_ort",
                  # kaiscribe-unsichere-diagnosen-n1: Form der Diagnose im Ergebnis – reine Textregeln, eigene Sperre unten
                  "diagnose_form",
                  # kaiscribe-klassifikation-erkennen-n1: Grad aus der Beschreibung – reine Textregeln, eigene Sperre direkt darunter
@@ -542,8 +544,9 @@ check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
 _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}
-check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono", "nerv_aussagen", "nerven_karte"}, _nd_imp)
-for _n2, _darf in (("nerv_aussagen", {"__future__", "re", "befund_texte", "nervensono", "nerv_diagnose", "nerven_karte", "nerven_ort"}), ("selbstkorrektur", {"__future__", "re"})):
+check("SPERRE statisch: nerv_diagnose nur Stdlib + Textregeln (ohne Netz/Dateien)", _nd_imp <= {"__future__", "re", "befund_texte", "nervensono", "nerv_aussagen", "nerven_karte", "nerven_ort"}, _nd_imp)
+for _n2, _darf in (("nerv_aussagen", {"__future__", "re", "befund_texte", "nervensono", "nerv_diagnose", "nerven_karte", "nerven_ort"}), ("selbstkorrektur", {"__future__", "re"}),
+                   ("diktat_ansage", {"__future__", "difflib", "re", "nervensono"}), ("ergebnis_ort", {"__future__", "re", "befund_regeln"})):
     _n2m = ast.parse((ROOT / "source_code" / f"{_n2}.py").read_text(encoding="utf-8"))
     _n2_imp = {a.name.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.Import) for a in n.names} | \
         {n.module.split(".")[0] for n in ast.walk(_n2m) if isinstance(n, ast.ImportFrom) and n.module}

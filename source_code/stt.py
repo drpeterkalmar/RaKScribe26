@@ -102,6 +102,9 @@ def chirp_phrase_sets(sm=False):
     sets = [{"inlinePhraseSet": {"phrases": [{"value": p, "boost": CHIRP_BOOST} for p in chirp_phrases()]}}]
     if sm:
         sets.append({"inlinePhraseSet": {"phrases": [{"value": p, "boost": CHIRP_SM_BOOST} for p in chirp_sm_phrases()]}})
+    fall = fall_begriffe()
+    if fall:
+        sets.append({"inlinePhraseSet": {"phrases": [{"value": p, "boost": CHIRP_BOOST} for p in fall]}})
     return sets
 
 
@@ -163,6 +166,8 @@ ZAEHLER = None
 # chirp-fachwortliste-n1: von der EXE gesetzt – () → True, wenn für den Befunder dieses Diktats die SpeechMagic-
 # Fachwortliste an ist (config.ini CHIRP_SM). None/Fehler → aus (nur die 85 kuratierten Phrasen, wie bisher).
 SM_AKTIV = None
+# kaiscribe-nerven-regeln-0101-n1: von der EXE gesetzt – () → Begriffe nur für den offenen Fall (Nervensonographie bei rg); None/Fehler → keine
+FALL_BEGRIFFE = None
 # kaiscribe-stt-tagesdeckel-n1: harter Tagesdeckel + Schleifenbremse (stt_deckel.Deckel), von der EXE gesetzt
 DECKEL = None
 # kaiscribe-transcribe1-umstellung-n1: von der EXE gesetzt – DAUER(art, dauer_s, audio_s, ok) → nutzung.stt_aufruf;
@@ -188,6 +193,13 @@ def _deckel_vorher(pcm=None):
         return DECKEL.vorher(pcm)
     except Exception:
         return None
+
+
+def fall_begriffe():
+    try:
+        return [str(x) for x in FALL_BEGRIFFE() or []][:20] if FALL_BEGRIFFE is not None else []
+    except Exception:
+        return []
 
 
 def sm_aktiv():
@@ -298,7 +310,7 @@ _QUOTE = {"bis": -1.0}
 def t1_vokabel():
     """Spezialwortliste für Transcribe 1 (phrases.json → transcribe1; fehlt sie: die chirp-Liste), dedupliziert, ≤ 1000."""
     ph = _phrasen()
-    liste = ph.get("transcribe1") or ph["chirp"]
+    liste = fall_begriffe() + list(ph.get("transcribe1") or ph["chirp"])
     return list(dict.fromkeys(p for p in liste if isinstance(p, str) and p.strip()))[:T1_MAX_BEGRIFFE]
 
 

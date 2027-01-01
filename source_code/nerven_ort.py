@@ -140,6 +140,9 @@ NORMAL_ANTWORTEN = {"saphenus": {
     1: [(r"Im Adduktorenkanal", "", "Ansonsten stellt sich der N. saphenus am Oberschenkel regelrecht dar.")],
     2: [(r"Der Ramus infrapatellaris", "", "Der Ramus infrapatellaris ansonsten unauffällig."), (r"Kein Nachweis eines Neuroms", r"neurom", "")],
     3: [(r"Am Unterschenkel", "", "Ansonsten ist der N. saphenus am Unterschenkel in unauffälliger Weise darstellbar."), (r"Entlang der Endäste", r"endäst|neurom|ast\b|äste", "")]}}
+_KOMPATIBEL = re.compile(r"\s*,?\s*(?:und\s+(?:damit\s+)?)?(?:am\s+ehesten\s+)?kompatibel\s+mit\s+(?P<d>(?:\([^()]*\)|[^,;()])+)", _K)
+_ZUSATZ = contextvars.ContextVar("nerv_zusatz", default=None)     # Befundsatz → „kompatibel mit …“ für seinen Ergebnispunkt (je einordnen)
+TRICEPS_REST = "Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion."
 _SYMM = " ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie."
 # Muskelgruppen der Vorlage: Nerv → [(Muster, Name)]; einzelne Muskeln daraus lassen den Normalsatz mit „ansonsten“ stehen
 GRUPPEN = {**{k: ns.KENNMUSKELN[k] for k in ("radialis", "ulnaris", "medianus")},
@@ -163,10 +166,13 @@ def glaetten(s, nerv=""):
                     (r"\bstatus\s+z\.?\s+(?=post|nach)", "Status "), (r"\bstatus\s+post\b", "Status post"), (r"\bstatus\s+nach\b", "Status post"),
                     (r"(mit\s+(?:noch\s+)?)abgrenzbaren(\s+(?:anteil|rest)\b)", r"\1abgrenzbarem\2"), (r"\bNervenwurzel(\s+C\s?\d\s+(?:und|bis|sowie|-)\s)", r"Nervenwurzeln\1"),
                     (r"\b[ck]osto-?[kc]orp(?:u|o|e)r?(?:o|e)?(?:lär|läre|ral|real|rale|reale|al|ale|eal)(?P<e>es|er|en|em|e)?\b", lambda m: "costokorporeal" + (m.group("e") or "")),
-                    (r"(\d\s*mm²)\s+mit\s+(?=verwaschen|aufgehoben|unscharf)", r"\1 und ")):
+                    (r"(\d\s*mm²)\s+mit\s+(?=verwaschen|aufgehoben|unscharf)", r"\1 mit " if ns.regeln_0101() else r"\1 und ")):
         s = re.sub(rx, neu, s, flags=_K)
     if nerv == "radialis":
-        s = re.sub(r"\bam\s+sul[ck]us\b", "im Sulcus", s, flags=_K)
+        if ns.regeln_0101():                    # Georg 01.01.2027: der Sulcus am Radialis ist der Sulcus nervi radialis
+            s = re.sub(r"\b(am|im)\s+sul[ck]us\b(?!\s+(?:nervi|n\.|radialis|ulnaris|bicip))", r"\1 Sulcus nervi radialis", s, flags=_K)
+        else:
+            s = re.sub(r"\bam\s+sul[ck]us\b", "im Sulcus", s, flags=_K)
         s = re.sub(r"(sulcus\s+(?:nervi|n\.)\s+)ulnaris\s+radialis", r"\1radialis", s, flags=_K)
     return s
 
@@ -222,6 +228,10 @@ def zerlegen(satz, nerv):
     for t in teile:
         if not re.search(r"[a-zäöüß]{3}", re.sub(r"\b(?:rechts|links)\b", "", t, flags=_K), _K):
             continue                            # Rest einer Nummerierung („2.“, „1 rechts.“)
+        km = _KOMPATIBEL.search(t) if ns.regeln_0101() else None
+        if km and t[:km.start()].strip() and ns.patho(t[:km.start()]) and not re.search(r"\b(?:kein\w*|nicht|ohne)\b", t[:km.end()], _K):
+            t = t[:km.start()] + t[km.end():]   # „…, kompatibel mit einer Axonotmesis“ ist Beurteilung: nur im Ergebnis, am selben Punkt
+            _ZUSATZ.get()[_punkt(t)] = "kompatibel mit " + km.group("d").strip()
         d = _DIAG_ENDE.search(t)
         diag = None
         if d and t[:d.start()].strip() and not re.search(r"\b(?:kein\w*|nicht|ohne)\b", t[:d.end()], _K):
@@ -240,9 +250,11 @@ def zerlegen(satz, nerv):
     return [(_punkt(t), a) for t, a in vor + aus if t.strip(" ,;.")]
 
 
-def _nerv_nennen(s, nerv):
+def _nerv_nennen(s, nerv, im_ergebnis=False):
     """Erstes „des Nervs“ → „des N. radialis“ (der Satz steht allein im Ergebnis bzw. vorn im Absatz)."""
     name = _name(nerv)
+    if "am Sulcus nervi radialis" in s and not im_ergebnis and ns.regeln_0101():
+        return s                                # der Nerv steht schon im Namen der Stelle
     if name.startswith("N. "):
         s = re.sub(r"^Der\s+Nerv\b(?!\w)", f"Der {name}", s)
     return re.sub(r"\bdes\s+Nervs?\b(?:\s+selbst)?", f"des {name}", s, count=1, flags=_K) if name.startswith("N. ") and name not in s else s
@@ -262,6 +274,14 @@ def _seite_dazu(s, seite):
     return f"{s.rstrip(' .')} {seite}."
 
 
+def muskel_ergebnis(s, nerv):
+    """Georg 01.01.2027: „vom N. … versorgt“ wird nie gekürzt; bei der Handmuskulatur steht der untersuchte Nerv dabei, auch wenn er nicht
+    mitdiktiert ist. Das Denervationsödem neben einer Atrophie steht nur im Befund."""
+    if nerv in ("medianus", "ulnaris"):
+        s = re.sub(r"\bder\s+(kleinen\s+)?(handmuskulatur|handmuskeln)\b", lambda m: f"der vom {_name(nerv)} versorgten {(m.group(1) or '').lower()}{_gross(m.group(2).lower())}", s, count=1, flags=_K)
+    return re.sub(r"(atrophie\b)\s+(?:mit|und|sowie)\s+(?:" + _GRADW + r"\s+)?(?:" + _ADJ + r")?(?:\w*ödem|denervationszeichen)\s+(?=(?:der|des)\s)", r"\1 ", s, flags=_K)
+
+
 def kurz(s, seite, nerv):
     """Befundsatz → Ergebnispunkt: ohne Maß, Länge und Faszikelstruktur; Muskelbefund als Diagnose; Seite des Titels dazu."""
     s = ns._erg_ohne_csa(s).rstrip(". ")
@@ -278,7 +298,10 @@ def kurz(s, seite, nerv):
     if _ist_muskel(s, nerv):
         s = re.sub(r"(\bmit\s+(?:(?:\w+\s+bis|teils|teilweise)\s+)?\w+e)n(\s+)atrophiezeichen", r"\1r\2Atrophie", s, flags=_K)
         s = re.sub(r"atrophiezeichen", "Atrophie", re.sub(r"(?<=\w)atrophiezeichen", "atrophie", s, flags=_K), flags=_K)
-        s = re.sub(r"\s+der\s+(?:vom\s+n\.\s+\w+\s+versorgten\s+)", " der ", s, flags=_K)
+        if ns.regeln_0101():
+            s = muskel_ergebnis(s, nerv)
+        else:
+            s = re.sub(r"\s+der\s+(?:vom\s+n\.\s+\w+\s+versorgten\s+)", " der ", s, flags=_K)
         s = re.sub(r"\bder\s+(\w*muskulatur)\s+und\s+(?=\w*muskulatur)", r"der \1 und der ", s, flags=_K)
         s = re.sub(r"\s*,?\s+(?:ohne|bei\s+fehlende[rnm])\s.*$", "", s, flags=_K)
     s = re.sub(r"\s*,\s*(?=(?:im|am)?\s*sul[ck]us\s)(?:im\s+|am\s+)?", " im ", s, flags=_K)
@@ -353,6 +376,8 @@ def _einbau(absatz, befunde, regeln, steht=()):
             if ns.antworten() and re.search(r"inteross\w*\s+ant", s, _K) and not re.search(r"oberarm|axill|humer", s, _K):
                 passt = [(i, e) for i, e in passt if not da[i].startswith("Am gesamten Oberarm")]     # steht beim Pronator teres
             for i, e in passt:
+                if da[i].startswith("Keine Kompression des Nervs durch die Osborne") and ns.regeln_0101() and not re.search(r"tri[cz]eps", s, _K):
+                    e = TRICEPS_REST if neu[i] in (None, TRICEPS_REST) else ""      # nur die Osborne Faszie ist betroffen (Georg 01.01.2027)
                 neu[i] = e if neu[i] in (None, e) else ""
             stelle = min((i for i, _e in passt), default=letzte if letzte is not None else len(da))
             if letzte is not None and _EBENDORT.match(s) and ns.antworten():
@@ -398,6 +423,10 @@ def _muskeln(absatz, befunde, nerv, dort=()):
     elif betroffen:
         frei = [n for rx, n in liste if n not in betroffen and not re.search(rx, text, _K)]
         rest = ns._muskel_kette(frei) + _SYMM if frei else ""
+        if ns.regeln_0101() and len(frei) == 2 and all(x.startswith("der M. ") for x in frei):
+            rest = f"Der {frei[0][4:]} und {frei[1][4:]} ansonsten{_SYMM}"      # Wortlaut Georg 01.01.2027
+    elif ns.regeln_0101() and nerv in ("medianus", "ulnaris") and re.search(r"handmusk", alle, _K):
+        rest = ""                               # Atrophie der Handmuskulatur: kein „ansonsten ohne … Atrophie“ für dieselben Muskeln daneben
     else:                                       # einzelner Muskel aus einer Gruppe („M. tibialis anterior“) bzw. ohne Namen
         rest = re.sub(r"\s+seitensymmetrisch\s+", " ansonsten ", m.group(0))
     hinten = absatz[m.end():]
@@ -445,6 +474,7 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=(), name=""):
     if nerv not in nk.KARTE and not (antw and nk.gibt(nerv)):
         return None
     _FREI.set(name)
+    _ZUSATZ.set({})
     frei = nerv == "frei"
     if nur_ergebnis:                            # „Ergebnis: 1. … 2. …“: die diktierte Nummer ist kein Text
         ohne_nr = lambda x: re.sub(r"^\s*\d{1,2}\.\s*(?=[A-ZÄÖÜ]|$)", "", x)   # noqa: E731
@@ -506,6 +536,7 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=(), name=""):
                 x = f"{x.rstrip('.')} des {_name(nerv)}."
             punkte.append((nr, "diagnose", kurz(x, seite, nerv)))
             continue
+        roh_p = p
         if not im_muskel:
             davor = nr if grund != "vorgabe" else davor
             vorher = davor if davor != -1 else vorher
@@ -530,7 +561,10 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=(), name=""):
         if (zweiter or frei and re.search(r"unauff|regelrecht|normal", p, _K)) and not ns.krank(p):
             continue                            # „Der N. ulnaris im Sulcus regelrecht.“ neben dem N. medianus: nur Befund
         if ns.patho(p) and not re.match(r"(?:kein|keine|ohne)\b", p, _K) and not re.search(r"motilität|thenarast", p, _K):
-            (muskel if im_muskel else punkte).append((nr, "op" if re.match(r"status post|zustand nach|z\.\s?n\.", p, _K) else "zweiter" if zweiter else "befund", kurz(p, seite, nerv)))
+            pk = kurz(_nerv_nennen(p, nerv, True) if ns.regeln_0101() and "am Sulcus nervi radialis" in p else p, seite, nerv)
+            if _ZUSATZ.get().get(roh_p):
+                pk = f"{pk.rstrip(' .')}, {_ZUSATZ.get()[roh_p]}."
+            (muskel if im_muskel else punkte).append((nr, "op" if re.match(r"status post|zustand nach|z\.\s?n\.", p, _K) else "zweiter" if zweiter else "befund", pk))
     if mus_dort and not mus and (i := next((i for i, x in enumerate(absaetze) if _MUSKEL_NORMAL.search(x)), None)) is not None:
         absaetze[i] = _muskeln(absaetze[i], [], nerv, mus_dort)
     for nr, liste in sorted(ziel.items(), key=lambda x: (x[0] < 0, x[0])):
@@ -579,6 +613,8 @@ def _op_genannt(t, andere):
 
 def _nur(s, nur_ergebnis):
     k = ns._satz_ende(s)
+    if ns.regeln_0101():                        # „Ergebnis: Affektion … bei Status post Osteosynthese des Humerus“ ist nicht „Status post Osteosynthese des Humerus.“
+        nur_ergebnis = [x for x in nur_ergebnis if abs(len(x.split()) - len(s.split())) <= 3]
     return any(k == ns._satz_ende(x) for x in nur_ergebnis)
 
 

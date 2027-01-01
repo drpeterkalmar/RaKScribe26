@@ -55,7 +55,7 @@ ERLAUBT = {"Seite links.", "Den Gelenkerguss weglassen.", "Aortensklerose bitte 
 faelle = json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]
 n, neu = 0, []
 for f in faelle:
-    if f["id"].startswith(("NC-", "ZD-")):
+    if f["id"].startswith(("NC-", "ZD-", "NR-")):       # dort stehen Anweisungen mit Absicht
         continue
     for e in f.get("ereignisse") or []:
         t = e.get("text") or ""

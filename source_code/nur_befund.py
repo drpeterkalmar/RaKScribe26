@@ -88,6 +88,14 @@ try:                                   # „Es betrifft … rechts“, „Ins Er
     import steuersatz as stz
 except ImportError:                    # alte Fassung ohne Modul
     stz = None
+try:                                   # Ansage nie im Befund, Hörfehler im Nervendiktat (kaiscribe-nerven-regeln-0101-n1)
+    import diktat_ansage as da_
+except ImportError:                    # alte Fassung ohne Modul
+    da_ = None
+try:                                   # Empfehlung nur ins Ergebnis, diktiertes Ergebnis nie doppelt (kaiscribe-nerven-regeln-0101-n1)
+    import ergebnis_ort as eo
+except ImportError:                    # alte Fassung ohne Modul
+    eo = None
 try:
     import misheard as mh              # kaiscribe-hoerfehler-rg-n1: persönliche Hörfehler (nur person_*)
 except ImportError:                    # pragma: no cover
@@ -307,6 +315,18 @@ def funktion_an(name, kuerzel=None, uebung=None):
         return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung") or []]
     k = gd.ORDI.get()
     return bool(k) and not gd.funktion_aus(k, name) and k in [str(x).strip().lower() for x in e.get("ordi") or []]
+
+
+def regel_an(name, kuerzel=None):
+    """Georgs Regeln vom 01.01.2027 (kaiscribe-nerven-regeln-0101-n1): in der Übung mit seiner Textquelle (rg), in der Ordi der Schalter
+    bzw. die Rückweg-Datei. kp nie."""
+    if gd is None or not ng._uebungstexte_an():
+        return False
+    if gd.ORDI.get():
+        return funktion_an(name, kuerzel)
+    u = gd.UEBUNG.get()
+    k = str((u if isinstance(u, str) else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+    return not k or k in [str(x).strip().lower() for x in (regeln().get(name) or {}).get("uebung") or []]
 
 
 def klassifikation_erkennen_an(kuerzel=None):
@@ -2714,6 +2734,16 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     if ereignisse and funktion_an("brust_regeln", kuerzel):     # „das Hüftgelenk bitte rauslöschen“ bei mehreren Untersuchungen
         import brust_regeln as bre  # noqa: PLC0415
         intern, basis, ereignisse, unt_weg = bre.untersuchung_weg(intern, basis, ereignisse)
+    an_h, nerv, n_wahl = [], False, ""
+    if da_ is not None and regel_an("ansage_nie_im_befund", kuerzel):
+        nerv = ns is not None and regel_an("nerven_regeln", kuerzel) and ns.regeln_0101() and nerv_fall(basis or intern, ereignisse, cas, kuerzel)
+        if nerv:
+            ereignisse, n_wahl = da_.wahl_lesen(ereignisse)
+        ereignisse, an_h = da_.vorbereiten(ereignisse, intern or basis, nerv, cv.regionen)
+    if eo is not None and br_lauf is None and regel_an("empfehlung_ergebnis", kuerzel):
+        ereignisse = [dict(e, text=eo.trennen(str(e.get("text") or ""), lambda s: befehl(s) is not None or stz is not None and stz.befehlssatz(s))) if (e or {}).get("art", "diktat") == "diktat" else e for e in ereignisse or []]
+    if eo is not None and br_lauf is None and regel_an("ergebnis_diktiert", kuerzel):
+        ereignisse = [dict(e, text=eo.teilen(str(e.get("text") or ""))) if (e or {}).get("art", "diktat") == "diktat" else e for e in ereignisse or []]
     if _nachsatz_ort(kuerzel) or any((e or {}).get("art") == "cursor" for e in ereignisse or []):
         import nachsatz as nas  # noqa: PLC0415 – baut auf diesem Modul auf
         ns_an = _nachsatz_ort(kuerzel)
@@ -2761,6 +2791,18 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
             ke.HAND.reset(marke_g)
     if vt and vt not in st.hinweise:
         st.hinweise.append(vt)
+    if eo is not None and regel_an("empfehlung_ergebnis", kuerzel):
+        st.hinweise = eo.ohne_empfehlung(st.hinweise, cv.regionen)
+    if nerv:                                   # kaiscribe-nerven-regeln-0101-n1: nie still Rohdiktat ohne Ergebnis, Seite fehlt → Hinweis
+        zeilen_n = da_.wahl_zeilen(n_wahl, st.hinweise, st.text)
+        st.klass_vorschlag = list(st.klass_vorschlag or []) + zeilen_n
+        if zeilen_n and not n_wahl:
+            st.hinweise = list(dict.fromkeys(da_.NERV_WAEHLEN.format(s=h.split("„", 1)[-1].rstrip("“")) if h.startswith(ns.NERV_UNKLAR[:18]) else h for h in st.hinweise))
+        st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + da_.offene_punkte(st.hinweise)))
+        st.stt_hinweise = list(dict.fromkeys(list(da_.STT_BEGRIFFE) + list(st.stt_hinweise or [])))
+    if an_h:                                   # Ansage nur am Nerv erkannt: nichts verschwindet still
+        st.hinweise += [h for h in an_h if h not in st.hinweise]
+        st.klaeren = list(dict.fromkeys(list(st.klaeren or []) + an_h))
     # Nachtrag 9/10: Diktat ohne Vorlage → Hinweis je Leistung ohne Vorlage; Sammelposten wie „24/30“ bleiben still
     ohne = [(x.get("text") or x.get("kurz") or "").strip() for x in (leistungen or []) if isinstance(x, dict)
             and not x.get("vorlage") and not re.match(r"^\s*\d+\s*[/x×]\s*\d+\s*$", x.get("text") or "")]
@@ -2782,6 +2824,13 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     if ns_an:
         st.cursor = {"an": True, **({"pos": am_cursor["pos"]} if am_cursor and am_cursor["woertlich"] and am_cursor["pos"] is not None else {})}
     return st
+
+
+def nerv_fall(text, ereignisse, cas, kuerzel):
+    """Nervensonographie? Gebucht, im Titel oder (ohne Gerüst) im Diktat."""
+    if ns.aktiv_im_fall(cas, kuerzel) or any(_NERV_TITEL.search(z) for z in str(text or "").split("\n") if z.startswith("## ")):
+        return True
+    return not str(text or "").strip() and ns.diktat_ist_nerv(" ".join(str((e or {}).get("text") or "") for e in ereignisse or []), kuerzel)
 
 
 def _nachsatz_ort(kuerzel):
@@ -3902,6 +3951,17 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if df is not None and intern_neu.strip() and ng._uebungstexte_an():      # Georg 28.12.2026: „Bild wie bei“, „Suspekt auf …“, „Kompatibel mit“, direkt
         intern_neu, f_neu, f_pz = df.anwenden(intern_neu, hf_dikt, intern, ergaenzen=not any(op[0] in ("streiche", "wort_weg", "erg_zeile") for op in ops))
         gek, nd_pz = gek + f_neu, nd_pz + f_pz
+    if eo is not None and intern_neu.strip():  # kaiscribe-nerven-regeln-0101-n1 (Georg 01.01.2027): gilt für jeden Weg, auch nach der KI
+        nerv = ns is not None and ns.regeln_0101() and nerv_an
+        brust = _LAUF_BRUST.get() is not None        # Brust: ein Punkt je Läsion, das rechnet brust_regeln
+        if not brust and regel_an("ergebnis_diktiert", kuerzel) and not _hand_stand():
+            intern_neu, e_neu, e_h = eo.diktiertes_ergebnis(intern_neu, [schreibweisen_nb(s.text) for s in D if s.nur_ergebnis], nerv)
+            gek, nd_pz = gek + e_neu, nd_pz + e_h
+        if not brust and regel_an("empfehlung_ergebnis", kuerzel):
+            intern_neu, e_neu = eo.empfehlung(intern_neu, hf_dikt)
+            gek = gek + e_neu
+        if regel_an("ansage_nie_im_befund", kuerzel):
+            intern_neu = eo.ansage_weg(intern_neu, hf_dikt, cv.regionen)
     br_fehlt = False
     if intern_neu.strip() and mammo_herd_an(kuerzel) and ba.ist_brust(intern_neu, leistungen):    # kaiscribe-mammo-herd-normalsatz-n1
         intern_neu, h_neu, br_fehlt = mammo_herd_stand(st, intern_neu, D, ops, um, leistungen)
@@ -3925,7 +3985,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         intern_neu, n_br, br_h, br_k = bre.abschliessen(intern_neu, _LAUF_BRUST.get(), [(z["anker"]["satz"], z["satz"]) for z in (st.birads or {}).get("zeilen") or []])
         gek, br_h, br_k = gek + n_w + n_br, br_h + w_hin, br_k + w_hin
         st.rot = [r for r in st.rot if not r.strip().startswith("⚠") or r.strip() in intern_neu]
-    if intern_neu.strip() and funktion_an("brust_regeln", kuerzel):     # Georg 01.01.2027: Empfehlungen nur im Ergebnis, alle Untersuchungen
+    if intern_neu.strip() and funktion_an("brust_regeln", kuerzel) and (_LAUF_BRUST.get() is not None or funktion_an("empfehlung_ergebnis", kuerzel)):     # Georg 01.01.2027: Empfehlungen nur im Ergebnis, alle Untersuchungen
         import brust_regeln as bre  # noqa: PLC0415
         intern_neu, n_br = bre.empfehlungen_ins_ergebnis(intern_neu, [x for s in D if s.herkunft not in _VORSCHLAG for x in (s.text, _um(s.text, um))],
                                                           _LAUF_BRUST.get() is not None)

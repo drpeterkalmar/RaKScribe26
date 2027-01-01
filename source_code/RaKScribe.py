@@ -8571,6 +8571,12 @@ class RaKScribeApp(ctk.CTk):
                 f"Boost {_stt.CHIRP_SM_BOOST})")
         return an
 
+    def _stt_fall_begriffe(self):
+        """kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027): Begriffe des Nervendiktats (Nervenkoaptation, Osborne Faszie …) für die
+        Spracherkennung, nur solange ein Nervenfall offen ist. Die Kette nennt sie (Stand.stt_hinweise), sonst leer."""
+        st = getattr(getattr(self, "_nb", None), "stand", None)
+        return [w for w in getattr(st, "stt_hinweise", None) or [] if _nbs.nb.da_ is not None and w in _nbs.nb.da_.STT_BEGRIFFE]
+
     def _endtext_wahl(self):
         """kaiscribe-transcribe1-umstellung-n1 (Peter 14.12.2026): Endtext-Spracherkennung für den Befunder des offenen
         CAS-Diktats aus der Schalter-Datei (STT_DATEI) → (art, info). Ohne CAS-Auftrag oder ohne Datei → chirp_3."""
@@ -10073,6 +10079,7 @@ def main():
     global messagebox
     messagebox = _DialogWeiche(messagebox, app)   # kaiscribe-kompakt-n1: im Kompaktmodus keine Popups
     _stt.SM_AKTIV = getattr(app, "_chirp_sm_an", None)   # chirp-fachwortliste-n1: Fachwortliste nur für Kürzel in CHIRP_SM
+    _stt.FALL_BEGRIFFE = getattr(app, "_stt_fall_begriffe", None)   # nerven-regeln-0101-n1: Begriffe des Nervendiktats (rg)
     _stt.T1_WAHL = getattr(app, "_endtext_wahl", None)   # transcribe1-umstellung-n1: Schalter je Befunder des CAS-Diktats
     if minimiert:
         # Nur als Symbol in die Taskleiste, ohne Fenster im Vordergrund (kein Fokus-Klau, z. B. bei der CAS-Anmeldung).

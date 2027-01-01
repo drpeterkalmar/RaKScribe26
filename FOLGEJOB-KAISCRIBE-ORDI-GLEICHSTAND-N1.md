@@ -22,6 +22,10 @@ Fest: je Abend ein Tausch, Testpatient 451898 nie vidieren, CAS nicht ändern, n
 | klassifikation_erkennen | Grad aus der Beschreibung, Vorschlagszeile |
 | handsatz_bleibt | von Hand eingefügter Normalsatz bleibt |
 | ohne_vorlage | Untersuchung ohne Vorlage / DEXA wieder in der alten Ansicht |
+| nerven_regeln | Nervenregeln vom 01.01.2027 abends (Hörfehler, Osborne, Luxation, Maße, Auswahl des Nervs) |
+| ansage_nie_im_befund | Ansage der Untersuchung als eigener Satz, nie im Befund |
+| empfehlung_ergebnis | Empfehlung nur ins Ergebnis |
+| ergebnis_diktiert | diktiertes Ergebnis nie doppelt |
 
 Alles zusammen: `ganzes_diktat.json` `{"rg": "aus"}` → rechnet wie vor dem ganzen Diktat, damit sind auch alle Funktionen oben aus. Rho: `rho_automatisch.json`. Letzter Weg: `vm_tausch.py zurueck`.
 

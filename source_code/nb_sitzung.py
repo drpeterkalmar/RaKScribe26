@@ -119,7 +119,8 @@ def ganz_schalter(pfad, kuerzel):
 # ───────────── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „Am 7.1. … muss alles ganz gleich sein“) ─────────────
 # Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
 FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
-              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes", "brust_regeln")
+              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes", "brust_regeln",
+              "nerven_regeln", "ansage_nie_im_befund", "empfehlung_ergebnis", "ergebnis_diktiert")
 
 
 def funktionen_schalter(pfad, kuerzel):

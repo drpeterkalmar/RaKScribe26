@@ -44,6 +44,8 @@ _KOPF = re.compile(r"^\s*(?:(?:hochauflösende[rn]?\s+)?(?:nerven\s?-?)?(?:sonog
                    r"(?:(?:des|der|vom|am)\s+)?(?:nervus|nervi|n\.)\s*(?:medianus|ulnaris)(?:\s+" + _SD + r")?" + _NA, _K)
 _KURZKOPF = re.compile(r"^\s*(?:nervus|n\.)\s*(?:medianus|ulnaris)(?:\s+" + _SD + r")?\s*[.,:;]?\s*$", _K)
 SEITE_OFFEN = "Seite nicht genannt: „{s}“ – steht nicht im Befund, bitte prüfen"
+SULCUS_NORM = 10            # mm², Georg 01.01.2027 (nervensono._CSA_NORM_NEU)
+SULCUS_OFFEN = "Sulcus nervi ulnaris: auffällig beschrieben, aber kein Sulcus-nervi-ulnaris-Syndrom diktiert – Ergebnis bitte prüfen"
 FEHLT = "{t}: „{s}“ ist diktiert, fehlt aber – bitte prüfen"
 
 
@@ -528,7 +530,8 @@ def ergebnistext(a, s, nerv, seite):
         x = re.sub(r"(\bmit\s+(?:(?:\w+\s+bis|teils|teilweise)\s+)?\w+e)n(\s+)atrophiezeichen", r"\1r\2Atrophie", x, flags=_K)
         x = re.sub(r"(?<=\w)atrophiezeichen", "atrophie", x, flags=_K)
         x = re.sub(r"atrophiezeichen", "Atrophie", x, flags=_K)
-        x = re.sub(r"\s+vo[nm]\s+(?:nervus|n\.)\s+\w+\s+versorgten?(?=\s)", "", x, flags=_K)
+        if not ns.regeln_0101():                              # Georg 01.01.2027: der Nervenzusatz zur Muskulatur wird nie gekürzt
+            x = re.sub(r"\s+vo[nm]\s+(?:nervus|n\.)\s+\w+\s+versorgten?(?=\s)", "", x, flags=_K)
         x = re.sub(r"\bder\s+(\w+muskulatur)\s+und\s+(?=\w+muskulatur)", r"der \1 und der ", x, flags=_K)
     if a in ("A", "TV"):
         return mit(x)
@@ -705,16 +708,49 @@ class Einbau:
             self.z[zeilen[-1]] += "\n\n" + " ".join(block)
             self.ab.neu += block
 
+    def _luxation(self):
+        """Georg 01.01.2027 (ersetzt 31.12.2026): die Luxation steht nur im Befund. Ist sie der einzige Befund am N. ulnaris, steht sie im Ergebnis,
+        „ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms“ – außer Maß oder Befund im Sulcus sprechen dagegen.
+        → (Ergebnispunkt, "" = nur Befund, None = bisheriger Weg; Hinweis)"""
+        import nerv_diagnose as nd   # noqa: PLC0415
+        l_s = [(a, s) for a, s in self.eigen if a in ("L", "L+")]
+        if self.nerv != "ulnaris" or not l_s:
+            return None, ""
+        nur = next((s for s in ns.NUR_ERGEBNIS.get() if art(s, "ulnaris") in ("L", "L+")), "")
+        if nur:                                               # „Ergebnis: Luxation …“ ausdrücklich diktiert
+            return ergebnistext("L", nur, "ulnaris", self.ab.sd or self.ab.seite), ""
+        alle = list(self.ab.dikt)
+        rest = [s for s in alle if art(s, "ulnaris") not in ("L", "LN", "T", "N", "DN") and (ns.patho(s) or art(s, "ulnaris") == "L+")]
+        diag = {w for s in alle for o, w in nd.diagnosen(s).items() if o == "sulcus"}
+        breit = any(float(n.replace(",", ".")) >= SULCUS_NORM for s in alle if not re.search(r"guyon|unterarm|oberarm|handgelenk|axill", s, _K) for n in re.findall(r"(\d+(?:,\d+)?)\s*" + _MM, s))
+        druck = any(re.search(r"sul[ck]us|osborne|[kc]ubital", s, _K) and any(not nd._verneint(s, m) for rx in (nd._KOMPR, nd._FLACH) for m in rx.finditer(s)) for s in alle)
+        zeilen = "\n".join(self.z[i] for i in sorted({self.t.kopf, *self.t.e}) if self.z[i] is not None).split("## Ergebnis")[-1].split("\n") if self.t.kopf is not None else []
+        erg = [x for z in zeilen if z.strip() for x in bt._satzliste(re.sub(r"^\s*\d+\.\s+", "", z))]
+        offen = (breit or druck) and not diag and not any(nd._DIAG["sulcus"].search(x) for x in erg)
+        h = SULCUS_OFFEN if offen else ""
+        da = [x for x in erg if not bt._NORMAL_ERG.match(x) and not re.match(r"(?:\w+\s+)?(?:sub)?luxation", x, _K)]
+        if rest and (da or any(a in ("A", "TV") for a, _s in self.eigen)):
+            return "", h
+        a, s = l_s[0]
+        x = ergebnistext(a, s, "ulnaris", "").rstrip(". ")
+        x = re.sub(r"\bsul[ck]us\b(?!\s+(?:nervi|n\.))", "Sulcus nervi ulnaris", x, count=1, flags=_K)
+        sd = ns.seite_finden(x) or self.ab.sd or self.ab.seite
+        x = " ".join(ns._SEITE_RE.sub(" ", x).split()) + (f" {sd}" if sd else "")
+        return _punkt(x if offen or rest or diag else x + " ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms"), h
+
     # ── Ergebnis ──
     def _ergebnis(self):
         t, z = self.t, self.z
-        punkte = [(a, x) for a, s in self.eigen for x in [ergebnistext(a, s, self.nerv, self.ab.sd or ("" if a in ("L", "L+") else self.ab.seite))] if x]
+        lux, lux_h = self._luxation() if ns.regeln_0101() else (None, "")
+        if lux_h:
+            self.ab.h.append(lux_h)
+        punkte = [(a, x) for a, s in self.eigen for x in [lux if lux is not None and a in ("L", "L+") else ergebnistext(a, s, self.nerv, self.ab.sd or ("" if a in ("L", "L+") else self.ab.seite))] if x]
         nie = {bt._norm(y) for a, s in self.eigen for y in (s, _ohne_seite(s), befundtext(a, s, self.nerv))} - {bt._norm(x) for _a, x in punkte}
         if t.kopf is not None and z[t.kopf] is not None:
             for i in list(t.punkte(z)):
                 alle = bt._satzliste(re.sub(r"^\s*\d+\.\s+", "", z[i]))
                 frei = [s for s in alle if bt._norm(s) not in nie and bt._norm(_ohne_seite(s)) not in nie and not (
-                    punkte and bt._NORMAL_ERG.match(s)) and not (any(a in ("L", "L+") for a, _x in punkte) and re.match(r"(?:sub)?luxation", s, _K))]
+                    punkte and bt._NORMAL_ERG.match(s)) and not (any(a in ("L", "L+") for a, _x in (self.eigen if lux is not None else punkte)) and re.match(r"(?:sub)?luxation", s, _K))]
                 if len(frei) != len(alle):
                     bt._erg_setzen(t, z, i, " ".join(frei))
         if not punkte:
@@ -771,6 +807,8 @@ def kontrolle(ab, eigen):
     nb, ne, h = bt._norm(bef), bt._norm(erg), []
     for a, s in eigen:
         b, e = befundtext(a, s, ab.nerv), ergebnistext(a, s, ab.nerv, ab.seite)
+        if a in ("L", "L+") and ns.regeln_0101():
+            e = ""                                            # steht nur im Befund (Georg 01.01.2027)
         if b and bt._norm(b) not in nb or e and bt._norm(e)[:25] not in ne:
             h.append(FEHLT.format(t=ab.t.titel, s=s.rstrip(".")))
     for s in ab.dikt:

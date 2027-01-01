@@ -8279,7 +8279,8 @@
      "kein nachweis eines schnappens",
      "return \"LN\""
     ]
-   }
+   },
+   "notiz": "Teil „eigener Ergebnispunkt“ am 01.01.2027 ersetzt durch nr-luxation (Georg 19:21/19:24); der Rest gilt weiter."
   },
   {
    "id": "na-guyon",
@@ -8798,6 +8799,268 @@
     ],
     "tests/offline/test_notiz_hermes.py": [
      "doch in den Befund"
+    ]
+   }
+  },
+  {
+   "id": "nr-ansage",
+   "titel": "Alle Untersuchungen: Die Ansage („Sonographie des Nervus …“, „MRT des Kniegelenks rechts“) bestimmt nur Überschrift, Nerv und Seite. Sie steht nie in Befund oder Ergebnis, auch ohne Satzzeichen dahinter.",
+   "quelle": "Georg Riegler 01.01.2027 19:10 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter ansage_nie_im_befund in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/diktat_ansage.py": [
+     "def ansage_trennen("
+    ],
+    "source_code/ergebnis_ort.py": [
+     "def ansage_weg("
+    ],
+    "nur_befund_regeln.json": [
+     "\"ansage_nie_im_befund\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-ansage-verhoert",
+   "titel": "Nervensonographie: Der am Anfang genannte Nerv bestimmt die Vorlage, auch wenn „Sonographie“ verhört ist; die verhörten Wörter stehen nie im Befund. Klingt es nicht nach Sonographie, steht ein Hinweis daneben. Ein Befundwort („Hypoplasie des Nervus …“) ist keine Ansage.",
+   "quelle": "Georg Riegler 01.01.2027 19:25 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/diktat_ansage.py": [
+     "def _ansage_nerv(",
+     "ANSAGE_GELESEN"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-hoerfehler",
+   "titel": "Nur im Nervendiktat: Osborne Faszie, „mäßiger die“ vor der Diagnose = mäßiggradig, „messbare Verdickung“ = mäßiggradige, Denervationssyndrom = Denervationsödem, Handgelenksextensoren, Ellbogenflexion, Nervendehiszenz, ebendort; „Klammer auf … Klammer zu“ auch mit Abkürzung. Adaption, Adaptation und Koaptation bleiben wie diktiert und gehen als Begriffe an die Spracherkennung.",
+   "quelle": "Georg Riegler 01.01.2027 19:10–19:28 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/diktat_ansage.py": [
+     "_HOER = [",
+     "def klammern(",
+     "STT_BEGRIFFE"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-osborne",
+   "titel": "N. ulnaris: Kompression oder Abflachung an der Osborne Faszie diktiert → der Normalsatz nennt nur noch die mediale Tricepsmuskulatur („Ansonsten keine Kompression des Nervs durch die mediale Tricepsmuskulatur bei Armflexion.“). Die Abflachung ist neben dem Syndrom kein eigener Ergebnispunkt.",
+   "quelle": "Georg Riegler 01.01.2027 19:14 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nerv_diagnose.py": [
+     "def _osborne_rest("
+    ],
+    "source_code/nerven_ort.py": [
+     "TRICEPS_REST"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-muskel-nerv",
+   "titel": "Ergebnis: „vom N. … versorgt“ wird nie gekürzt. „Atrophie der Handmuskulatur“ bekommt den untersuchten Nerv dazu, der Normalsatz zu dessen Handmuskeln fällt weg. Das Denervationsödem neben einer Atrophie steht nur im Befund.",
+   "quelle": "Georg Riegler 01.01.2027 19:10–19:26 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nerven_ort.py": [
+     "def muskel_ergebnis("
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-masse",
+   "titel": "Ergebnis ohne Maße: auch mehrere Werte („… 30 mm² proximal und 20 mm² distal“) fallen ganz weg, nie bleibt ein Satzrest.",
+   "quelle": "Georg Riegler 01.01.2027 19:21 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "def masse_weg("
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-luxation",
+   "titel": "Ersetzt na-luxation (Ergebnis): Die Luxation des N. ulnaris steht nur im Befund. Ist sie der einzige Befund, steht sie im Ergebnis mit „ohne sichere sonographische Zeichen eines Sulcus-nervi-ulnaris-Syndroms“. Ab 10 mm² im Sulcus oder bei Druckläsion, Abflachung, Einengung ohne Syndrom kommt statt des Zusatzes ein Hinweis neben den Befund.",
+   "quelle": "Georg Riegler 01.01.2027 19:21/19:24 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nerv_aussagen.py": [
+     "def _luxation(",
+     "SULCUS_OFFEN"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-kompatibel",
+   "titel": "Nervensonographie: „kompatibel mit …“ steht nur im Ergebnis, am Punkt des Befunds.",
+   "quelle": "Georg Riegler 01.01.2027 19:26 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nerven_ort.py": [
+     "_KOMPATIBEL"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-nerv-waehlen",
+   "titel": "Kein Nerv erkannt: nie still Rohdiktat ohne Ergebnis. Neben dem Befund steht „Nerv nicht erkannt, bitte wählen“ mit einem Knopf je Nerv. Eine diktierte Auffälligkeit ohne Ergebnis sperrt die Freigabe.",
+   "quelle": "Georg Riegler 01.01.2027 19:25 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/diktat_ansage.py": [
+     "NERV_WAEHLEN",
+     "def wahl_lesen("
+    ],
+    "tools/uebung/soll_faelle.py": [
+     "def ergebnis_gate("
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-seite",
+   "titel": "Nervensonographie ohne diktierte Seite: Hinweis neben dem Befund und gelb im Schreibraum, die Seite wird nie geraten.",
+   "quelle": "Georg Riegler 01.01.2027 19:10 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/diktat_ansage.py": [
+     "def offene_punkte("
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-normwert-stelle",
+   "titel": "Der Normwert hinter einem Maß gilt auch, wenn die Stelle im Satz davor genannt ist, und bei „ca. 5 bis 6 mm²“.",
+   "quelle": "Georg Riegler 01.01.2027 19:29 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter nerven_regeln in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "_ORT_WORT"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nerven_regeln\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-empfehlung",
+   "titel": "Alle Untersuchungen: „… empfohlen/empfehlenswert/indiziert“ und „(Verlaufs)Kontrolle in …“ stehen nur im Ergebnis, auch als Nebensatz hinter einem Befund; sie gehen nie verloren. Keine Empfehlung: Anlass („zur Verlaufskontrolle“). DEXA-Satz, Vorbefund und Leistungen ohne Vorlage unverändert.",
+   "quelle": "Georg Riegler 01.01.2027 18:43 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter empfehlung_ergebnis in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/ergebnis_ort.py": [
+     "def empfehlung("
+    ],
+    "nur_befund_regeln.json": [
+     "\"empfehlung_ergebnis\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
+    ]
+   }
+  },
+  {
+   "id": "nr-ergebnis-diktiert",
+   "titel": "Alle Untersuchungen: Ist das Ergebnis diktiert, kommt ein abgeleiteter Punkt nur dazu, wenn er dort noch nicht steht. „A und die B“ sind zwei Punkte, ein fehlender Grad kommt aus der Beschreibung.",
+   "quelle": "Georg Riegler 01.01.2027 19:28/19:29 – kaiscribe-nerven-regeln-0101-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung und Ordi nur rg (Schalter ergebnis_diktiert in nur_befund_regeln.json); kp unverändert",
+   "pruefwort": {
+    "source_code/ergebnis_ort.py": [
+     "def teilen(",
+     "def diktiertes_ergebnis("
+    ],
+    "nur_befund_regeln.json": [
+     "\"ergebnis_diktiert\""
+    ],
+    "tests/offline/test_nerven_regeln_0101.py": [
+     "def check("
     ]
    }
   }

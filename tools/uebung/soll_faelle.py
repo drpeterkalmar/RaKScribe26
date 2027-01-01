@@ -478,6 +478,33 @@ def einheit_gate(erg, quelle=None):
         return [e["id"] for e in erg if br.einheiten_gemischt((e.get("ist") or {}).get("text") or "")]
 
 
+def ergebnis_gate(erg, quelle=None):
+    """kaiscribe-nerven-regeln-0101-n1 (Georg Riegler 01.01.2027 zu RH63): [(id, Satz)] aller Nervenabschnitte mit auffälliger Beschreibung,
+    aber ohne Ergebnis – außer der Hinweis „Nerv nicht erkannt, bitte wählen“ steht daneben. None = Fassung kennt die Regel nicht."""
+    import befund_kette as BK  # noqa: PLC0415
+    f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
+    with f._eingesetzt():
+        import nervensono as ns  # noqa: PLC0415
+        if not hasattr(ns, "regeln_0101"):
+            return None
+        out = []
+        texte = {x["id"]: x.get("texte") for x in faelle_lesen()}
+        for e in erg:
+            if not texte.get(e["id"]) or not e["id"].startswith(("ND-", "NA-", "NA2-", "NC-", "NR-", "LB2-", "LB3-", "UD-")):
+                continue                           # nur Fälle mit Georgs Textquelle (dort gelten die Regeln)
+            if any(str(h).startswith("Nerv nicht erkannt, bitte wählen") for h in e["ist"].get("hinweise") or []):
+                continue
+            for ab in re.split(r"(?m)^## (?!Befund|Ergebnis)", e["ist"].get("text") or "")[1:]:
+                titel, _x, rest = ab.partition("\n")
+                bef, _x, er = rest.partition("## Ergebnis")
+                if not re.search(r"nerv|\bN\. |plexus", titel, re.I) or er.strip():
+                    continue
+                s = next((s for s in re.split(r"(?<=\.)\s+(?=[A-ZÄÖÜ])", bef) if ns.krank(re.sub(r"(?i)\bohne (?:Nachweis|Hinweis)\b[^.;,]*", "", s)) and not re.match(r"\s*(?:kein|ansonsten|der m|die )", s, re.I)), "")
+                if s:
+                    out.append((e["id"], s[:120]))
+        return out
+
+
 def nummern_gate(erg, quelle=None):
     """rh9-n2 (Georg 20.12.2026 „Es muss immer klappen“): [(id, fehler)] aller Ist-Texte mit unnummeriertem Ergebnis-Punkt
     (≥ 2 Punkte) bzw. Laufsatz; None = Fassung kennt die Prüfung noch nicht."""
@@ -606,6 +633,11 @@ def main():
         print(f"{'✅' if not ng_ else '❌'} SOLL Ergebnis-Punkt ohne Nummer/Laufsatz = {len(ng_)}"
               + "".join(f"\n   {i}: {x}" for i, x in ng_[:20]))
         rot = rot or bool(ng_)
+    oe = ergebnis_gate(erg, a.quelle)
+    if oe is not None:
+        # kaiscribe-nerven-regeln-0101-n1 (Georg 01.01.2027, 11d): HARTES GATE – diktierte Auffälligkeit am Nerv ohne Ergebnis und ohne Auswahl
+        print(f"{'✅' if not oe else '❌'} SOLL Nerv: Auffälligkeit diktiert, kein Ergebnis = {len(oe)}" + "".join(f"\n   {i}: {x}" for i, x in oe[:20]))
+        rot = rot or bool(oe)
     ag = ansage_gate(erg, a.quelle)
     if ag is not None:
         # Regel rh23-ansage-ueberall: HARTES GATE – kein Ansagewort als Text, nichts doppelt

@@ -637,6 +637,24 @@ def antworten():
     return nb.funktion_an("nerven_antworten")
 
 
+def regeln_0101():
+    """Nervenregeln vom 01.01.2027 abends (kaiscribe-nerven-regeln-0101-n1, Georg Riegler 19:30 „bauen. als regel in der Übung und in der
+    Ordi.“): nur mit seiner Textquelle (rg), kp nie. Ordi: Schalter nerven_regeln.ordi bzw. Rückweg-Datei."""
+    if not eigene_texte():
+        return False
+    import nur_befund as nb      # noqa: PLC0415
+    return nb.regel_an("nerven_regeln")
+
+
+class Muster:
+    """Regex mit Zusatz, der nur mit regeln_0101() gilt: alt allein bzw. alt|dazu. Verhält sich wie ein übersetztes Muster."""
+    def __init__(self, alt, dazu):
+        self.alt, self.neu = re.compile(alt, re.I), re.compile(f"(?:{alt})|(?:{dazu})", re.I)
+
+    def __getattr__(self, name):
+        return getattr(self.neu if regeln_0101() else self.alt, name)
+
+
 def nachdiktat_hand(intern, diktat, cas=None):
     """Nachdiktat in einen von Hand geänderten Nervenbefund (nerven-diagnose-n1, nur Übung): Der Text bleibt, das Diktat kommt dazu –
     sofern es keinen neuen Nerv und keinen Eingriff bringt (dann wie bisher eigene Abschnitte)."""
@@ -688,12 +706,19 @@ TARSAL_NORM = 16
 _CSA_WERT = re.compile(r"(?:Querschnittsfläche|Querschnitt|CSA)[^.;\n]*?\d+(?:,\d+)?\s*mm²", re.I)
 
 
+_ORT_WORT = re.compile(r"sul[ck]us|oberarm|unterarm|axill|ellen|ellbogen|handgelenk|hohlhand|finger|[kc]arpal|guyon|[kc]ubital|ramus|\br\.\s|frohse|supinator|wartenberg|fibula|poplitea|kniekehle|tarsal|"
+                       r"unterschenkel|oberschenkel|septum|epicond|pronator|leiste|fuß|narbe|ebene|asis|spina|clavic|klavik|foramen", re.I)
+
+
 def _csa_normwert(body, nerv_id, saetze):
+    neu, ort_s = regeln_0101(), ""
     for s in saetze:
-        m = _CSA_WERT.search(s)
+        ohne_ort = neu and not _ORT_WORT.search(s)
+        ort_s = s if not ohne_ort else ort_s      # „… auf Höhe des Sulcus. Kein Nachweis einer Verdickung mit 6 mm².“: gemeint ist dieselbe Stelle
+        m = _CSA_WERT.search(re.sub(r"(?<=\bca)\.", "\u200b", s) if neu else s)      # „von ca. 5 bis 6 mm²“
         if m is None or s not in body or re.search(r"norm", s, re.I):
             continue
-        ort = [n for i, rx, n in _CSA_NORM if i == nerv_id and re.search(rx, s, re.I)]
+        ort = [n for i, rx, n in _CSA_NORM if i == nerv_id and re.search(rx, ort_s if ohne_ort else s, re.I)]
         if eigene_texte():
             ort = [_CSA_NORM_NEU.get((nerv_id, n), n) for n in ort]
         if len(ort) == 1 and ort[0]:
@@ -959,6 +984,14 @@ def _planen(diktat, cas=None, geruest_teile=(), angaben=()):
             # „Druckläsion am Oberarm.“) – der ausgeschriebene Nerv bzw. der eine gebuchte Nerv ist gemeint
             n3 = nerv_finden(s) if re.search(r"(?<![a-zäöüß])(?:nervus|n\.)\s*[a-zäöüß]", s, re.I) else None
             if n3 is None and nerv_finden(s) is None and not unbekannter_nerv(s):
+                n3 = next((Nerv(i, name, v) for i, name, v, _rx in _NERV_RE if v in cas_v), None)
+            if n3 is not None:
+                finde_oder_neu("nerv", n3, seite_finden(s)).saetze.append(s)
+                continue
+        if akt is None and not _nur_fuell(s.rstrip(".")) and not nur_eingriff and regeln_0101():
+            # Georg 01.01.2027 (11a): der am Anfang genannte bzw. der eine gebuchte Nerv gilt, auch wenn die Ansage davor nicht verstanden ist
+            n3 = nerv_finden(s) if re.search(r"(?<![a-zäöüß])(?:nervus|nervi|n\.|plexus)\s*[a-zäöüß]", s, re.I) else None
+            if n3 is None and nerv_finden(s) is None and not unbekannter_nerv(s) and len(cas_v) == 1 and not _EIGENE_STRUKTUR.search(s) and not _ist_unauffaellig(s):
                 n3 = next((Nerv(i, name, v) for i, name, v, _rx in _NERV_RE if v in cas_v), None)
             if n3 is not None:
                 finde_oder_neu("nerv", n3, seite_finden(s)).saetze.append(s)
@@ -1648,15 +1681,40 @@ def _nummerierte_punkte(a, intern):
     return kopf_t + "## Ergebnis\n" + "\n".join(punkte)
 
 
+_ZAHL_MM = r"(?:(?:ca\.|circa|etwa|bis\s+zu|von|mit)\s+)*\d+(?:[.,]\d+)?(?:\s*(?:bis|-|–|auf)\s*\d+(?:[.,]\d+)?)?(?:\s*(?:mm²|mm2|quadratmillimeter))?(?:\s*\([^()]*\))?"
+_MASS_ORT = (r"(?:\s+(?:(?P<o{n}>(?:(?:weiter|knapp|unmittelbar)\s+)?(?:im|am|an\s+der|in\s+der|auf\s+höhe|proximal\s+(?:des|der|vom)|distal\s+(?:des|der|vom))\s+(?:(?!und\b|sowie\b)[^\s,;]+)(?:\s+(?!und\b|sowie\b|bzw|mit\b|ohne\b|bei\b|\d)[^\s,;]+){{0,3}})|"
+             r"(?:weiter\s+)?(?:proximal|distal|zentral|mittig|präoperativ|prästenotisch|poststenotisch|rechts|links)))?")
+_MASSE = re.compile(r",?\s*(?:(?:mit|bei|und)\s+(?:einer\s+)?)?(?:einer\s+)?(?:(?:Querschnittsflächen?|CSA|Querschnitt)(?:\s+des\s+Nervs)?\s+)" + _ZAHL_MM + _MASS_ORT.format(n=1)
+                    + r"(?:\s*(?:,\s*(?:und\s+|sowie\s+)?|und\s+|sowie\s+|bzw\.?\s+|/\s*)" + _ZAHL_MM + _MASS_ORT.format(n=2) + r")+(?=\s*(?:[.,;]|mit\b|bei\b|ohne\b|und\b|sowie\b|wie\b|kompatibel|$))", re.I)
+
+
+_MASS_EINZEL = re.compile(r",?\s*(?:(?:mit|bei)\s+(?:einer\s+)?)?(?:Querschnittsfläche|CSA|Querschnitt)(?:\s+des\s+Nervs)?\s+(?:(?:von|mit|ca\.|circa|etwa|bis\s+zu)\s+)*\d+(?:[.,]\d+)?(?:\s*(?:bis|-|–)\s*\d+(?:[.,]\d+)?)?"
+                          r"\s*(?:mm²|mm2|quadratmillimeter)(?:\s*\([^()]*\))?", re.I)
+
+
+def masse_weg(satz):
+    """Mehrere Werte in einer Maßangabe („mit einer Querschnittsfläche von 30 mm² proximal und 20 mm² distal“): die ganze Angabe fällt weg, nie ein
+    Rest wie „proximal und 20 mm² distal“. Ausgeschriebene Orte bleiben („… am Sulcus und am Oberarm“)."""
+    def f(m):
+        if not re.search(r"mm|quadratm", m.group(0), re.I):
+            return m.group(0)
+        o = [x for x in (m.group("o1"), m.group("o2")) if x]
+        return " " + " und ".join(o) if len(o) == 2 else ""
+    return re.sub(r"\s+([.,;])", r"\1", " ".join(_MASS_EINZEL.sub("", _MASSE.sub(f, satz or "")).split()))
+
+
 def _erg_ohne_csa(satz):
     """Ergebnis = Diagnose, kein Messwert (Regel 3ac): „…, CSA 12 mm²“ / „mit einer Querschnittsfläche von 12 mm²“ raus."""
+    if regeln_0101():
+        satz = masse_weg(satz)
     t = re.sub(r",?\s*(?:mit\s+(?:einer\s+)?)?(?:Querschnittsfläche|CSA)[^.,;\n]*?\d+(?:[.,]\d+)?\s*(?:mm²|mm2|"
                r"quadratmillimeter)(?:\s*\([^()]*\))?", "", satz or "", flags=re.I).strip()
     return t if t.endswith(".") else t + "."
 
 
 EMPFEHLUNG = contextvars.ContextVar("nerv_empfehlung", default=False)      # zusatzdiktat-n1: „Kontrolle in 3 Monaten“ bekommt keine Seite
-_EMPF = re.compile(r"^(?:\d+\.\s*)?(?:Kontroll|Verlaufskontroll|Empfehl|(?:Ergänzend|Weiterführend|Zusätzlich)\w*\s.*(?:empf|MRT|CT\b)|.*\bempfohlen\b)", re.I)
+_EMPF = Muster(r"^(?:\d+\.\s*)?(?:Kontroll|Verlaufskontroll|Empfehl|(?:Ergänzend|Weiterführend|Zusätzlich)\w*\s.*(?:empf|MRT|CT\b)|.*\bempfohlen\b)",
+               r"^.*\b(?:indiziert|empfehlenswert|angeraten|anzuraten|ratsam)\b")
 
 
 def _mit_seite(z, seite, a=None, einzeln=False):

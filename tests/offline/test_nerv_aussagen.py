@@ -109,7 +109,7 @@ check("D ab 6 mm² weder normal noch unauffällig, keine Diagnose", "von 6 mm² 
 
 # ── E: Luxation des N. ulnaris = Schnappen ──
 x, e = je_seite("Luxation des Nervus ulnaris über den Epicondylus medialis. Geringgradiges Sulcussyndrom.", "ulnaris", "rechts")["rechts"]
-check("E diktiert: kein Schnapp-Normalsatz, zweiter Ergebnispunkt", "Schnappens" not in x and re.search(r"^1\. .*yndrom.*\n2\. Luxation des N\. ulnaris", e), (x, e))
+check("E diktiert: kein Schnapp-Normalsatz, nur im Befund (Georg 01.01.2027, vorher zweiter Ergebnispunkt)", "Schnappens" not in x and "Luxation des Nervus ulnaris" in x and "yndrom" in e and "uxation" not in e, (x, e))
 x, e = je_seite("Geringgradiges Sulcussyndrom. Kein Nachweis einer Luxation des Nervs.", "ulnaris", "rechts")["rechts"]
 check("E verneint: Normalsatz bleibt, nicht im Ergebnis", "Schnappens" in x and "uxation" not in e, (x, e))
 

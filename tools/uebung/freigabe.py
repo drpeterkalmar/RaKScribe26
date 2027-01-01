@@ -103,6 +103,9 @@ def pruefen(ohne_vm=False, browser_json=None):
         grund.append("Soll-Fälle EXE rot: " + ", ".join(e["id"] for e in exe if not e["ok"]))
     if ohne or unbekannt:
         grund.append(f"Regeln ohne Soll-Fall: {len(ohne)}")
+    oe = S.ergebnis_gate(exe)                      # kaiscribe-nerven-regeln-0101-n1 (Georg 01.01.2027): Auffälligkeit ohne Ergebnis = keine Freigabe
+    if oe:
+        grund.append("Nerv: Auffälligkeit ohne Ergebnis: " + ", ".join(sorted({i for i, _s in oe}))[:200])
     # (1a) kaiscribe-regeln-festschreiben-2012-n1 (Georg 20.12.2026 „Behalte die Regeln – das ist ganz wichtig!“): Gate
     # „keine Regel darf kippen“ – kein Soll-Fall gelöscht/abgeschwächt ohne Vermerk „Georg <Datum>“, jede Regel mit Fall,
     # Georgs Dezember-Inventar vollständig; dazu jedes Prüfwort des Regel-Registers. Pflicht vor JEDEM Einspielen.

@@ -22,8 +22,9 @@ import nervensono as ns
 _K = re.I
 _KOMPR = re.compile(r"eingeengt\w*|einengung\w*|einengend\w*|(?<![a-zäöüß])(?:druck)?kompression(?:ssyndrom\w*)?(?![a-zäöüß])|komprimier\w*|einklemmung\w*|"
                     r"eingeklemmt\w*|druckläsion\w*|eingeschnürt\w*|einschnürung\w*|engpass\w*|(?<!band)(?<!band-)(?<!band )stenose\w*", _K)
-_VERDICK = re.compile(r"verdick\w*|auftreib\w*|aufgetrieben\w*|geschwollen\w*|schwellung\w*|kaliberver\w*|"
-                      r"(?:querschnitt\w*|\bCSA\b)[^.;]*?\d+(?:,\d+)?\s*(?:mm|quadratmillimeter)", _K)
+_VERDICK = ns.Muster(r"verdick\w*|auftreib\w*|aufgetrieben\w*|geschwollen\w*|schwellung\w*|kaliberver\w*|"
+                     r"(?:querschnitt\w*|\bCSA\b)[^.;]*?\d+(?:,\d+)?\s*(?:mm|quadratmillimeter)", r"verbreiter\w*")
+_FLACH = re.compile(r"abflachung\w*|abgeflacht\w*", _K)
 _MASS = re.compile(r"\d+(?:,\d+)?\s*(?:mm²|mm2|quadratmillimeter)", _K)
 _ORT = {"karpal": re.compile(r"[kc]arpal\s?-?(?:kanal|tunnel)\w*|(?:ligament\w*|lig\.)\s*carpi|retinaculum\s+(?:mm\.\s*)?flexorum", _K),
         "osborne": re.compile(r"osborne?\b", _K),
@@ -169,8 +170,12 @@ def nachdiktierbar(s):
     return any(o for o, _g in einengungen(s)) or "ja" in diagnosen(s).values()
 
 
+def _breit():
+    return "|verbreiterung" if ns.regeln_0101() else ""
+
+
 def _wort_verdickung(w):
-    return bool(re.match(r"verdickung|auftreibung|schwellung", w, _K))
+    return bool(re.match(r"verdickung|auftreibung|schwellung" + _breit(), w, _K))
 
 
 def _verdickt(s):
@@ -386,6 +391,8 @@ class _Abschnitt:
         """nerven-diagnose-n2: Aussagen mit festem Platz einsetzen, „ansonsten“ ordnen, Endkontrolle."""
         if self.nerv not in ("medianus", "ulnaris"):
             return
+        if self.nerv == "ulnaris" and not self.hand:
+            self._osborne_rest()
         e = na.Einbau(self, self.aussagen)
         if self.hand:                                         # von Hand Geschriebenes bleibt; nur Beschreibung nie ins Ergebnis
             e.eigen = [x for x in self.aussagen if x[0] in ("T", "M", "F")]
@@ -395,6 +402,27 @@ class _Abschnitt:
             e.laufen()
         na.ordnen(self)
         self.h += na.kontrolle(self, self.aussagen)
+
+    def _osborne_rest(self):
+        """Georg 01.01.2027: Kompression bzw. Abflachung an der Osborne Faszie diktiert → der Normalsatz nennt nur noch die Tricepsmuskulatur."""
+        import nerven_ort as no   # noqa: PLC0415
+        if not ns.regeln_0101() or not any(_ORT["osborne"].search(s) and any(not _verneint(s, m) for rx in (_KOMPR, _FLACH, _VERDICK) for m in rx.finditer(s)) for s in self.dikt):
+            return
+        for i, f in self.t.saetze(self.z):                     # die Abflachung steht direkt hinter dem Befund im Sulcus, kein Normalsatz dazwischen
+            da = bt._satzliste(self.z[i])
+            vor = [x for x in da[:da.index(f)] if self.diktiert(x) and not _NEIN.search(x)] if f in da and _FLACH.search(f) and self.diktiert(f) else []
+            if vor and da[da.index(f) - 1] != vor[-1]:
+                self._raus(i, f)
+                self.z[i] = self.z[i].replace(vor[-1], f"{vor[-1]} {f}", 1)
+        for i, s in self.t.saetze(self.z):
+            if re.match(_VORN + r"keine kompression des nervs durch die osborne faszie oder die mediale tri[cz]epsmuskulatur", s, _K) and not self._selbst(s):
+                if any(re.search(r"tri[cz]eps", x, _K) and not _NEIN.search(x) for x in self.dikt):
+                    self._raus(i, s)
+                else:
+                    self.z[i] = self.z[i].replace(s, no.TRICEPS_REST, 1)
+                    self.neu.append(no.TRICEPS_REST)
+            elif re.match(_VORN + r"die osborne faszie/das retinaculum unauffällig", s, _K) and not self._selbst(s):
+                self._raus(i, s)
 
     # ── Befund ──
     def _kopf_weg(self):
@@ -488,6 +516,8 @@ class _Abschnitt:
             weg.add("k")
         for r, w in _NORMAL[o]:
             for i, s in self.t.saetze(self.z):
+                if "durch die osborne" in r and ns.regeln_0101() and not any(re.search(r"tri[cz]eps", x, _K) for x in texte):
+                    continue                                  # der Teil zur Tricepsmuskulatur bleibt (osborne_rest)
                 if (w in weg or "querschnittsfläche" in r) and re.match(_VORN + r, s, _K) and not self._selbst(s):
                     self._raus(i, s)
 
@@ -501,19 +531,24 @@ class _Abschnitt:
     def _ohne_diagnose(self, s, o):
         """„Karpaltunnelsyndrom links, Querschnittsfläche 16 mm².“ → im Befund die Beschreibung mit dem Maß; „… mit deutlicher Einengung
         des Nervs …“ → „Deutliche Einengung des Nervs …“ (die Diagnose steht im Ergebnis)."""
+        if ns.regeln_0101():                                  # „Verdickung …, kompatibel mit einem geringen Karpaltunnelsyndrom“: die Diagnose steht im Ergebnis
+            b = re.match(r"^(.*?)\s*,?\s*(?:und\s+damit\s+)?(?:kompatibel\s+mit|passend\s+zu|entsprechend|wie\s+bei|im\s+sinne)\s+(?:eine[rsm]?\s+)?(?:" + _GRAD + r"(?:e[rsnm]?)?\s+)?(?:"
+                         + _DIAG[o if o != "osborne" else "sulcus"].pattern + r")(?:\s+(?:rechts|links|beidseits))?\W*$", s, _K)
+            if b and (self._dick(b.group(1)) or _KOMPR.search(b.group(1))):
+                return b.group(1).rstrip(" ,;.") + "."
         m = re.match(r"(?:" + _GRAD + r"(?:e[rsn]?)?\s+)?(?:" + _DIAG[o if o != "osborne" else "sulcus"].pattern + r")(?:\s+(?:rechts|links|beidseits))?\s*(,|mit|bei)\s+(.+)$", s, _K)
         if not m:
             return s
         rest = m.group(m.lastindex)
         if not _orte(rest) and _verdickt(rest) and self._wort_dick(rest):    # ohne eigenen Ort bliebe offen, wo der Nerv verdickt ist
             return s
-        x = re.match(r"(" + _GRAD + r")er\s+(verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion)\b(.*)$", rest, _K)
+        x = re.match(r"(" + _GRAD + r")er\s+(verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion" + _breit() + r")\b(.*)$", rest, _K)
         if x and _wort_verdickung(x.group(2)) and o in _BESCHR:    # nerven-diagnose-n2: Druckläsion am Ort „mit ausgeprägter Verdickung …“
             b = fuellen((_hinterlegt(_ZEILE_DIAG.get(o, ""), "b") or _BESCHR[o]).replace(" <Seite>", ""), self._diag_grad(s, o), "")
             return b.rstrip(".") + " mit " + rest
         if x:
             return _gross(f"{x.group(1)}e {_gross(x.group(2))}{x.group(3)}")
-        if re.match(r"(?:verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion)\b", rest, _K):
+        if re.match(r"(?:verdickung|auftreibung|schwellung|kompression|einengung|einklemmung|druckläsion" + _breit() + r")\b", rest, _K):
             return _gross(rest)
         if o in _BESCHR and _MASS.search(rest) and not _verdickt(re.sub(r"querschnitt\w*|\bCSA\b", "", rest, flags=_K)):
             b = fuellen((_hinterlegt(_ZEILE_DIAG.get(o, ""), "b") or _BESCHR[o]).replace(" <Seite>", ""), self._diag_grad(s, o), "")
@@ -635,6 +670,8 @@ class _Abschnitt:
             return False
         if w and any(w <= _worte(x) for x in saetze):
             return bool(punkte or unsicher)
+        if punkte and ns.regeln_0101() and _FLACH.search(s) and not _ANDERER.search(s) and (not _orte(s) or {o, "osborne"} & set(_orte(s))) and _nerv_im(s) in ("", self.nerv):
+            return True                                       # die Abflachung beschreibt die Druckläsion: Befund, kein eigener Punkt neben der Diagnose
         if diagnosen(s).get(do) == "ja":
             return bool(punkte)
         ein = einengungen(s)
