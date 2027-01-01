@@ -5,6 +5,10 @@ name: Browser-Test Übung
 # Kein Schlüssel, kein Modell, keine Patientendaten. Ersetzt NICHT die Freigabe (tools/uebung/freigabe.py).
 on:
   workflow_dispatch:
+    inputs:
+      soll_fall:
+        description: 'nur diese Soll-Fälle (Kennungen mit Komma), getippt und mit Mikrofon-Attrappe; leer = Nur-Befund-Ablauf'
+        default: ''
 
 permissions:
   contents: read
@@ -31,10 +35,16 @@ jobs:
       - name: Nur-Befund-Ablauf im Browser
         env:
           SHOTS: ${{ github.workspace }}/shots
+          SOLL_FALL: ${{ inputs.soll_fall }}
         run: |   # Mikrofon = erfundener Ton (die Erkennung ist abgefangen und liefert immer den Testsatz)
           mkdir -p shots
           python -c "import numpy as n, soundfile as s; t = n.arange(16000 * 5) / 16000; s.write('ton.wav', .3 * n.sin(6.28 * 220 * t), 16000, subtype='PCM_16')"
-          python tools/uebung/e2e_uebung_web.py --nb-aufnahme --live ton.wav
+          if [ -n "$SOLL_FALL" ]; then
+            python tools/uebung/e2e_uebung_web.py --soll --soll-fall "$SOLL_FALL"
+            python tools/uebung/e2e_uebung_web.py --soll --soll-fall "$SOLL_FALL" --live ton.wav
+          else
+            python tools/uebung/e2e_uebung_web.py --nb-aufnahme --live ton.wav
+          fi
       - name: Bilder
         if: always()
         uses: actions/upload-artifact@v4

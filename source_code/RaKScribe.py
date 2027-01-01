@@ -6631,6 +6631,7 @@ class RaKScribeApp(ctk.CTk):
             log(f"[NURBEFUND] Abschnitt eingearbeitet ({(job['e'] - job['s']) / self.samplerate:.1f} s): "
                 f"{len(s.ereignisse)} Ereignis(se), rot {len(st.rot)}" + (" – Markierung ersetzt" if job.get("marke") else ""))
             self._nb_anwenden(st)
+            self._nb_cursor_zeigen()
             self._nb_beschreiben(st)
         elif text and not alt and not druck:
             log("[NURBEFUND] Abschnitt ohne Befundtext")

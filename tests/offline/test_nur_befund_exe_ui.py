@@ -1154,6 +1154,44 @@ check("15: „Alte Ansicht“ ohne Fall → für rg gemerkt, keine Startansicht"
 app._nb_wieder_an()
 check("15: ☰ → wieder an, Startansicht gleich da", app._nb_ohne_fall() and app._nb_schalter().get("rg") == "an")
 
+# ── 16 kaiscribe-nachdiktat-cursor-n1: Befund aus der Vidierliste, Klick in den Text, Diktat genau dort (NACHDIKTAT = rg) ──
+import nachdiktat as nd16  # noqa: E402
+nd16.AN_ORDI = ["rg"]
+fertige_ki()
+app = neue_app()
+BEST16 = "Kniegelenk rechts in 2 Ebenen\n\nKein Gelenkserguss. Regelrechte Stellung.\n\nErgebnis:\n1. Mäßige Gonarthrose.\n2. Kleine Bakerzyste."
+datei(cas.AUFTRAG, {"protokoll": 1, "auftrag_id": "v1", "nr": "20270101401", "benutzer": "rg", "bruecke_pid": 4242, "zeit": time.time(), "zeit_text": "", "testbefund": False})
+app._cas_einmal()
+S.pump(app, lambda: False, 0.3)
+datei("cas_leistungen_v1.json", {"protokoll": 1, "auftrag_id": "v1", "nr": "20270101401", "leistungen": KNIE, "zeit": time.time(),
+                                 "bestand": {"text": BEST16, "pruefsumme": "0" * 16, "quelle": "cas", "datum": "2026-12-31", "stand": {"geschrieben": True}}})
+app._cas_einmal()
+S.pump(app, lambda: False, 0.4)
+v16 = app.result_text.text
+check("16: geschriebener Befund steht im Feld", app._nd_wortgleich() and "1. Mäßige Gonarthrose." in v16, v16)
+tb16, marken16 = app.result_text._textbox, []
+tb16.sel, tb16.tag_ranges, tb16.see = None, lambda *_a: (), lambda *_a: None
+tb16.mark_set = lambda n, i: marken16.append((n, i))
+app._offset = lambda *_a: v16.index("Gonarthrose") + 11
+app._nb_klick_merken()
+app._nb_klick = (app._nb_klick[0], time.monotonic() - 600, app._nb_klick[2])       # der Cursor steht schon lange dort
+sage("Medial.")
+n16 = app.result_text.text
+check("16: „Medial.“ steht genau hinter Gonarthrose, sonst nichts geändert", n16 == v16.replace("1. Mäßige Gonarthrose.", "1. Mäßige Gonarthrose medial."), n16)
+z16 = next(k for k, z in enumerate(n16.split("\n"), 1) if "medial" in z)
+check("16: Cursor sichtbar hinter dem Eingefügten", ("insert", f"{z16}.{len('1. Mäßige Gonarthrose medial')}") in marken16, marken16)
+check("16: Zeile unten „Eingefügt: …“", any("Eingefügt: „medial“" in str(x["teile"]) for x in zeilen()), app._nb_unten_kurz())
+sage("Mit Synovitis.")
+check("16: nächstes Diktat ohne neuen Klick geht dort weiter", app.result_text.text == n16.replace("medial.", "medial mit Synovitis."), app.result_text.text)
+sage("Rückgängig.")
+check("16: Rückgängig holt den Stand davor", app.result_text.text == n16, app.result_text.text)
+app._nb.cursor, app._nb_klick = None, None
+sage("Lateral.")
+check("16: ohne Cursor: nichts geändert, Hinweis unten", app.result_text.text == n16 and len(zeilen("nicht")) == 1, (app.result_text.text, app._nb_unten_kurz()))
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.3)
+nd16.AN_ORDI = []
+
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",
       all(f'"{p}"' in src for p in ("nb_leiste", "nb_alte_ansicht", "nb_druck", "nb_druck_zu", "nb_tippen", "nb_knopf", "nb_birads", "nb_spickzettel",

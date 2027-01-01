@@ -287,6 +287,19 @@ def _nb_cursor(pg, e):
     return ""
 
 
+MIKRO = {"text": "", "s": 0.0}          # --soll mit --live: Cursor-Diktate über Aufnahme (F10) + abgefangene Spracherkennung statt getippt
+
+
+def _nb_sprechen(pg, text):
+    MIKRO["text"] = text
+    pg.keyboard.press("F10")
+    pg.wait_for_selector(".nb-aufnahme.is-recording", timeout=15000)
+    time.sleep(MIKRO["s"] + 2.5)
+    pg.keyboard.press("F10")
+    _nb_bereit(pg)
+    time.sleep(0.5)
+
+
 def _klass_klick(pg, e, antworten):
     """Klick auf die Vorschlagszeile (klassifikation-erkennen-n1): Zeile über die Kennung der letzten Dienst-Antwort finden
     (Reihenfolge der Knöpfe = klass_vorschlag), klicken, Zustand prüfen → "" oder Grund."""
@@ -358,6 +371,9 @@ def _nb_soll_fall(pg, fa, antworten):
         grund = _nb_cursor(pg, e) if e.get("art") == "cursor" and fa.get("bestand") else ""
         if grund:
             return feld_lesen(pg)[0], 0, {"grund": grund}
+        if MIKRO["s"] and e.get("art") == "cursor" and fa.get("bestand"):
+            _nb_sprechen(pg, e["text"])
+            continue
         pg.fill(".nb-tippen", e["text"])
         pg.press(".nb-tippen", "Enter")
         _nb_warten(pg)
@@ -1063,6 +1079,10 @@ def main():
                       body=json.dumps({"results": [{"alternatives": [{"transcript": NB_TESTDIKTAT}]}]})))
         elif a.soll or a.vorschau:
             soll_abfangen(ctx)
+            if a.live:
+                MIKRO["s"] = wav_sekunden(a.live)
+                ctx.route("https://eu-speech.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                          body=json.dumps({"results": [{"alternatives": [{"transcript": MIKRO["text"]}]}]})))
         elif a.probe:
             abfangen(ctx)
         if a.live:   # Mikrofon = WAV (Chromiums Datei-Attrappe greift headless nicht): getUserMedia liefert den WAV-Strom
