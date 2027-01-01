@@ -2845,7 +2845,10 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     st_h: List[str] = []                       # beim Streichen mit weggefallene Satzteile (nur Übung)
     # kaiscribe-nerven-diagnose-n3 (Georg 31.12.2026): Sätze an KaiScribe („Es betrifft das rechte Knie“) ausführen, nie schreiben
     # In der Ordi (gd.ORDI, ganzes Diktat) erst auf Georgs Wort (Schalter saetze_einordnen): dort zeigt noch nichts die Zeilen „Nicht im Befund“ (kaiscribe-zusatzdiktat-n1)
-    stz_an = stz is not None and ng._uebungstexte_an() and (gd is None or not gd.ORDI.get() or gd.ORDI.get() in ((regeln().get("saetze_einordnen") or {}).get("ordi") or []))
+    # die Textquelle hat nur rg; wer sonst in der Übung angemeldet ist, steht in saetze_einordnen.uebung
+    u = gd.UEBUNG.get() if gd is not None else False
+    stz_an = stz is not None and (ng._uebungstexte_an() or str(u or "") in ((regeln().get("saetze_einordnen") or {}).get("uebung") or [])) \
+        and (gd is None or not gd.ORDI.get() or gd.ORDI.get() in ((regeln().get("saetze_einordnen") or {}).get("ordi") or []))
     nerv_an = stz_an and ns is not None and (ns.aktiv(cas, kuerzel) or bool(_NERV_TITEL.search(intern or "")))
     if stz_an:
         befehl_alt = befehl
@@ -3329,7 +3332,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                             and (stz.STREICHT_MARKE.match(s) or s not in dazu and stz.inhalt(s))))
             if not text:
                 continue
-        liste_s, skor_an = _vergleich_teilen(saetze(text), mk), skor is not None and ng._uebungstexte_an()
+        liste_s, skor_an = _vergleich_teilen(saetze(text), mk), skor is not None and (ng._uebungstexte_an() or stz_an)
         if skor_an:                              # kaiscribe-nerven-diagnose-n2 (Georg 31.12.2026): „… rechts, nein links“
             for k_s, (x_s, h_s) in enumerate([skor.im_satz(x) if befehl(x) is None else (x, []) for x in liste_s]):
                 liste_s[k_s] = x_s
@@ -3578,7 +3581,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                         beide = rueck[-2:]
                         del rueck[-2:]
                         rueck.append(lambda f=beide: (f[1](), f[0]()))
-            elif b.art == "streiche_text" and ng._uebungstexte_an() and (st_neu := streichen_in(D, b.alt)):
+            elif b.art == "streiche_text" and (ng._uebungstexte_an() or stz_an) and (st_neu := streichen_in(D, b.alt)):
                 d_merken()                         # senf-ansage-prueffaelle-n1: genau das Genannte, der Satz bleibt ganz
                 D[:] = st_neu[0]
                 vor_h = list(st_h)

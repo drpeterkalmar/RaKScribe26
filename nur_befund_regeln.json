@@ -3199,7 +3199,11 @@
   "ordi": []
  },
  "saetze_einordnen": {
-  "_doc": "Sätze an KaiScribe ausführen statt schreiben, Befund/Angabe/Korrektur/Ergänzung/Neudiktat trennen (Georg Riegler 31.12.2026, kaiscribe-nerven-diagnose-n3 und kaiscribe-zusatzdiktat-n1). In der Übung immer an. „ordi“ = Ärzte in der EXE (nur mit ganzem Diktat): leer = wie bisher; erst auf Georgs ausdrückliches Wort und erst, wenn die EXE die Zeilen „Nicht im Befund“ anzeigt.",
+  "_doc": "Sätze an KaiScribe ausführen statt schreiben, Befund/Angabe/Korrektur/Ergänzung/Neudiktat trennen (Georg Riegler 31.12.2026, kaiscribe-nerven-diagnose-n3 und kaiscribe-zusatzdiktat-n1). In der Übung an für rg (Textquelle) und die Kürzel in „uebung“. „ordi“ = Ärzte in der EXE (nur mit ganzem Diktat): leer = wie bisher; erst auf Georgs ausdrückliches Wort und erst, wenn die EXE die Zeilen „Nicht im Befund“ anzeigt.",
+  "uebung": [
+   "rg",
+   "kp"
+  ],
   "ordi": []
  },
  "cursor_nachsatz": {

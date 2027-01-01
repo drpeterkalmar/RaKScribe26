@@ -6,6 +6,8 @@ import re
 
 import zd_hilfe as H
 
+H.ECHT = True
+
 G, GE, R = "Mäßige Gonarthrose.", "Mäßige Gonarthrose. Kniegelenkserguss.", "Fraktur der 5. Rippe rechts."
 KTS, SUL, KH = "Mäßiggradiges Karpaltunnelsyndrom links.", "Mäßiggradige Einengung im Sulcus nervi ulnaris rechts.", "Kniegelenk: Mäßige Gonarthrose. Hüftgelenk: Geringe Coxarthrose."
 # (Art, Fall, Diktate, muss stehen, darf nicht stehen, Grund neben dem Befund oder None)

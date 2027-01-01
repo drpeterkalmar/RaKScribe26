@@ -9,6 +9,7 @@ import befund_kette as BK  # noqa: E402
 
 F = BK.fassung(str(ROOT / "source_code"))
 LEER = {"arzt": "rg", "texte": [], "regeln": [], "hoerfehler": []}
+ECHT = False    # True = wie die laufende Übung: eine Textquelle hat nur rg
 
 
 def _l(vorlage, seite=None, mod="CR", text=None):
@@ -27,7 +28,7 @@ def rechne(fall, texte, k="rg", basis="", senf=None):
     ls = FALL.get(fall) or vorschlag()[0]
     ev = [{"art": "diktat", "text": t} if isinstance(t, str) else t for t in ([texte] if isinstance(texte, str) else texte)]
     kw = {"senf": senf or vorschlag()[1]} if fall == "vorschlag" else {}
-    return F.nur_befund(ev, ls, None, kuerzel=k, texte=LEER, uebung=k, basis=basis, **kw)
+    return F.nur_befund(ev, ls, None, kuerzel=k, texte=None if ECHT and k != "rg" else LEER, uebung=k, basis=basis, **kw)
 
 
 def vorschlag():
