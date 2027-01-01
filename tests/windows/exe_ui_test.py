@@ -1182,6 +1182,8 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         mm = fall_m(state, work, hwnd) if mit_fall_m else None
         kk = fall_k(state, work, hwnd) if mit_fall_k else None
         nn = fall_n(state, work, hwnd) if mit_fall_n else None
+        if mit_fall_n and (work / "rakscribe.log").exists():
+            shutil.copy(work / "rakscribe.log", OUT / "N_log.txt")
         if e:
             try:
                 screenshot(hwnd, OUT / f"{case}_ende.png")
@@ -1708,6 +1710,7 @@ ck("⋯ → Vollansicht wirkt sofort (Kopfzeile + Diktatfeld wieder da), ☰ →
 # N (kaiscribe-nur-befund-exe-n1): Nur-Befund-Ansicht rg – eigener Lauf mit Attrappen-Audio
 n_lauf = run_case("N_nur_befund", with_key=True, demo=False, send_f10=False, fake_audio=True, mit_fall_n=True)
 NN = (n_lauf or {}).get("fall_n") or {}
+(OUT / "N_zustaende.json").write_text(json.dumps(NN, ensure_ascii=False, indent=1), encoding="utf-8")   # Fehlersuche (nur Testtexte)
 
 
 def cn(name, ok_, detail=""):
@@ -1783,7 +1786,7 @@ cn("BI-RADS-Auswahl: Merkmal antippen → im Befund, kein Wert vorgeschlagen; Kn
    and not un("u_birads_aus", "[wolkig]") and tn("u_birads_aus") == tn("u_birads_klick"), f"{gn('u_birads', 'unten')} / {tn('u_birads_klick')[-400:]}")
 
 cn("Abbrechen in der Pause: Brücke „abgebrochen“, Aufnahme zu", SATZ_N_ERG in tn("ab_pause") and (NN.get("ab_antwort") or {}).get("status")
-   == "abgebrochen" and "Pause" not in str(gn("ab_nach", "status")), f"{NN.get('ab_antwort')} / {gn('ab_pause', 'status')} / {gn('ab_nach', 'status')}")
+   == "abgebrochen" and "Pause" not in str(gn("ab_nach", "status")), f"{NN.get('ab_antwort')} / {gn('ab_pause', 'status')} / {gn('ab_nach', 'status')} / {gn('ab_pause', 'ereignisse')} / {tn('ab_pause')[-500:]}")
 cn("… nächster Fall öffnet mit Gerüst, nichts vom abgebrochenen Fall", gn("ab_naechster", "aktiv") is True and len(tn("ab_geruest")) > 200
    and tn("ab_naechster") == tn("ab_geruest") and gn("ab_naechster", "ereignisse") == 0, tn("ab_naechster"))
 cn("… und wird normal diktiert", "Gelenkerguss" in tn("ab_weiter") and gn("ab_weiter", "ereignisse") == 1 and SATZ_N_ERG not in tn("ab_weiter"),
