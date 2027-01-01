@@ -1,4 +1,4 @@
-# Nervenschall: neue Normwerte (kaiscribe-nerven-normwerte-n1, 01.01.2027)
+# Nervenschall: neue Normwerte (v3.35.139, kaiscribe-nerven-normwerte-n1, 01.01.2027)
 
 Auftrag: Georg Riegler, 01.01.2027 10:51. Gilt nur in der Übung (rg). kp, Ordi-Fassung und Ordi-Tausch am 04.01.2027 unverändert.
 
