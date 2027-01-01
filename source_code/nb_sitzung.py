@@ -192,6 +192,103 @@ def birads_klick(z, merkmal, wert):
     return None if w.get("an") else dict(basis, an=True)
 
 
+def birads_an_lesen(pfad, kuerzel):
+    """Knopf „BI-RADS ein/aus“ des Kürzels (an jedem PC gleich); nie geschaltet, fehlend, kaputt = ein (≡ Übungsdienst birads_an)."""
+    e = schalter_lesen(pfad).get(str(kuerzel or "").strip().lower())
+    return bool(e.get("an", True)) if isinstance(e, dict) else True
+
+
+def birads_an_schreiben(pfad, kuerzel, an, jetzt=None):
+    """Knopf merken – atomar, andere Kürzel bleiben (≡ Übungsdienst birads_an_setzen)."""
+    p = str(pfad or "").strip().strip('"')
+    if not p or p.lower() in ("aus", "-", "0", "nein") or not str(kuerzel or "").strip():
+        return
+    d = schalter_lesen(p)
+    d[str(kuerzel).strip().lower()] = {"an": bool(an), "zeit": (jetzt or _dt.datetime.now()).isoformat(timespec="seconds")}
+    os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, p)
+
+
+BIRADS_DIKTIERT = "Diktiertes Merkmal – anderes Merkmal antippen oder neu diktieren"
+
+
+def unten(st, feld="", birads_an=True, mehr=()):
+    """Alles, was die Übung unter dem Befund zeigt (≡ App.tsx nb-unten), in derselben Reihenfolge und ungekürzt – nur die Zeilen,
+    gezeichnet wird in RaKScribe.py. → [{"typ", "teile": [str | Knopf]}], Knopf = {"text", "an", "aus", "diktiert", "ev", "mehr"}:
+    ev = Ereignis (None = diktiertes Merkmal, nur Meldung), mehr = Zeile, deren übrige Merkmale auf-/zugeklappt werden."""
+    out = []
+    if st is None:
+        return out
+
+    def knopf(text, ev=None, **kw):
+        return dict({"text": text, "an": False, "aus": False, "diktiert": False, "ev": ev, "mehr": None}, **kw)
+
+    def zeile(typ, *teile):
+        out.append({"typ": typ, "teile": [t for t in teile if t]})
+    b = (getattr(st, "birads", None) or {}) if birads_an else {}
+    for z in b.get("zeilen") or []:
+        zeile("br_titel", "Merkmale · " + str(z.get("titel") or ""))
+        if z.get("bereiche"):
+            zeile("br", "Welche Merkmale?", *[knopf(w["text"], birads_klick(z, "_mod", w["id"])) for w in z["bereiche"]])
+
+        def gruppe(m):
+            teile, unter = [], ""
+            for w in m["werte"]:
+                if w.get("unter") and w["unter"] != unter:
+                    teile.append(w["unter"] + ":")
+                unter = w.get("unter") or ""
+                teile.append(knopf(w["text"], birads_klick(z, m["id"], w["id"]), an=bool(w.get("an")), diktiert=bool(w.get("an") and w.get("diktiert"))))
+            zeile("br", m["name"], *teile)
+        rest = [m for m in z["merkmale"] if not m.get("haupt")]
+        for m in z["merkmale"]:
+            if m.get("haupt"):
+                gruppe(m)
+        if rest:
+            auf, n = z["id"] in mehr, sum(1 for m in rest for w in m["werte"] if w.get("an"))
+            zeile("br", knopf("weniger" if auf else "mehr" + (f" ({n})" if n else ""), mehr=z["id"]))
+            for m in rest if auf else []:
+                gruppe(m)
+        if z.get("hinweis"):
+            zeile("hinweis", str(z["hinweis"]))
+    for h in b.get("pruef") or []:
+        zeile("pruef", f"⚠ {h}")
+    for k in getattr(st, "klass_vorschlag", None) or []:
+        an = bool(k.get("aktiv"))
+        zeile("klass", knopf(("✓ Übernommen" if an else "Vorschlag") + (f" {k['titel']}" if k.get("titel") else "") + f": {k.get('text') or ''}",
+                             {"art": "klass", "id": k["id"], "an": not an, "text": ""}, an=an), f"({k.get('grund') or ''})")
+    for n in getattr(st, "notizen", None) or []:
+        zeile("notiz", f"📝 Notiz fürs Sekretariat: {n}")
+    for h in getattr(st, "hinweise", None) or []:
+        zeile("hinweis", str(h))
+    for x in (getattr(st, "nicht", None) or [])[-3:]:
+        zeile("nicht", f"Nicht im Befund: „{x['text']}“ ({x['grund']})",
+              knopf("doch übernehmen", {"art": "doch", "text": x["inhalt"]}) if x.get("inhalt") else None)
+    for p in nb.pruefzeilen(feld or ""):
+        zeile("pruef", knopf("×", {"art": "pruef_weg", "zeile": p, "text": ""}), p)
+    senf = getattr(st, "senf", None) or []
+    einarbeiten = bool(getattr(st, "einarbeiten", None))
+
+    def sagen(text):
+        return {"art": "diktat", "text": text}
+    if senf and einarbeiten:
+        zeile("senf", knopf("alle einarbeiten", sagen("Vorschlag einarbeiten.")))
+    for u in dict.fromkeys(x.get("untersuchung") or "" for x in senf):
+        zeile("senf_titel", f"Vorschlag · {u}")
+        for x in senf:
+            if (x.get("untersuchung") or "") != u:
+                continue
+            nr, text = x["nr"], " → ".join(t for t in (x.get("befund"), x.get("ergebnis")) if t)
+            zeile("senf", f"{nr}" + (f" ⚠ ({x['sperre']})" if x.get("sperre") else ""), text,
+                  knopf("✓" if x.get("uebernommen") else "übernehmen", sagen(f"Vorschlag {nr} übernehmen."), aus=bool(x.get("uebernommen"))),
+                  knopf("✓ eingearbeitet" if x.get("eingearbeitet") else "einarbeiten", sagen(f"Vorschlag {nr} einarbeiten."),
+                        aus=bool(x.get("eingearbeitet"))) if einarbeiten else None,
+                  knopf("✗ falsch" if x.get("falsch") else "falsch", sagen(f"Vorschlag {nr} falsch."), aus=bool(x.get("falsch"))))
+    return out
+
+
 def cursor_aus(text, c, letzter):
     """Dieselbe Stelle in einem inzwischen neu geordneten Text (Zeichen davor bzw. dahinter genau einmal) – sonst None (≡ cursorAus)."""
     if text == c["text"]:
@@ -694,7 +791,7 @@ class Sitzung:
         out = [str(x) for x in getattr(self.stand, "klaeren", None) or []] if gleich else []
         with self.ort():
             if nb.ws is not None and nb.ws.an(self.kuerzel):
-                out += nb.ws.abgabe_pruefen(feld, nb.gd._teile)
+                out += nb.ws.abgabe_pruefen(nb.intern_aus_text(feld), nb.gd._teile)
         b = getattr(self.stand, "birads", None) or {}
         if b and birads_an:
             if not gleich:

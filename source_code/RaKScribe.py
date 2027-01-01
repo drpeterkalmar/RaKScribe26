@@ -2146,6 +2146,18 @@ class RaKScribeApp(ctk.CTk):
                     self._nb_zuruecksetzen()
                 elif art == "nb_strg_z":
                     self._rueckgaengig()
+                elif art == "nb_tippen":          # kaiscribe-ordi-gleichstand-n1: Tippzeile + Enter, nb_tippen#<Text>
+                    self.nb_tippen.delete(0, "end")
+                    self.nb_tippen.insert(0, phase.partition("#")[2].split("#")[0])
+                    self.nb_tippen.event_generate("<Return>")
+                    if self.nb_tippen.get().strip():       # Fenster ohne Fokus: Enter direkt
+                        self._nb_tippen_senden()
+                elif art == "nb_knopf":           # echter Mausklick auf die Stelle mit diesem Text in der unteren Leiste
+                    self._nb_unten_selbsttest_klick(phase.partition("#")[2].split("#")[0])
+                elif art == "nb_birads":
+                    self.nb_birads_btn.invoke()
+                elif art == "nb_spickzettel":
+                    self._nb_spickzettel()
                 elif art == "nb_druck":           # kaiscribe-besprochenes-bauen-n1: ⋯ → Vorschau (Druckansicht)
                     self._druck_vorschau("Selbsttest")
                 elif art == "nb_druck_zu":
@@ -2895,6 +2907,7 @@ class RaKScribeApp(ctk.CTk):
                 # eine Markierung im Befund wird festgehalten und überdiktiert (§5)
                 self._einfuegen_ziel, self._ziel_text, self._einbau = None, "", NB_EINBAU
                 self._nb_marke_festhalten()
+                self._nb_cursor_festhalten(ohne=bool(self._nb.marke))
                 self._nb_vorschau_text = ""
                 basis = self.transcript_text.get("1.0", "end-1c").strip()   # links (ausgeblendet) wächst das Diktat
                 log("[NURBEFUND] Aufnahme: Pause/Stopp arbeitet ein (ohne INS)")
@@ -3188,6 +3201,7 @@ class RaKScribeApp(ctk.CTk):
                 self._markierung_merken()
         except Exception:
             pass
+        self._nb_klick_merken()        # ordi-gleichstand-n1: Ziel des nächsten Nachdiktats (Nur Befund)
 
     def _markierung(self):
         """Aktuelle Markierung im Befund als (von, bis) – frische Auswahl zuerst, sonst der gemerkte Tag; None = keine."""
@@ -3368,6 +3382,8 @@ class RaKScribeApp(ctk.CTk):
                         text = None if erg.leer else erg.report
                 except Exception:
                     log_exception("[EINFÜGEN] Abschnitt der Ergänzung nicht erkannt")
+            if text and job.get("nb") and not job.get("marke"):
+                self._nb_cursor_warten()
             fertig = threading.Event()
 
             def ui(job=job, text=text):
@@ -3379,6 +3395,13 @@ class RaKScribeApp(ctk.CTk):
             fertig.wait(20)
             if job["fertig"]:
                 return
+
+    def _nb_cursor_warten(self, hoechstens=60.0):
+        """Hintergrund-Faden: Nachdiktat am Cursor, der Befund wird aber noch geordnet → erst das (≡ App.tsx nbRechnen), dann
+        sucht KaiScribe die Stelle im neuen Text."""
+        s, bis = getattr(self, "_nb", None), time.monotonic() + hoechstens
+        while s is not None and self._nb is s and s.cursor is not None and s.ki_laeuft() and time.monotonic() < bis:
+            time.sleep(0.1)
 
     def _erg_einsetzen(self, job, text):
         """UI-Thread: erkannten Abschnitt an seiner Stelle einsetzen; Strg+Z holt den Stand vor der ganzen Ergänzung."""
@@ -4507,6 +4530,7 @@ class RaKScribeApp(ctk.CTk):
         elif getattr(self, "_nb_lauf", False):      # kaiscribe-nur-befund-exe-n1: in der Pause neu markiert → überdiktieren
             if self._nb is not None and not self._nb.marke:
                 self._nb_marke_festhalten()
+                self._nb_cursor_festhalten(weiter=True, ohne=bool(self._nb.marke))
         else:
             # v3.15.4 (Peter 15.10.: „warum kann ich nicht mehr rechts … in den Befund reindiktieren?“ — Ordi-Protokoll:
             # Record → Pause → in den Befund geklickt → Record = „weiter“, die Stelle wurde nie gelesen): in der Pause in
@@ -5421,6 +5445,10 @@ class RaKScribeApp(ctk.CTk):
             if not _nbs.ganz_schalter(self._nb_datei("KAISCRIBE_GANZES_DIKTAT_DATEI", "ganzes_diktat_datei",
                                                      _nbs.GANZ_DATEI_STANDARD), kz):
                 return None
+            aus = _nbs.funktionen_schalter(self._nb_datei("KAISCRIBE_ORDI_FUNKTIONEN_DATEI", "ordi_funktionen_datei",
+                                                          _nbs.FUNKTIONEN_DATEI_STANDARD), kz)   # ordi-gleichstand-n1
+            if aus:
+                log(f"[NURBEFUND] ausgeschaltet ({kz}): {', '.join(aus)}")
             t = self._nb_texte_holen(kz)
             if t is not None:
                 t.join(2.0)
@@ -5430,6 +5458,22 @@ class RaKScribeApp(ctk.CTk):
         except Exception:
             log_exception("[NURBEFUND] ganzes Diktat vorbereiten")
             return None
+
+    def _nb_zusatz(self, a, kz):
+        """ordi-gleichstand-n1: was die Übung der Rechnung noch mitgibt – Merkmal-Katalog, Alter/Geschlecht (falls die Brücke
+        es schickt). Nur mit ganzem Diktat wirksam; fehlt etwas, rechnet der Fall ohne."""
+        try:
+            k = getattr(a, "kontext", None) or {}
+            kat = _nbs.birads_laden(self._nb_datei("KAISCRIBE_BIRADS_DATEI", "birads_datei", _nbs.BIRADS_DATEI_STANDARD), log) \
+                if _nbf.gd is not None and _nbf.gd.an(kz, uebung=False) and _nbf.funktion_an("birads_auswahl", kz, False) else None
+            self._nb_birads_an = _nbs.birads_an_lesen(self._nb_birads_pfad(), kz) if kat else True
+            return {"birads": kat, "alter": k.get("alter"), "geschlecht": k.get("geschlecht")}
+        except Exception:
+            log_exception("[NURBEFUND] Merkmale/Kontext")
+            return {}
+
+    def _nb_birads_pfad(self):
+        return self._nb_datei("KAISCRIBE_BIRADS_AN_DATEI", "birads_an_datei", _nbs.BIRADS_AN_DATEI_STANDARD)
 
     def _nb_schalter_pfad(self):
         if os.environ.get("RAKSCRIBE_SELFTEST") and os.environ.get("KAISCRIBE_NUR_BEFUND_DATEI"):
@@ -5496,10 +5540,30 @@ class RaKScribeApp(ctk.CTk):
                 "aufnahme_knopf": knopf, "status": status, "ziel": getattr(s, "ziel", None),
                 "schreibraum": self._nb_schreibraum_an(), "ziel_knopf_sichtbar": sichtbar("nb_ziel_btn"),
                 "ereignisse": len(getattr(s, "ereignisse", []) or []), "eol_vorgemerkt": bool(s is not None and s.eol.vorgemerkt),
+                "unten_sichtbar": sichtbar("nb_unten"), "unten": self._nb_unten_kurz(), "birads_knopf": sichtbar("nb_birads_btn"),
+                "cursor": bool(getattr(s, "cursor", None)), "ganz": bool(getattr(s, "ganz", False)),
                 "rot": len(getattr(st, "rot", []) or []), "notizen": list(getattr(st, "notizen", []) or []),
                 "leiste": sorted((getattr(self, "nb_knoepfe", {}) or {}).keys()),
                 "schalter": self._nb_schalter(), "einbau": str(getattr(self, "_einbau", "") or ""),
                 "druck": self._druck_zustand()}
+
+    def _nb_unten_selbsttest_klick(self, text):
+        tb = self.nb_unten_text._textbox
+        i = next((i for i, k in enumerate(self._nb_unten_knoepfe) if text.lower() in k["text"].lower()), None)
+        if i is None:
+            log(f"[SELBSTTEST] Leiste unten: kein Knopf „{text}“")
+            return
+        von = tb.tag_ranges(f"k{i}")[0]
+        tb.see(von)
+        self.update_idletasks()
+        x, y, b, h = tb.bbox(f"{von}+1c")
+        for ereignis in ("<Enter>", "<Motion>", "<Button-1>", "<ButtonRelease-1>"):
+            tb.event_generate(ereignis, x=x + b // 2, y=y + h // 2)
+
+    def _nb_unten_kurz(self):
+        """Selbsttest: Zeilen der unteren Leiste als Text, Knöpfe in [ ]."""
+        return [z["typ"] + ": " + "  ".join(t if isinstance(t, str) else f"[{t['text']}]" for t in z["teile"])
+                for z in getattr(self, "_nb_unten_zeilen", None) or []]
 
     def _nb_widgets_bauen(self):
         rc = self._right_card
@@ -5527,8 +5591,12 @@ class RaKScribeApp(ctk.CTk):
                                "ersetzt\nSprache: „Befund neu“ · „Rückgängig“ holt ihn zurück")
         _Tipp(self.nb_ziel_btn, "Ziel dieses Befunds: Vidierliste oder Schreibraum\nbleibt als Ihre Einstellung gemerkt "
                                 "(alle PCs)\nSprache: „Zur Korrektur“ / „Direkt vidieren“")
+        self.nb_birads_btn = ctk.CTkButton(self.nb_kopf, text="BI-RADS ein", width=100, command=self._nb_birads_umschalten, **kopf_kw)
+        _Tipp(self.nb_birads_btn, "Bei jeder diktierten Auffälligkeit die passenden Merkmale zum Antippen zeigen\n"
+                                  "aus = Auswahl ausgeblendet, Gewähltes bleibt im Befund")
         self.nb_notiz_label = ctk.CTkLabel(rc, text="", font=(UI_FONT, 12, "bold"), text_color=WARN_AMBER, anchor="w",
                                            justify="left")
+        self._nb_unten_bauen(rc)
         self.nb_leiste = ctk.CTkFrame(rc, fg_color=BGC_ELEV, width=48, corner_radius=10)
         self.nb_knoepfe = {}
         self._nb_schalter_knoepfe = []      # nur mit ganzem Diktat sichtbar (⟲), je Fall ein-/ausgeblendet
@@ -5548,6 +5616,8 @@ class RaKScribeApp(ctk.CTk):
         _Tipp(b, "Mehr\nReset (Gerüst) · Clear all · Restructure · Diktat ein/aus · Spickzettel\nAlte Ansicht (Notausgang)")
         self.nb_mehr_btn = b
         tb = self.result_text._textbox
+        for k in ("Left", "Right", "Up", "Down", "Home", "End"):     # Cursor mit den Pfeiltasten gesetzt zählt wie ein Klick
+            tb.bind(f"<KeyRelease-{k}>", self._nb_klick_merken, add="+")
         tb.tag_configure("nb_grau", background=GERUEST_GRAU_BG, foreground=TEXT_MUTED)
         tb.tag_configure("nb_diktiert", foreground=GERUEST_DIKTIERT)
         tb.tag_configure("nb_gekoppelt", foreground=NB_GEKOPPELT)
@@ -5556,6 +5626,234 @@ class RaKScribeApp(ctk.CTk):
         for t in ("nb_grau", "nb_diktiert", "nb_gekoppelt", "nb_standard", "nb_rot"):
             tb.tag_lower(t)
         self._nb_widgets = True
+
+    # ── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027): Leiste unter dem Befund wie in der Übung ──
+    def _nb_unten_bauen(self, rc):
+        """Alles, was die Übung unter dem Befund zeigt (Auswahlzeile, Vorschlagszeile, Notizen, Hinweise, „Nicht im Befund“,
+        Prüfzeilen, Vorschlag-Liste) + Tippzeile. Ein Textfeld mit anklickbaren Stellen: bricht um, scrollt, nimmt dem
+        Befund nie den Fokus."""
+        self.nb_unten = ctk.CTkFrame(rc, fg_color=BGC_INPUT, corner_radius=8)
+        self.nb_unten_text = ctk.CTkTextbox(self.nb_unten, height=40, font=(UI_FONT, 13), fg_color="transparent",
+                                            text_color=TEXT_PRIMARY, wrap="word", border_width=0,
+                                            scrollbar_button_color=BORDER_STRONG)
+        t = self.nb_unten_text._textbox
+        t.configure(cursor="arrow", takefocus=0, spacing1=2, spacing3=2)
+        for typ, farbe in (("br_titel", TEXT_MUTED), ("br", TEXT_PRIMARY), ("hinweis", WARN_AMBER), ("nicht", WARN_AMBER),
+                           ("pruef", RECORDING_RED), ("klass", TEXT_MUTED), ("notiz", WARN_AMBER), ("senf_titel", TEXT_MUTED),
+                           ("senf", TEXT_PRIMARY)):
+            t.tag_configure("z_" + typ, foreground=farbe, lmargin1=6, lmargin2=18)
+        t.tag_configure("knopf", background=BORDER_COLOR, foreground=TEXT_PRIMARY)
+        t.tag_configure("knopf_an", background=ACCENT_PURPLE, foreground="#FFFFFF")
+        t.tag_configure("knopf_diktiert", background=GERUEST_GRAU_BG, foreground=GERUEST_DIKTIERT)
+        t.tag_configure("knopf_aus", background=BGC_INPUT, foreground=TEXT_FAINT)
+        self.nb_tippen = ctk.CTkEntry(self.nb_unten, height=30, font=(UI_FONT, 13), fg_color=BGC_MAIN,
+                                      border_color=BORDER_STRONG, text_color=TEXT_PRIMARY,
+                                      placeholder_text="Satz oder Sprachbefehl tippen (Enter) – wie diktiert")
+        self.nb_tippen.pack(side="bottom", fill="x", padx=8, pady=(2, 6))
+        self.nb_tippen.bind("<Return>", self._nb_tippen_senden)
+        self._nb_unten_sig, self._nb_unten_da, self._nb_unten_knoepfe = None, False, []
+
+    def _nb_unten_zeigen(self):
+        """Leiste neu zeichnen, wenn sich etwas geändert hat (Stand, Prüfzeilen im Feld, Knopf, Sperre während der Einarbeitung)."""
+        s = getattr(self, "_nb", None)
+        da = bool(s is not None and s.ganz and getattr(self, "_nb_ansicht", False) and not getattr(self, "_kompakt", False))
+        zeilen = _nbs.unten(s.stand, self.result_text.get("1.0", "end-1c"), getattr(self, "_nb_birads_an", True),
+                            getattr(self, "_nb_mehr", None) or ()) if da else []
+        self._nb_unten_zeilen = zeilen
+        if not getattr(self, "_nb_widgets", False) or getattr(self, "nb_unten", None) is None:
+            return
+        try:
+            if da != self._nb_unten_da:
+                self._nb_unten_da = da
+                if da:
+                    self.nb_unten.pack(side="bottom", fill="x", padx=10, pady=(0, 8), before=self.nb_leiste)
+                else:
+                    self.nb_unten.pack_forget()
+            b = bool(da and s.birads)
+            self.nb_birads_btn.configure(text="BI-RADS ein" if getattr(self, "_nb_birads_an", True) else "BI-RADS aus")
+            if b != getattr(self, "_nb_birads_da", False):
+                self._nb_birads_da = b
+                if b:
+                    self.nb_birads_btn.pack(side="right", padx=(6, 0))
+                else:
+                    self.nb_birads_btn.pack_forget()
+            gesperrt = self._job.zustand == _js.PROCESSING
+            sig = (json.dumps(zeilen, ensure_ascii=False, sort_keys=True, default=str), gesperrt)
+            if sig == self._nb_unten_sig or not da:
+                return
+            self._nb_unten_sig = sig
+            self.nb_tippen.configure(state="disabled" if gesperrt else "normal")
+            tb = self.nb_unten_text._textbox
+            oben = tb.yview()[0]
+            tb.configure(state="normal")
+            for i in range(len(self._nb_unten_knoepfe)):
+                tb.tag_delete(f"k{i}")
+            tb.delete("1.0", "end")
+            self._nb_unten_knoepfe = []
+            for n, z in enumerate(zeilen):
+                zt = "z_" + z["typ"]
+                if n:
+                    tb.insert("end", "\n")
+                for j, teil in enumerate(z["teile"]):
+                    if j:
+                        tb.insert("end", "  ", (zt,))
+                    if isinstance(teil, str):
+                        tb.insert("end", teil, (zt,))
+                        continue
+                    aus = teil["aus"] or gesperrt
+                    tag = f"k{len(self._nb_unten_knoepfe)}"
+                    self._nb_unten_knoepfe.append(teil)
+                    art = "knopf_aus" if aus else "knopf_diktiert" if teil["diktiert"] else "knopf_an" if teil["an"] else "knopf"
+                    tb.insert("end", f"\u00a0{teil['text']}\u00a0", (zt, art, tag))
+                    if not aus:
+                        tb.tag_bind(tag, "<Button-1>", lambda _e, k=teil: self._nb_unten_klick(k))
+                        tb.tag_bind(tag, "<Enter>", lambda _e: tb.configure(cursor="hand2"))
+                        tb.tag_bind(tag, "<Leave>", lambda _e: tb.configure(cursor="arrow"))
+            tb.configure(state="disabled", cursor="arrow")
+            if zeilen:
+                self.nb_unten_text.pack(fill="x", padx=6, pady=(4, 0))
+                self.nb_unten_text.configure(height=30)
+                self.after(1, self._nb_unten_hoehe)
+                tb.yview_moveto(oben)
+            else:
+                self.nb_unten_text.pack_forget()
+        except Exception:
+            log_exception("[NURBEFUND] Leiste unten")
+
+    def _nb_unten_hoehe(self):
+        """So hoch wie der Inhalt, höchstens ein Viertel der Karte (dann scrollt die Leiste) – der Befund behält den Platz."""
+        try:
+            tb = self.nb_unten_text._textbox
+            tb.update_idletasks()
+            n = tb.count("1.0", "end", "ypixels")
+            n = int((n[0] if isinstance(n, tuple) else n) or 0)
+            sk = float(self.nb_unten_text._get_widget_scaling())
+            karte = self._right_card.winfo_height() / sk
+            self.nb_unten_text.configure(height=max(30, min(n / sk + 12, max(90, karte * 0.27))))
+        except Exception:
+            log_exception("[NURBEFUND] Leiste unten, Höhe")
+
+    def _nb_unten_klick(self, k):
+        """Klick in der Leiste = Ereignis wie in der Übung (derselbe Weg wie diktiert)."""
+        s = self._nb if self._nb_aktiv() else None
+        if s is None or k.get("aus") or self._job.zustand == _js.PROCESSING:
+            return "break"
+        if k.get("mehr"):
+            m = list(getattr(self, "_nb_mehr", None) or [])
+            self._nb_mehr = [x for x in m if x != k["mehr"]] if k["mehr"] in m else m + [k["mehr"]]
+            self._nb_unten_zeigen()
+            return "break"
+        ev = k.get("ev")
+        if ev is None:
+            self._kurzhinweis(_nbs.BIRADS_DIKTIERT, 5000)
+            return "break"
+        if ev["art"] == "doch":
+            s.cursor = None                       # Zurückgeholtes ordnet KaiScribe selbst ein
+        self._nb_schritt(dict(ev), "Klick " + ev["art"])
+        if self._job.zustand == _js.RECORDING:    # gerade Gesprochenes bleibt sichtbar
+            self._nb_vorschau_text = ""
+            self._nb_vorschau()
+        return "break"
+
+    def _nb_birads_umschalten(self):
+        """Nur Anzeige + Merken: kein Rechenschritt, Aufnahme, Cursor und Befund bleiben unberührt."""
+        s = getattr(self, "_nb", None)
+        an = self._nb_birads_an = not getattr(self, "_nb_birads_an", True)
+        pfad, kz = self._nb_birads_pfad(), s.kuerzel if s is not None else ""
+
+        def merken():
+            try:
+                _nbs.birads_an_schreiben(pfad, kz, an)
+            except Exception as e:
+                log(f"[NURBEFUND] BI-RADS-Knopf nicht gemerkt ({type(e).__name__}) – gilt hier")
+        threading.Thread(target=merken, daemon=True).start()
+        log(f"[NURBEFUND] BI-RADS-Auswahl {'ein' if an else 'aus'} ({kz})")
+        self._nb_unten_zeigen()
+
+    def _nb_tippen_senden(self, _evt=None):
+        """Getippter Satz bzw. Sprachbefehl: genau wie ein diktierter Abschnitt (≡ App.tsx nbTippenSenden)."""
+        s = self._nb if self._nb_aktiv() else None
+        text = self.nb_tippen.get().strip()
+        if s is None or not text or self._job.zustand == _js.PROCESSING:
+            return "break"
+        self.nb_tippen.delete(0, "end")
+        self._nb_getippt(text)
+        return "break"
+
+    def _nb_getippt(self, text):
+        s = self._nb
+        text, alt = _nbs.alte_ansicht_heraus(text)
+        druck = False
+        if self._druck_an():
+            text, druck = _nbs.vorschau_heraus(text)
+        text = text.strip()
+        if text:
+            if not s.marke:
+                self._nb_marke_festhalten()
+            marke = dict(s.marke) if s.marke else None
+            self._nb_cursor_festhalten(ohne=bool(marke))
+            try:
+                links = self.transcript_text.get("1.0", "end-1c").strip()
+                self.transcript_text.delete("1.0", "end")
+                self.transcript_text.insert("1.0", (links + " " + text).strip())
+            except Exception:
+                pass
+            self._nb_diktat = (getattr(self, "_nb_diktat", "") + " " + text).strip()
+            self._nb_protokolliert = False
+            self._nb_getippt_los(s, text, marke, time.monotonic() + 60)
+        if druck:
+            self._druck_vorschau("Tippzeile")
+        if alt:
+            self._nb_alte_ansicht("Tippzeile")
+
+    def _nb_getippt_los(self, s, text, marke, bis):
+        if self._nb is not s:
+            return
+        if s.cursor and not marke and s.ki_laeuft() and time.monotonic() < bis:   # erst fertig ordnen, dann die Stelle suchen
+            self.after(200, lambda: self._nb_getippt_los(s, text, marke, bis))
+            return
+        self._nb_schritt(_nbs.ereignis_aus(text, marke), "getippt")
+
+    # ── Nachdiktat am Cursor (kaiscribe-zusatzdiktat-n1, Ordi ab ordi-gleichstand-n1) ──
+    def _nb_klick_merken(self, _evt=None):
+        """Cursor im Befund gesetzt (ohne Auswahl) → höchstens 60 s lang das Ziel des nächsten Diktats."""
+        try:
+            tb = self.result_text._textbox
+            self._nb_klick = None if tb.tag_ranges("sel") else (self._offset("insert"), time.monotonic(),
+                                                               self.result_text.get("1.0", "end-1c"))
+        except Exception:
+            self._nb_klick = None
+
+    def _nb_cursor_festhalten(self, weiter=False, ohne=False):
+        """Record/Weiter/Tippen: frischer Klick im Befund = Ziel. Ohne Klick: beim Start keiner, beim Weiter gilt der alte."""
+        s, k = self._nb, getattr(self, "_nb_klick", None)
+        self._nb_klick = None
+        if s is None or getattr(self, "_kompakt", False):
+            return False
+        pos = None
+        if k is not None and not ohne and time.monotonic() - k[1] < 60:
+            feld = self.result_text.get("1.0", "end-1c")
+            c = _nbs.cursor_aus(feld, {"text": k[2], "pos": k[0], "letzter": feld}, feld)   # Feld inzwischen neu geordnet
+            pos = c["pos"] if c else None
+        if pos is None and weiter and not ohne:
+            return s.cursor is not None
+        an = s.cursor_festhalten(pos, self.result_text.get("1.0", "end-1c"))
+        if an:
+            log("[NURBEFUND] Nachdiktat am Cursor")
+        return an
+
+    def _nb_handbuch(self):
+        """⋯ → Handbuch: dieselbe Kurzanleitung wie in der Übung (PDF in der EXE)."""
+        pfad = next((p for p in (os.path.join(RESOURCES_DIR, "handbuch.pdf"),
+                                 os.path.join(RESOURCES_DIR, "web_app", "public", "handbuch.pdf")) if os.path.exists(p)), None)
+        try:
+            if not pfad:
+                raise OSError("fehlt")
+            os.startfile(pfad)
+            log("[NURBEFUND] Handbuch geöffnet")
+        except Exception as e:
+            log(f"[NURBEFUND] Handbuch nicht geöffnet ({type(e).__name__})")
+            self._kurzhinweis("Handbuch nicht verfügbar – ⋯ → Spickzettel zeigt die Sprachbefehle", 6000)
 
     def _nb_layout(self, an):
         """Ansicht umschalten: an = Diktat-Karte weg, Befund über die ganze Breite, Kopf (Aufnahme) + Leiste links."""
@@ -5580,6 +5878,7 @@ class RaKScribeApp(ctk.CTk):
             else:
                 for w in (self.nb_kopf, self.nb_leiste, self.nb_notiz_label):
                     w.pack_forget()
+                self._nb_unten_zeigen()
                 self._left_card.grid()
                 rc.grid_configure(column=1, columnspan=1, padx=(8, 0))
                 self._nb_diktat_zeigen = False
@@ -5635,6 +5934,8 @@ class RaKScribeApp(ctk.CTk):
                 txt = "Alte Ansicht für diesen Fall (kein Gerüst)" if getattr(self, "_cas", None) is not None else ""
             else:
                 txt = _nbs.status_text(z in (_js.RECORDING, _js.PAUSED), z == _js.PAUSED, offen, eol)
+            if s is not None and z == _js.RECORDING and not offen and not eol and s.ganz and (s.marke or s.cursor):
+                txt = f"● Aufnahme – ersetzt markierten Text ({len(s.marke['alt'])} Zeichen)" if s.marke else "● Aufnahme – Nachdiktat am Cursor"
             ganz = s.ganz_status() if s is not None and s.ereignisse and not offen and not eol \
                 and z not in (_js.RECORDING, _js.PROCESSING) else ""
             txt = ganz or txt
@@ -5664,13 +5965,14 @@ class RaKScribeApp(ctk.CTk):
                 n = len(getattr(getattr(s, "stand", None), "senf", None) or []) if s is not None else 0
                 knopf.configure(text=f"S{n}" if n else "S")
             notizen = list(getattr(getattr(s, "stand", None), "notizen", None) or []) if s is not None else []
-            if notizen:
+            if notizen and not s.ganz:          # mit ganzem Diktat stehen die Notizen in der Leiste unten (wie in der Übung)
                 self.nb_notiz_label.configure(text="Notiz: " + " · ".join(notizen))
                 self.nb_notiz_label.pack(fill="x", padx=16, pady=(0, 2), before=self.result_text)
             else:
                 self.nb_notiz_label.pack_forget()
         except Exception:
             log_exception("[NURBEFUND] Kopf")
+        self._nb_unten_zeigen()
 
     def _nb_tipp(self):
         """Leiste: Text für die Statuszeilen-Bestätigung (kurz)."""
@@ -5717,7 +6019,7 @@ class RaKScribeApp(ctk.CTk):
                              ziel=(_nbf.ziel_lesen(self._nb_ziel_datei(), kz) if self._nb_schreibraum_an()
                                    else _nbf.ZIEL_VIDIERLISTE), senf=self._nb_senf(), vorbefund=vb,
                              leistungen=list(a.leistungen or []), kuerzel=kz, nr=a.nr, bild=self._senf_bild(),
-                             texte=texte, **self._nd_sitzung(a, g, ibl_saetze))
+                             texte=texte, **self._nb_zusatz(a, kz), **self._nd_sitzung(a, g, ibl_saetze))
             s.gilt = lambda: self._nb is s
             st = s.start()
         except Exception:
@@ -5726,6 +6028,7 @@ class RaKScribeApp(ctk.CTk):
             self._nb_layout(False)
             return False
         self._nb, self._nb_warten = s, []
+        self._nb_klick, self._nb_mehr = None, []
         self._nb_layout(True)
         self._nb_anwenden(st, schritt=False)
         self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")   # unberührtes Gerüst (Fall ohne Diktat)
@@ -5962,6 +6265,8 @@ class RaKScribeApp(ctk.CTk):
             self._kp_senf_markieren()     # unverändert übernommene Vorschlag-Zeilen behalten ihre Farbe
         if vorschau:
             return
+        if s is not None:
+            s.cursor_angezeigt(anzeige)       # dieselbe Stelle im neuen Text (Nummern, KI-Ergebnis)
         self._befund_wartet, self._gesendet = True, False
         self._cas_hinweise_zeigen(list(st.hinweise or []))
         if s is not None:
@@ -6172,6 +6477,7 @@ class RaKScribeApp(ctk.CTk):
                               else "Nicht anwendbar")
             return None
         log(f"[NURBEFUND] Leiste: {ereignis}")
+        s.cursor = None                       # Befehl gilt dem ganzen Befund (≡ App.tsx nbLeiste)
         return self._nb_schritt(_nbs.ereignis_aus(text), "Leiste " + ereignis)
 
     def _nb_abschnitt_fertig(self, job, text):
@@ -6387,7 +6693,7 @@ class RaKScribeApp(ctk.CTk):
         """kaiscribe-senf-korrigieren-pruefzeile-n1 (Georg 20.12.2026 „Wenn ich auf EOL gehe, wo steht das dann?“): offene
         rote Prüfzeilen („⚠ …“) gehen NIE im Befundtext nach CAS (bis 3.35.70 standen sie wörtlich im Brief). Sie gehen als
         Liste „pruefzeilen“ (+ Notizen der Ziel-Datei) an Schreibraum/Vidier-Ansicht. Nur Nur-Befund (kp-Kompakt unverändert)."""
-        self._nb_eol_pruef, self._nb_eol_leistung = [], []
+        self._nb_eol_pruef, self._nb_eol_leistung, self._nb_eol_abgabe = [], [], []
         try:        # seite-aus-plaza-bild-n1 (rg + kp): nur die CAS-Leistung widerspricht → Notiz für den Schreibraum
             a = getattr(self, "_cas", None)
             self._nb_eol_leistung = _sr.leistung_pruefen(text, getattr(a, "benutzer", ""), self._senf_bild(),
@@ -6405,6 +6711,11 @@ class RaKScribeApp(ctk.CTk):
             self._nb_eol_leistung = list(self._nb_eol_leistung) + gp
         if not self._nb_aktiv() or getattr(self, "_kompakt", False):   # kp-Kompakt: Prüfzeilen-Schutz wie bisher (Peters Wort)
             return text
+        try:                                 # ordi-gleichstand-n1: dieselben Prüfungen wie beim Abgeben in der Übung
+            self._nb_eol_abgabe = [x for x in s.abgabe_pruefen(self.result_text.get("1.0", "end-1c"), getattr(self, "_nb_birads_an", True))
+                                   if x not in self._nb_eol_leistung and x not in self._nb_eol_pruef]
+        except Exception:
+            log_exception("[NURBEFUND] Abgabe-Prüfung")
         pz = _nbf.pruefzeilen(text)
         if not pz:
             return text
@@ -6425,6 +6736,10 @@ class RaKScribeApp(ctk.CTk):
         notizen += [_nbf.pruef_notiz(z) for z in lp]      # ändert das Ziel nicht (Befund stimmt, nur die Leistung nicht)
         if lp:
             log(f"[SEITE] EOL: Leistung widerspricht Bild/Diktat ({len(lp)}×) → Notiz Schreibraum")
+        ab = [_nbf.pruef_notiz(z) for z in getattr(self, "_nb_eol_abgabe", None) or []]   # ändert das Ziel nicht (wie die Übung)
+        notizen += [z for z in ab if z not in notizen]
+        if ab:
+            log(f"[NURBEFUND] EOL: {len(ab)} Punkt(e) für den Schreibraum (Widerspruch/Merkmale)")
         ziel = s.ziel if self._nb_schreibraum_an() else _nbf.ZIEL_VIDIERLISTE
         if pz:
             notizen += [_nbf.pruef_notiz(z) for z in pz]
@@ -6487,6 +6802,8 @@ class RaKScribeApp(ctk.CTk):
         m.add_command(label="Diktat ausblenden" if getattr(self, "_nb_diktat_zeigen", False) else "Diktat einblenden",
                       command=self._nb_diktat_umschalten)
         m.add_command(label="? Spickzettel (Sprachbefehle)", command=self._nb_spickzettel)
+        if self._nb is not None and self._nb.ganz:
+            m.add_command(label="📖 Handbuch", command=self._nb_handbuch)
         if self._druck_an():
             m.add_command(label="Vorschau (Druckansicht) – nur ansehen", command=lambda: self._druck_vorschau("Menü"))
         m.add_separator()
@@ -6498,7 +6815,7 @@ class RaKScribeApp(ctk.CTk):
             m.grab_release()
 
     def _nb_spickzettel(self):
-        zeilen = [f"{a}  –  {b}" for a, b in _nbs.spickzettel()]
+        zeilen = [f"{a}  –  {b}" for a, b in _nbs.spickzettel(getattr(getattr(self, "_nb", None), "kuerzel", ""))]
         zeilen += ["", "Leiste: " + " · ".join(f"{z.get('zeichen')} {z.get('name')}" for z in _nbs.leiste(getattr(getattr(self, "_nb", None), "kuerzel", ""))),
                    "", _nbs.FALLS_ES_KLEMMT]
         messagebox.showinfo("Nur Befund – Sprachbefehle", "\n".join(zeilen))
