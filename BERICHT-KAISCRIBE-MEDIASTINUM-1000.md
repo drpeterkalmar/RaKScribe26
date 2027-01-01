@@ -12,5 +12,7 @@ Geprüft: alle 1848 Prüffälle, davon 22 neue. In den bisherigen Fällen änder
 - Neu: Eintrag Mediastinum mit `_MED_FREMD`/`_MED_ENDE` (Verneinung davor/danach, fremdes Organ dazwischen); `widerspruch_zuordnung.json` um breit/erweitert/Shift ergänzt. „Herz verbreitert, Mediastinum mittelständig“ nimmt den Satz dort nicht mehr weg.
 - Regel `mediastinum-normweit`, Soll-Fälle `MED-*` (rg, rg mit Texten, kp), festgeschrieben.
 - Unverändert: Mediastinaltumor (Soll-Fall UD-MEDIASTINALTUMOR), mediastinale Lymphknoten, Pneumomediastinum.
-- Schon vorher auf main rot (be2da09), nicht von hier: test_soll_faelle Gate 4 (RH1702/rg), test_soll_texte_rg (6 Fälle).
+- CI war schon vorher auf main rot: Gate 4 (Textquelle blieb stehen) hat kaiscribe-uebung-0101-einspielen behoben (509eee0). Hier nachgezogen: sechs Soll-Texte „mit bestätigten Texten“ zu Georgs Regeln vom 01.01. (Luxation 10d, Empfehlung nur im Ergebnis), test_soll_texte_rg jetzt 1056/1056.
+- Bestand, nicht geändert, eigene Karten: „Verbreiterter Herzschatten“ lässt „Herz-Gefäßschatten normal konfiguriert“ stehen; „Mediastinale Raumforderung“ (rg mit Texten) macht aus dem Lungensatz „Die übrigen Lungenfelder …“.
+- Auslieferung: kaiscribe-uebung-0101-einspielen-n2 nimmt 3.35.149 in die Übung und nach Freigabe in den Ordi-Tausch 04.01. mit.
 - Nicht gelaufen: Browser und Windows-Oberfläche (am Hetzner nicht erlaubt); machen CI bzw. Freigabe.
