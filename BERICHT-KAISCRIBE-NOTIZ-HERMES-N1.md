@@ -1,4 +1,4 @@
-# „Notiz an Hermes“ beim Diktieren (kaiscribe-notiz-hermes-n1)
+# „Notiz an Hermes“ beim Diktieren (v3.35.145, kaiscribe-notiz-hermes-n1)
 
 Ziel: Georg (rg) sagt beim Diktieren „Notiz an Hermes: …“; der Satz steht nie im Befund und liegt abends für die Auswertung bereit.
 Besteller: Georg Riegler, 01.01.2027 19:39 „ja beides so bauen.“
