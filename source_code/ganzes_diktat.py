@@ -34,6 +34,7 @@ UEBUNG = contextvars.ContextVar("ganzes_diktat_uebung", default=False)     # Üb
 # kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026 „Bezüglich Ordi ja“): Kürzel, für das die EXE-Sitzung gerade mit ganzem
 # Diktat rechnet (nb_sitzung.Sitzung.ort) – dann gelten dieselben Regeln wie in der Übung; "" = Ordi-Weg wie bisher
 ORDI = contextvars.ContextVar("ganzes_diktat_ordi", default="")
+_FUNK_AUS = {}                          # Rückweg je Funktion: X:\KaiScribe\Daten\ordi_funktionen.json → {kürzel: {Schaltername}}
 _ORDI_AUS = set()                       # Rückweg ohne neue EXE: X:\KaiScribe\Daten\ganzes_diktat.json {"rg": "aus"}
 
 AUFTRAG = ANFANG + """ (österreichische Röntgenordination). Der Arzt \
@@ -270,6 +271,15 @@ def ordi_sperren(kuerzel, aus):
     k = str(kuerzel or "").strip().lower()
     if k:
         (_ORDI_AUS.add if aus else _ORDI_AUS.discard)(k)
+
+
+def funktionen_sperren(kuerzel, namen):
+    """kaiscribe-ordi-gleichstand-n1: Rückweg je Funktion ohne neue EXE (nur in der EXE-Sitzung, schaltet nie etwas ein)."""
+    _FUNK_AUS[str(kuerzel or "").strip().lower()] = frozenset(namen or ())
+
+
+def funktion_aus(kuerzel, name):
+    return name in _FUNK_AUS.get(str(kuerzel or "").strip().lower(), ())
 
 
 def wie_uebung(kuerzel):

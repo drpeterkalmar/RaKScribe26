@@ -631,11 +631,10 @@ def antworten():
     if not _uebung():
         return False
     import ganzes_diktat as gd   # noqa: PLC0415
-    k = gd.ORDI.get()
-    if not k:
+    if not gd.ORDI.get():
         return True
     import nur_befund as nb      # noqa: PLC0415
-    return k in ((nb.regeln().get("nerven_antworten") or {}).get("ordi") or [])
+    return nb.funktion_an("nerven_antworten")
 
 
 def nachdiktat_hand(intern, diktat, cas=None):

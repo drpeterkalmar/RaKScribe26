@@ -295,15 +295,24 @@ def klassifikation_an(kuerzel=None):
     return bool(k) and k in [str(x).strip().lower() for x in (regeln().get("klassifikation_wortlaut") or {}).get("kuerzel") or []]
 
 
+def funktion_an(name, kuerzel=None, uebung=None):
+    """Schalter name = {"uebung": [...], "ordi": [...]} (nur_befund_regeln.json) für diesen Lauf? Übung: wer angemeldet ist.
+    Ordi (kaiscribe-ordi-gleichstand-n1, Georg Riegler 01.01.2027 „immer alles für die Übung und für die Ordi“): nur in der
+    EXE-Sitzung mit denselben Regeln (gd.ORDI) und nur, solange die Rückweg-Datei die Funktion nicht ausschaltet."""
+    if gd is None:
+        return False
+    e, u = regeln().get(name) or {}, gd.UEBUNG.get() if uebung is None else uebung
+    if u:
+        k = str((u if isinstance(u, str) else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
+        return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung") or []]
+    k = gd.ORDI.get()
+    return bool(k) and not gd.funktion_aus(k, name) and k in [str(x).strip().lower() for x in e.get("ordi") or []]
+
+
 def klassifikation_erkennen_an(kuerzel=None):
     """kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:31): Grad aus der Beschreibung + Vorschlagszeile?
-    Schalter klassifikation_erkennen: „uebung“ (rg) und „ordi“ (leer = aus) getrennt, wie ganzes_diktat."""
-    if ke is None or gd is None:
-        return False
-    e = regeln().get("klassifikation_erkennen") or {}
-    u = gd.UEBUNG.get()
-    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
-    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+    Schalter klassifikation_erkennen: „uebung“ und „ordi“ getrennt, wie ganzes_diktat."""
+    return ke is not None and funktion_an("klassifikation_erkennen", kuerzel)
 
 
 HANDSAETZE = contextvars.ContextVar("nb_handsaetze", default=())   # nur Übung: vom Arzt ins Feld eingefügte Sätze (Browser)
@@ -312,14 +321,7 @@ HANDSAETZE = contextvars.ContextVar("nb_handsaetze", default=())   # nur Übung:
 def handsatz_an(kuerzel=None):
     """kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, #969): Schalter handsatz_bleibt („uebung“ rg, „ordi“ rg – dort nur
     zusammen mit dem ganzen Diktat, damit dessen Rückweg auch das zurückstellt)."""
-    if gd is None:
-        return False
-    e = regeln().get("handsatz_bleibt") or {}
-    u = gd.UEBUNG.get()
-    k = str((u if isinstance(u, str) and u else None) or kuerzel or _LAUF_KUERZEL.get() or "").strip().lower()
-    if not u and not gd.ORDI.get():
-        return False
-    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+    return funktion_an("handsatz_bleibt", kuerzel)
 
 
 def _aehnlich(a, b):
@@ -391,22 +393,14 @@ def handsaetze_halten(text, intern, hand, form=lambda s: s):
 
 def birads_auswahl_an(kuerzel=None):
     """kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:47): Auswahlzeile bei der Brust-Auffälligkeit? Schalter
-    birads_auswahl: „uebung“ (rg), „ordi“ (leer = aus). Zusätzlich braucht es die Merkmal-Datei, die nur der Übungsdienst hat."""
-    if ba is None or gd is None:
-        return False
-    e, u = regeln().get("birads_auswahl") or {}, gd.UEBUNG.get()
-    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
-    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+    birads_auswahl. Zusätzlich braucht es die Merkmal-Datei (Übungsserver bzw. X:\\KaiScribe\\Daten, nie im Repo)."""
+    return ba is not None and funktion_an("birads_auswahl", kuerzel)
 
 
 def mammo_herd_an(kuerzel=None):
     """kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027): weichen Normalsätze und übernommener BI-RADS-Wert einem diktierten
-    Herd? Schalter mammo_herd: „uebung“ (rg), „ordi“ (leer = aus)."""
-    if ba is None or gd is None:
-        return False
-    e, u = regeln().get("mammo_herd") or {}, gd.UEBUNG.get()
-    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
-    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+    Herd? Schalter mammo_herd."""
+    return ba is not None and funktion_an("mammo_herd", kuerzel)
 
 
 BIRADS_FEHLT = "BI-RADS bitte diktieren"
@@ -434,12 +428,10 @@ def mammo_herd_stand(st, intern, D, ops, um, leistungen):
 
 def mammo_konstanz_an(kuerzel=None, uebung=None):
     """kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026): Vergleichssatz mit Datum bei der Mammographie, Prüfzeile
-    „Vorbefund vom … übernommen“ nie im Befund? Schalter mammo_befundkonstanz: „uebung“ (rg), „ordi“ (leer = aus)."""
-    u = uebung if uebung is not None else ((gd.UEBUNG.get() if gd is not None else False)
-                                           or ng._uebungstexte_an() and not (gd is not None and gd.ORDI.get()))
-    k = str((u if isinstance(u, str) and u else None) or kuerzel or "").strip().lower()
-    e = regeln().get("mammo_befundkonstanz") or {}
-    return bool(k) and k in [str(x).strip().lower() for x in e.get("uebung" if u else "ordi") or []]
+    „Vorbefund vom … übernommen“ nie im Befund? Schalter mammo_befundkonstanz."""
+    if uebung is None and gd is not None and not gd.UEBUNG.get() and not gd.ORDI.get() and ng._uebungstexte_an():
+        uebung = True                                 # Übung ohne angemeldetes Kürzel (Gerüst vorrechnen)
+    return funktion_an("mammo_befundkonstanz", kuerzel, uebung)
 
 
 def mammo_anzeige(text, kuerzel=None, uebung=None):
@@ -2709,7 +2701,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
                  birads=None):
     """EIN Weg für EXE (nb_sitzung.Sitzung) und Übung (befund_kette._nb_fassung, kaiscribe-nur-befund-exe-n1):
     basis = von Hand geänderter Stand (dann ist er die Grundlage, ohne IB-Lab-Sätze), sonst das Gerüst intern.
-    birads = Merkmal-Katalog des Übungsdienstes (kaiscribe-birads-auswahl-n1; None = Auswahl aus, so immer in der EXE).
+    birads = Merkmal-Katalog (kaiscribe-birads-auswahl-n1: Übungsdienst bzw. X:\\KaiScribe\\Daten; None = Auswahl aus).
     bild = Senf-Ablage im Rohzustand (Seitenmarker, auch solange der Senf läuft; None = senf) – nur Stufe „bild“."""
     ns_an, am_cursor = False, None
     if _nachsatz_ort(kuerzel) or any((e or {}).get("art") == "cursor" for e in ereignisse or []):
@@ -2773,9 +2765,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
 
 def _nachsatz_ort(kuerzel):
     """Diktat am Cursor für diesen Arzt an diesem Ort eingeschaltet? (nachsatz.an, ohne das Modul zu laden)"""
-    u = gd.UEBUNG.get() if gd is not None else False
-    k = (u if isinstance(u, str) and u else str(kuerzel or "")).strip().lower()
-    return bool(k) and k in ((regeln().get("cursor_nachsatz") or {}).get("uebung" if u else "ordi") or [])
+    return funktion_an("cursor_nachsatz", kuerzel)
 
 
 def _rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
@@ -2877,11 +2867,11 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
 
     st_h: List[str] = []                       # beim Streichen mit weggefallene Satzteile (nur Übung)
     # kaiscribe-nerven-diagnose-n3 (Georg 31.12.2026): Sätze an KaiScribe („Es betrifft das rechte Knie“) ausführen, nie schreiben
-    # In der Ordi (gd.ORDI, ganzes Diktat) erst auf Georgs Wort (Schalter saetze_einordnen): dort zeigt noch nichts die Zeilen „Nicht im Befund“ (kaiscribe-zusatzdiktat-n1)
+    # Ordi (gd.ORDI): Schalter saetze_einordnen.ordi bzw. Rückweg-Datei – die EXE zeigt „Nicht im Befund“ unter dem Befund (ordi-gleichstand-n1)
     # die Textquelle hat nur rg; wer sonst in der Übung angemeldet ist, steht in saetze_einordnen.uebung
     u = gd.UEBUNG.get() if gd is not None else False
     stz_an = stz is not None and (ng._uebungstexte_an() or str(u or "") in ((regeln().get("saetze_einordnen") or {}).get("uebung") or [])) \
-        and (gd is None or not gd.ORDI.get() or gd.ORDI.get() in ((regeln().get("saetze_einordnen") or {}).get("ordi") or []))
+        and (gd is None or not gd.ORDI.get() or funktion_an("saetze_einordnen"))
     nerv_an = stz_an and ns is not None and (ns.aktiv_im_fall(cas, kuerzel) or bool(_NERV_TITEL.search(intern or "")))
     if stz_an:
         befehl_alt = befehl

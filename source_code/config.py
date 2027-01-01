@@ -130,6 +130,11 @@ class Config:
     # kaiscribe-ganzes-diktat-ordi-n1 (Georg 26.12.2026): Rückweg ohne neue EXE – {"rg": "aus"} → ab dem nächsten Fall wieder
     # wie vor dem ganzen Diktat (schaltet nie ein: das macht nur nur_befund_regeln.json → ganzes_diktat.ordi).
     ganzes_diktat_datei: str = "X:\\KaiScribe\\Daten\\ganzes_diktat.json"
+    # kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027): Rückweg je Funktion – {"rg": {"cursor_nachsatz": "aus"}} → ab dem
+    # nächsten Fall ohne diese Funktion (schaltet nie ein). Dazu Merkmal-Datei und Knopfstand der BI-RADS-Auswahl.
+    ordi_funktionen_datei: str = "X:\\KaiScribe\\Daten\\ordi_funktionen.json"
+    birads_datei: str = "X:\\KaiScribe\\Daten\\birads_merkmale.json"
+    birads_an_datei: str = "X:\\KaiScribe\\Daten\\birads_auswahl_an.json"
     # Wortlautliste + gelernte Hörfehler je Arzt ({k} = Kürzel), Auszug des Übungsdienstes; „aus“ = ohne
     befund_texte_datei: str = "X:\\KaiScribe\\Daten\\befund_texte_{k}.json"
     # kaiscribe-schreibraum-umschalter-n1 (Georg 15.12.2026): Umschalter „→ Vidierliste / → Schreibraum“ nur sichtbar und
@@ -321,6 +326,9 @@ def load_config(path):
         cfg.nervensono = str(sek.get("NERVENSONO", "") or "").strip() or None
     cfg.nur_befund_datei = (sek.get("NUR_BEFUND_DATEI", "") or cfg.nur_befund_datei).strip().strip('"')
     cfg.ganzes_diktat_datei = (sek.get("GANZES_DIKTAT_DATEI", "") or cfg.ganzes_diktat_datei).strip().strip('"')
+    cfg.ordi_funktionen_datei = (sek.get("ORDI_FUNKTIONEN_DATEI", "") or cfg.ordi_funktionen_datei).strip().strip('"')
+    cfg.birads_datei = (sek.get("BIRADS_DATEI", "") or cfg.birads_datei).strip().strip('"')
+    cfg.birads_an_datei = (sek.get("BIRADS_AN_DATEI", "") or cfg.birads_an_datei).strip().strip('"')
     cfg.befund_texte_datei = (sek.get("BEFUND_TEXTE_DATEI", "") or cfg.befund_texte_datei).strip().strip('"')
     cfg.nur_befund_ziel_datei = (sek.get("NUR_BEFUND_ZIEL_DATEI", "") or cfg.nur_befund_ziel_datei).strip().strip('"')
     r = str(sek.get("SCHREIBRAUM", "") or cfg.schreibraum).strip().lower()

@@ -1012,18 +1012,22 @@
   ]
  },
  "mammo_herd": {
-  "_doc": "kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027, Regel vom 28.12.2026: Normalsatz nie gegen den Befund): Mammographie/Mammasonographie – ist eine Auffälligkeit diktiert (dieselben Auslöser wie birads_auswahl), weichen nicht diktierte Normalsätze derselben Seite in Befund und Ergebnis, der Herd steht im Ergebnis, ein übernommener BI-RADS-Wert wird geleert; Hinweis „BI-RADS bitte diktieren“ neben dem Befund. Diktiertes und von Hand Geändertes bleibt, ACR bleibt, nie ein Wert als Vorschlag. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
+  "_doc": "kaiscribe-mammo-herd-normalsatz-n1 (Georg Riegler 01.01.2027, Regel vom 28.12.2026: Normalsatz nie gegen den Befund): Mammographie/Mammasonographie – ist eine Auffälligkeit diktiert (dieselben Auslöser wie birads_auswahl), weichen nicht diktierte Normalsätze derselben Seite in Befund und Ergebnis, der Herd steht im Ergebnis, ein übernommener BI-RADS-Wert wird geleert; Hinweis „BI-RADS bitte diktieren“ neben dem Befund. Diktiertes und von Hand Geändertes bleibt, ACR bleibt, nie ein Wert als Vorschlag. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
   "uebung": [
    "rg"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "mammo_befundkonstanz": {
-  "_doc": "kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026 09:33/10:03 „Bauen“): Brustfall mit Mammographie – diktierte Befundkonstanz (alle Formeln wie sonst) → „Im Vergleich zum <Datum des Vorbefunds> Befundkonstanz.“ vorn im Absatz Mammographie, danach der Vorbefund wörtlich; ein diktiertes Datum gilt, ohne Datum „zur Voruntersuchung“; nie ein Vergleich im Ergebnis, nie zwei Vergleiche. Die Zeile „Prüfen: Vorbefund vom … übernommen“ steht nie im Befund, die Herkunft klein daneben. Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
+  "_doc": "kaiscribe-mammo-befundkonstanz-n1 (Georg Riegler 29.12.2026 09:33/10:03 „Bauen“): Brustfall mit Mammographie – diktierte Befundkonstanz (alle Formeln wie sonst) → „Im Vergleich zum <Datum des Vorbefunds> Befundkonstanz.“ vorn im Absatz Mammographie, danach der Vorbefund wörtlich; ein diktiertes Datum gilt, ohne Datum „zur Voruntersuchung“; nie ein Vergleich im Ergebnis, nie zwei Vergleiche. Die Zeile „Prüfen: Vorbefund vom … übernommen“ steht nie im Befund, die Herkunft klein daneben. Ohne passenden Vorbefund bleibt „Befund bitte diktieren“. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
   "uebung": [
    "rg"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "tagesliste_ordi": {
   "_doc": "§9 Tagesliste „alter Wortlaut → Standard“ auch aus der Ordi (kaiscribe-besprochenes-bauen-n3, Georg 12.12.2026 „am Ende des Tages schickst du uns eine Liste“): die EXE sammelt beim „Unverändert zur Voruntersuchung“ jede Standardisierung maskiert (nur Wortlaut + Fall-Kennung mit Prüfsumme, keine Nr/Namen) in X:\\KaiScribe\\Daten\\tagesliste\\<Tag>_<PC>.json – gleiches Format wie die Übung (teil_b). Abends EINE Liste aus Übung + Ordi (tools/uebung/tagesliste_vorbefund.py, auf der VM: vm_uebung.py tagesliste). kuerzel = Ärzte, deren EXE sammelt (rg an; kp an seit kaiscribe-kp-evolution-kompakt-n1 – „Unverändert zur Voruntersuchung“ geht bei kp über die Kompakt-Kette).",
@@ -2363,7 +2367,7 @@
   ]
  },
  "nachdiktat": {
-  "_doc": "kaiscribe-nachdiktat-vidierliste-n1 (Georg Riegler 29.12.2026 06:34 „Ja so bauen“): geschriebener, nicht vidierter Befund aus der Vidierliste – aktueller Text steht schon da, nur die Änderung diktieren, „Befund neu“ = leeres Gerüst, EOL ersetzt die alte Fassung (source_code/nachdiktat.py). uebung = angemeldete Kürzel in der Übung; Ordi: config.ini NACHDIKTAT (Standard aus). Rückweg: uebung leeren.",
+  "_doc": "kaiscribe-nachdiktat-vidierliste-n1 (Georg Riegler 29.12.2026 06:34 „Ja so bauen“): geschriebener, nicht vidierter Befund aus der Vidierliste – aktueller Text steht schon da, nur die Änderung diktieren, „Befund neu“ = leeres Gerüst, EOL ersetzt die alte Fassung (source_code/nachdiktat.py). uebung = angemeldete Kürzel in der Übung; Ordi: config.ini NACHDIKTAT (Standard aus, begründete Ausnahme in tools/uebung/gleichstand.py: erst nach grüner Abnahme am Testpatienten). Rückweg: uebung leeren.",
   "uebung": [
    "rg"
   ],
@@ -3199,19 +3203,23 @@
   ]
  },
  "birads_auswahl": {
-  "_doc": "kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:43/09:47): Mammographie/Mammasonographie – direkt bei der diktierten Auffälligkeit eine Auswahlzeile, nie im Befund; Klick ergänzt, zweiter Klick nimmt zurück; Knopf „BI-RADS ein/aus“. Nie ein BI-RADS-Wert als Vorschlag, Ergebnis und Maße bleiben wie diktiert. Die Merkmale stehen NICHT im Repo (Rechte), sondern nur in der Datendatei am Übungsserver; ohne Datei = aus. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus).",
+  "_doc": "kaiscribe-birads-auswahl-n1 (Georg Riegler 28.12.2026 09:43/09:47): Mammographie/Mammasonographie – direkt bei der diktierten Auffälligkeit eine Auswahlzeile, nie im Befund; Klick ergänzt, zweiter Klick nimmt zurück; Knopf „BI-RADS ein/aus“. Nie ein BI-RADS-Wert als Vorschlag, Ergebnis und Maße bleiben wie diktiert. Die Merkmale stehen NICHT im Repo (Rechte), sondern nur in der Datendatei am Übungsserver und für die EXE auf X:\\KaiScribe\\Daten; ohne Datei = aus. uebung = Kürzel in der Übung, ordi = Kürzel in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
   "uebung": [
    "rg"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "saetze_einordnen": {
-  "_doc": "Sätze an KaiScribe ausführen statt schreiben, Befund/Angabe/Korrektur/Ergänzung/Neudiktat trennen (Georg Riegler 31.12.2026, kaiscribe-nerven-diagnose-n3 und kaiscribe-zusatzdiktat-n1). In der Übung an für rg (Textquelle) und die Kürzel in „uebung“. „ordi“ = Ärzte in der EXE (nur mit ganzem Diktat): leer = wie bisher; erst auf Georgs ausdrückliches Wort und erst, wenn die EXE die Zeilen „Nicht im Befund“ anzeigt.",
+  "_doc": "Sätze an KaiScribe ausführen statt schreiben, Befund/Angabe/Korrektur/Ergänzung/Neudiktat trennen (Georg Riegler 31.12.2026, kaiscribe-nerven-diagnose-n3 und kaiscribe-zusatzdiktat-n1). In der Übung an für rg (Textquelle) und die Kürzel in „uebung“. „ordi“ = Ärzte in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
   "uebung": [
    "rg",
    "kp"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "nerven_karte": {
   "_doc": "kaiscribe-nerven-kp-ergebnis-n1 (Georg Riegler 01.01.2027, Karte 1008): Zuordnung nach der Nervenkarte und Nervendiagnose ins Ergebnis für Angemeldete OHNE eigene Textquelle. Alle Normaltexte bleiben die der Vorlage; Wortlautliste, Widerspruchssperre und Georgs Textänderungen gelten hier nicht. rg hat die Regeln schon über die Textquelle. uebung = Kürzel in der Übung (Rückweg: Kürzel herausnehmen); die Ordi liest diesen Schalter nicht.",
@@ -3220,16 +3228,20 @@
   ]
  },
  "nerven_antworten": {
-  "_doc": "kaiscribe-nerven-antworten-n1 (Georg Riegler 01.01.2027 09:29, Antworten zum Nervenblatt): Thenarast mit dem diktierten Anteil (radial, median, ulnar), Supinator/Brachioradialis beim R. profundus nur, wenn so diktiert, Kennmuskeln des Plexus als letzter Absatz mit „Ansonsten die Kennmuskulatur …“, Scratch-Collapse-Test beim Oberarm und nie im Ergebnis, zweiter Nerv als letzter Satz, Ramus dorsalis ca. 7 bis 8 cm, Vorlage N. saphenus, freier Absatz für Nerven ohne Vorlage. In der Übung an, sobald eine Textquelle da ist (rg). „ordi“ = Kürzel in der EXE: leer = Nervenbefunde der Ordi wie bisher; erst auf Georgs Wort.",
-  "ordi": []
+  "_doc": "kaiscribe-nerven-antworten-n1 (Georg Riegler 01.01.2027 09:29, Antworten zum Nervenblatt): Thenarast mit dem diktierten Anteil (radial, median, ulnar), Supinator/Brachioradialis beim R. profundus nur, wenn so diktiert, Kennmuskeln des Plexus als letzter Absatz mit „Ansonsten die Kennmuskulatur …“, Scratch-Collapse-Test beim Oberarm und nie im Ergebnis, zweiter Nerv als letzter Satz, Ramus dorsalis ca. 7 bis 8 cm, Vorlage N. saphenus, freier Absatz für Nerven ohne Vorlage. In der Übung an, sobald eine Textquelle da ist (rg). „ordi“ = Kürzel in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json.",
+  "ordi": [
+   "rg"
+  ]
  },
  "cursor_nachsatz": {
-  "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:26 „Wenn ich was vom Karpalkanal sage gehört dass dort hin und alles andere vom text bleibt unberührt“): mit gesetztem Cursor nachdiktiert → genannter Ort bzw. genau die Cursorstelle, jeder andere Absatz bleibt Zeichen für Zeichen (source_code/nachsatz.py). uebung/ordi = Kürzel je Ort; Ordi erst mit Georgs Wort. Rückweg: Kürzel herausnehmen (dann zählt der Cursor nicht, wie bis 3.35.132).",
+  "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:26 „Wenn ich was vom Karpalkanal sage gehört dass dort hin und alles andere vom text bleibt unberührt“): mit gesetztem Cursor nachdiktiert → genannter Ort bzw. genau die Cursorstelle, jeder andere Absatz bleibt Zeichen für Zeichen (source_code/nachsatz.py). uebung/ordi = Kürzel je Ort. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json. Rückweg sonst: Kürzel herausnehmen (dann zählt der Cursor nicht, wie bis 3.35.132).",
   "uebung": [
    "rg",
    "kp"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  },
  "handsatz_bleibt": {
   "_doc": "kaiscribe-handsatz-wortlaut-n1 (Georg Riegler, Kanban #969): ein von Hand in den Befund eingefügter Normalsatz bleibt beim nächsten Diktat stehen (Widerspruch → Prüfzeile). ordi rg seit kaiscribe-ganzes-diktat-ordi-n1, dort nur zusammen mit ganzes_diktat.",
@@ -3241,10 +3253,12 @@
   ]
  },
  "klassifikation_erkennen": {
-  "_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:02/17:25/17:31/17:36/18:59): A) legt das Diktat den Grad eindeutig fest, steht er in Klammer am Ergebnis-Punkt (Genant, Meyerding, Weber, Salter-Harris, Castellvi, Neer, Rockwood); umgekehrt Genant/Castellvi/Neer/Rockwood → Beschreibung; Weber C → „Die tibiofibulare Distanz ist erweitert wie bei Syndesmosenruptur.“ B) alle anderen Einteilungen nur als Vorschlagszeile, Klick übernimmt, zweiter Klick nimmt zurück (Merkmale: satz_bibliothek.json einteilungen / beschreibung_vorschlag). uebung = Kürzel in der Übung, ordi = Kürzel in der EXE (leer = aus, bis Georg es nach dem Üben freigibt). kp nur mit Peters Wort.",
+  "_doc": "kaiscribe-klassifikation-erkennen-n1 (Georg Riegler 26.12.2026 17:02/17:25/17:31/17:36/18:59): A) legt das Diktat den Grad eindeutig fest, steht er in Klammer am Ergebnis-Punkt (Genant, Meyerding, Weber, Salter-Harris, Castellvi, Neer, Rockwood); umgekehrt Genant/Castellvi/Neer/Rockwood → Beschreibung; Weber C → „Die tibiofibulare Distanz ist erweitert wie bei Syndesmosenruptur.“ B) alle anderen Einteilungen nur als Vorschlagszeile, Klick übernimmt, zweiter Klick nimmt zurück (Merkmale: satz_bibliothek.json einteilungen / beschreibung_vorschlag). uebung = Kürzel in der Übung, ordi = Kürzel in der EXE. Seit kaiscribe-ordi-gleichstand-n1 auch in der EXE an für rg (Georg Riegler 01.01.2027 11:01 „Bau ab jetzt bitte immer alles für die Übung und für die Ordi“), nur zusammen mit dem ganzen Diktat; Rückweg ohne neue EXE: X:\\KaiScribe\\Daten\\ordi_funktionen.json. kp nur mit Peters Wort.",
   "uebung": [
    "rg"
   ],
-  "ordi": []
+  "ordi": [
+   "rg"
+  ]
  }
 }

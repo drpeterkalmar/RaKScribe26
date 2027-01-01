@@ -29,6 +29,9 @@ import nur_befund as nb
 SCHALTER_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\nur_befund.json"
 ZIEL_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\nur_befund_ziel.json"
 GANZ_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\ganzes_diktat.json"            # Rückweg ganzes Diktat ({"rg": "aus"}), ohne neue EXE
+FUNKTIONEN_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\ordi_funktionen.json"     # Rückweg je Funktion ({"rg": {"cursor_nachsatz": "aus"}})
+BIRADS_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\birads_merkmale.json"          # Merkmal-Datei (nie im Repo); fehlt = Knopf aus
+BIRADS_AN_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\birads_auswahl_an.json"     # Knopf „BI-RADS ein/aus“ je Kürzel
 TEXTE_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\befund_texte_{k}.json"      # Wortlautliste + Hörfehler (tools/uebung/befund_texte_export.py)
 AN, AUS = "an", "aus"
 _AN_WORTE = ("an", "ein", "ja", "1", "true", "neu", "nur befund", "nurbefund")
@@ -109,6 +112,97 @@ def ganz_schalter(pfad, kuerzel):
         return False
     nb.gd.ordi_sperren(kuerzel, aus)
     return nb.gd.an(kuerzel, uebung=False)
+
+
+# ───────────── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „Am 7.1. … muss alles ganz gleich sein“) ─────────────
+# Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
+FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
+              "klassifikation_erkennen", "handsatz_bleibt")
+
+
+def funktionen_schalter(pfad, kuerzel):
+    """Beim Fall-Öffnen: {"rg": {"klassifikation_erkennen": "aus"}} → diese Funktion rechnet wie vor 3.35.139, alles andere
+    bleibt. „aus“ gewinnt, „an“/fehlend/kaputt → nur_befund_regeln.json gilt (die Datei schaltet nie ein). → ausgeschaltete Namen"""
+    d = schalter_lesen(pfad)
+    d = d.get("befunder") if isinstance(d.get("befunder"), dict) else d
+    e = {str(k).strip().lower(): v for k, v in d.items()}.get(str(kuerzel or "").strip().lower())
+    e = {str(k).strip().lower(): v for k, v in e.items()} if isinstance(e, dict) else {}
+    aus = sorted(n for n in FUNKTIONEN if n in e and schalter_wert({"x": e[n]}, "x") == AUS)
+    if nb.gd is not None:
+        nb.gd.funktionen_sperren(kuerzel, aus)
+    return aus
+
+
+_BIRADS = {}                                # Pfad → (Änderungszeit, Größe, Katalog)
+
+
+def birads_laden(pfad, log=None):
+    """Merkmal-Katalog für die Auswahlzeile (Kopie der Datei des Übungsservers auf X:) oder None = kein Knopf, kein Fehler."""
+    p = str(pfad or "").strip().strip('"')
+    if not p or p.lower() in ("aus", "-", "0", "nein") or nb.ba is None:
+        return None
+    try:
+        s = os.stat(p)
+        alt = _BIRADS.get(p)
+        if alt and alt[:2] == (s.st_mtime_ns, s.st_size):
+            return alt[2]
+        with open(p, encoding="utf-8-sig") as f:
+            d = json.load(f)
+        if not isinstance(d, dict) or nb.ba.pruefe_katalog(d):
+            raise ValueError("Aufbau")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as e:
+        if log:
+            log(f"[NURBEFUND] BI-RADS-Merkmale nicht lesbar ({type(e).__name__}) – Auswahl aus")
+        return None
+    _BIRADS[p] = (s.st_mtime_ns, s.st_size, d)
+    return d
+
+
+def klass_mitnehmen(st):
+    """Feld von Hand geändert (neue Grundlage): übernommene Einteilungen bleiben zurücknehmbar (≡ nurBefund.ts klassMitnehmen)."""
+    return [{"art": "klass", "id": k["id"], "an": True, "text": "", "fest": True, "rueck": k.get("rueck"),
+             "v": {x: k.get(x) for x in ("text", "grund", "gruppe", "titel")}}
+            for k in getattr(st, "klass_vorschlag", None) or [] if k.get("aktiv")]
+
+
+def klass_ergaenzen(evs, ev):
+    """Klick auf etwas, das schon fest in der Grundlage steht → Rücknahme-Angaben mitgeben (≡ klassErgaenzen)."""
+    if ev.get("art") != "klass" or ev.get("fest"):
+        return ev
+    f = next((e for e in reversed(evs) if e.get("art") == "klass" and e.get("id") == ev.get("id") and e.get("fest")), None)
+    return dict(ev, fest=True, rueck=f.get("rueck"), v=f.get("v")) if f else ev
+
+
+def birads_mitnehmen(st):
+    """≡ biradsAuswahl.ts biradsMitnehmen: jede Zeile behält ihre Auffälligkeit, Gewähltes bleibt zurücknehmbar."""
+    return [{"art": "birads", "id": z["id"], "an": True, "text": "", "fest": True, "anker": z["anker"], "satz_neu": z["satz"],
+             "mod": z["mod"], "wahl": z["wahl"]} for z in (getattr(st, "birads", None) or {}).get("zeilen") or []]
+
+
+def birads_klick(z, merkmal, wert):
+    """Klick auf einen Wert → Ereignis; None = Diktiertes (nimmt man im Diktat zurück) (≡ biradsKlick)."""
+    basis = {"art": "birads", "id": z["id"], "text": "", "anker": z["anker"], "merkmal": merkmal, "wert": wert}
+    if merkmal == "_mod":
+        return dict(basis, an=True)
+    w = next((x for m in z["merkmale"] if m["id"] == merkmal for x in m["werte"] if x["id"] == wert), None)
+    if w is None:
+        return None
+    if wert in ((z.get("wahl") or {}).get(merkmal) or []):
+        return dict(basis, an=False)
+    return None if w.get("an") else dict(basis, an=True)
+
+
+def cursor_aus(text, c, letzter):
+    """Dieselbe Stelle in einem inzwischen neu geordneten Text (Zeichen davor bzw. dahinter genau einmal) – sonst None (≡ cursorAus)."""
+    if text == c["text"]:
+        return c
+    for n in (60, 30, 15):
+        v, h = c["text"][max(0, c["pos"] - n):c["pos"]], c["text"][c["pos"]:c["pos"] + n]
+        for x, dazu in ((v, len(v)), (h, 0)):
+            i = text.find(x) if len(x.strip()) >= 12 else -1
+            if i >= 0 and text.find(x, i + 1) < 0:
+                return {"text": text, "pos": i + dazu, "letzter": letzter}
+    return None
 
 
 _TEXTE = {}                                 # Pfad → (Änderungszeit, Größe, Quelle)
@@ -284,8 +378,14 @@ def leiste(kuerzel="", alle=False):
     return [z for z in nb.regeln().get("leiste") or [] if not z.get("schalter") or an]
 
 
-def spickzettel():
-    return [tuple(x) for x in nb.regeln().get("spickzettel_sprache") or []]
+def spickzettel(kuerzel=""):
+    """Mit ganzem Diktat (rg) wie in der Übung: zuerst die Sätze des Handbuchs, dann die Sprachbefehle."""
+    zeilen = [tuple(x) for x in nb.regeln().get("spickzettel_sprache") or []]
+    if nb.gd is None or not nb.gd.an(kuerzel, uebung=False):
+        return zeilen
+    vorn = [(z["sagen"], z["spick"]) for seite in (nb.regeln().get("handbuch") or {}).get("seiten") or []
+            for teil in (seite if isinstance(seite, list) else [seite]) for z in teil.get("zeilen") or [] if z.get("spick")]
+    return vorn + [z for z in zeilen if z[0] not in [v[0] for v in vorn]]
 
 
 def tooltip(z):
@@ -367,7 +467,8 @@ class Sitzung:
     """Nur-Befund-Stand eines Falls (≡ App.tsx nbFallStart/nbRechnen/nbZuruecksetzen). Keine Oberfläche, kein Modell."""
 
     def __init__(self, intern, templates, cas=None, ibl_saetze=(), ziel=None, senf=None, vorbefund=None,
-                 leistungen=None, kuerzel="", nr="", bild=None, bestand=None, neu=None, texte=None):
+                 leistungen=None, kuerzel="", nr="", bild=None, bestand=None, neu=None, texte=None, alter=None, geschlecht=None,
+                 birads=None):
         self.intern, self.templates, self.cas = intern, templates, cas
         self.ibl_saetze = list(ibl_saetze or [])
         self.ziel_start = ziel if ziel in nb.ZIELE else None
@@ -388,11 +489,14 @@ class Sitzung:
         # kaiscribe-nachdiktat-vidierliste-n1: vorhandener Befund (cas_auftrag.mit_bestand) + Gerüst aus allen Leistungen
         # {intern, cas, ibl_saetze, leistungen}; None = Weg wie bisher
         self.bestand, self.neu = bestand, neu
-        # kaiscribe-ganzes-diktat-ordi-n1: ganzes Diktat (ganzes_diktat.ordi) → dieselben Regeln wie in der Übung. Nur
-        # Mammo/Mamma-Sono/DEXA → wie bisher. Gilt für den ganzen Fall (der Schalter wird nur beim Öffnen gelesen).
-        gd = nb.gd
-        lt = [str((x or {}).get("text") or "") for x in self.leistungen]
-        self.ganz = bool(gd is not None and gd.an(self.kuerzel, uebung=False) and not (lt and all(gd.NICHT.search(x) for x in lt)))
+        # kaiscribe-ganzes-diktat-ordi-n1: ganzes Diktat (ganzes_diktat.ordi) → dieselben Regeln wie in der Übung, seit
+        # ordi-gleichstand-n1 auch bei Mammo/Mamma-Sono/DEXA (ohne KI, das entscheidet nur_befund). Gilt für den ganzen
+        # Fall (der Schalter wird nur beim Öffnen gelesen).
+        self.ganz = bool(nb.gd is not None and nb.gd.an(self.kuerzel, uebung=False))
+        self.alter = alter if isinstance(alter, (int, float)) and not isinstance(alter, bool) else None
+        self.geschlecht = str(geschlecht) if geschlecht else None      # beides nur, wenn die Brücke es mitschickt
+        self.birads = birads if self.ganz else None                    # Merkmal-Katalog (birads_laden)
+        self.cursor = None           # {text, pos, letzter}: Cursor beim Start des Nachdiktats (cursor_festhalten)
         self.texte = texte           # Wortlautliste + Hörfehler (texte_laden); None = ohne eigene Wortlaute
         self.hand = []               # von Hand eingefügte Sätze (handsatz_bleibt)
         self.rueck_text = None       # von Strg+Z zurückgeholter KaiScribe-Stand (keine Handänderung)
@@ -412,9 +516,12 @@ class Sitzung:
         m1 = nb.gd.ORDI.set(self.kuerzel)
         m2 = bt.QUELLE.set(self.texte or bt.leer(self.kuerzel))
         m3 = nb.HANDSAETZE.set(tuple(self.hand))
+        m4, m5 = nb.GERUEST.set(""), nb.HANDTEXT.set("")
         try:
             yield
         finally:
+            nb.HANDTEXT.reset(m5)
+            nb.GERUEST.reset(m4)
             nb.HANDSAETZE.reset(m3)
             bt.QUELLE.reset(m2)
             nb.gd.ORDI.reset(m1)
@@ -449,9 +556,21 @@ class Sitzung:
                      "leistungen": self.leistungen} if self.bestand.get("offen") else None
             return nd.rendern(self.bestand, list(ereignisse), self.templates, basis=self.basis if basis is None else basis,
                               kuerzel=self.kuerzel, offen=offen, neu=self.neu, ziel_start=self.ziel_start, senf=self.senf,
-                              vorbefund=self.vorbefund, antworten=self.antworten, bild=self.bild, **kw)
+                              vorbefund=self.vorbefund, antworten=self.antworten, bild=self.bild,
+                              **({"alter": self.alter, "geschlecht": self.geschlecht} if self.ganz else {}), **kw)
+        basis = self.basis if basis is None else basis
+        if self.ganz:                                 # genau der Aufruf der Übung (befund_kette._nb_fassung)
+            hand = bool(basis.strip())
+            basis = nb.ohne_punktrest(basis) if hand else ""
+            nb.GERUEST.set(self.intern or "")         # gilt bis zum Ende von ort()
+            nb.HANDTEXT.set(basis)
+            return nb.fall_rendern(nb.intern_aus_text(basis) if hand else self.intern, list(ereignisse), self.templates, self.cas,
+                                   [] if hand else self.ibl_saetze, ziel_start=self.ziel_start, senf=self.senf,
+                                   vorbefund=self.vorbefund, leistungen=self.leistungen, antworten=self.antworten,
+                                   kuerzel=self.kuerzel, bild=self.bild, alter=self.alter, geschlecht=self.geschlecht,
+                                   birads=self.birads, **({"hand": True} if hand else {}))
         return nb.fall_rendern(self.intern, list(ereignisse), self.templates, self.cas, self.ibl_saetze,
-                               basis=self.basis if basis is None else basis, ziel_start=self.ziel_start,
+                               basis=basis, ziel_start=self.ziel_start,
                                senf=self.senf, vorbefund=self.vorbefund, leistungen=self.leistungen,
                                antworten=self.antworten, kuerzel=self.kuerzel, bild=self.bild)
 
@@ -566,6 +685,23 @@ class Sitzung:
             return [nb.gd.HINWEIS_WARTET] if self.ganz else []
         return list(g.get("pruefen") or [])
 
+    def abgabe_pruefen(self, feld, birads_an=True):
+        """Notizen für den Schreibraum wie bei der Abgabe in der Übung (sp_abgabe): offene Widersprüche, Normalsatz neben
+        Auffälligkeit (nur mit Knopf BI-RADS ein), klärende Punkte. Der Text bleibt, nichts hält auf."""
+        if not self.ganz:
+            return []
+        gleich = not self.hand_geaendert(feld)
+        out = [str(x) for x in getattr(self.stand, "klaeren", None) or []] if gleich else []
+        with self.ort():
+            if nb.ws is not None and nb.ws.an(self.kuerzel):
+                out += nb.ws.abgabe_pruefen(feld, nb.gd._teile)
+        b = getattr(self.stand, "birads", None) or {}
+        if b and birads_an:
+            if not gleich:
+                b = getattr(self.rechnen(birads_mitnehmen(self.stand), basis=feld), "birads", None) or {}
+            out += list(b.get("pruef") or [])
+        return list(dict.fromkeys(out))
+
     def ganz_status(self):
         """Statuszeile zum ganzen Diktat ("" = nichts zu sagen)."""
         if not self.ganz:
@@ -586,7 +722,7 @@ class Sitzung:
     def start(self):
         """Fall geöffnet: Gerüst gerendert (Marken grau), keine Ereignisse."""
         self.ereignisse, self.basis = [], ""
-        self.hand, self.rueck_text = [], None
+        self.hand, self.rueck_text, self.cursor = [], None, None
         st = self.rechnen([])
         self.stand, self.letzter = st, st.text
         return st
@@ -615,31 +751,65 @@ class Sitzung:
 
     def ereignis(self, ev, feld):
         """Ein Ereignis einarbeiten. feld = jetziger Text im Befundfeld (von Hand geändert → neue Grundlage)."""
-        if self.hand_geaendert(feld):
+        c = self.cursor if self.ganz and ev.get("art") == "diktat" else None
+        if c is not None and self.hand_geaendert(feld):      # während des Sprechens von Hand geändert: Stelle neu suchen
+            c = cursor_aus(feld, c, self.letzter)
+        if c is not None:                       # Grundlage = genau der Text, in dem der Cursor stand (zusatzdiktat-n1)
+            self.hand = handsaetze([c["letzter"], self.rueck_text], c["text"], self.hand)
+            self.basis, self.ereignisse = c["text"], self.nach_hand()
+            ev = dict(ev, art="cursor", pos=c["pos"], gesehen=c["text"])
+        elif self.hand_geaendert(feld):
             if self.ganz:                       # #969: eingefügter Normalsatz bleibt beim nächsten Diktat stehen
                 self.hand = handsaetze([self.letzter, self.rueck_text], feld, self.hand)
             self.basis, self.ereignisse = feld, self.nach_hand()
+        ev = klass_ergaenzen(self.ereignisse, ev)
         # kaiscribe-ganzes-diktat-n1: KI war nicht erreichbar → beim nächsten Diktat/„Neu ordnen“ wieder versuchen
         with self._lock:
             self.antworten = {k: a for k, a in self.antworten.items() if not (isinstance(a, dict) and a.get("ganz"))}
-        if feld and "punkt" in str(ev.get("text") or "").lower():
+        if feld and ev.get("art") != "cursor" and "punkt" in str(ev.get("text") or "").lower():
             ev = dict(ev, gesehen=feld)         # „Streiche Punkt 3“: der Punkt, den der Arzt gerade sieht
         evs = self.ereignisse + [ev]
         st = self.rechnen(evs)
         self.ereignisse, self.stand, self.letzter = evs, st, st.text
         if ev.get("art") == "ersetzen":
             self.marke = None
+        if ev.get("art") == "cursor":           # der nächste Abschnitt schließt dort an, wo dieser aufgehört hat
+            pos = (getattr(st, "cursor", None) or {}).get("pos")
+            self.cursor = {"text": st.text, "pos": pos, "letzter": st.text} if isinstance(pos, int) else None
         return st
+
+    # ── kaiscribe-zusatzdiktat-n1: Nachdiktat am Cursor (≡ App.tsx nbCursorFesthalten) ──
+    def cursor_festhalten(self, pos, feld):
+        """Record/Weiter: Cursor im Befund als Ziel merken – nur, wenn die Regeln es können und schon etwas diktiert oder
+        geändert ist (im frischen Gerüst wird normal diktiert). pos None = kein Cursor. → gemerkt?"""
+        st = self.stand
+        ok = (self.ganz and pos is not None and (getattr(st, "cursor", None) or {}).get("an") and (feld or "").strip()
+              and not (getattr(st, "nachdiktat", None) or {}).get("aktiv")
+              and (self.ereignisse or self.basis or self.hand_geaendert(feld)))
+        self.cursor = {"text": feld, "pos": int(pos), "letzter": self.letzter if self.letzter is not None else feld} if ok else None
+        return self.cursor is not None
+
+    def cursor_angezeigt(self, feld):
+        """Ein neuer Stand steht im Feld (KI fertig, Nummern gesetzt): dieselbe Stelle darin suchen."""
+        if self.cursor is not None:
+            self.cursor = cursor_aus(feld, self.cursor, feld)
 
     def nach_hand(self):
         """Feld von Hand geändert → neue Ereignisliste; galt „Befund neu“, bleibt es dabei (nachdiktat.rendern)."""
         nd = getattr(self.stand, "nachdiktat", None) or {}
-        return [{"art": "nd_neu"}] if nd.get("neu") else []
+        return ([{"art": "nd_neu"}] if nd.get("neu") else []) + (klass_mitnehmen(self.stand) + birads_mitnehmen(self.stand) if self.ganz else [])
 
     def vorschau(self, text, feld):
         """§2 laufender Abschnitt als Vorschau (nicht gemerkt). None = jetzt keine Vorschau (Feld von Hand geändert)."""
         if self.hand_geaendert(feld) or self.offen > 0 or not (text or "").strip():
             return None
+        c = self.cursor if not self.marke else None
+        if c is not None:
+            if self.ki_laeuft():                # Befund wird noch geordnet: keine Vorschau an einer alten Stelle
+                return None
+            nd = getattr(self.stand, "nachdiktat", None) or {}
+            return self.rechnen(([{"art": "nd_neu"}] if nd.get("neu") else [])
+                                + [{"art": "cursor", "text": text, "pos": c["pos"], "gesehen": c["text"]}], basis=c["text"])
         return self.rechnen(self.ereignisse + [ereignis_aus(text, self.marke)])
 
     def zuruecksetzen(self):
