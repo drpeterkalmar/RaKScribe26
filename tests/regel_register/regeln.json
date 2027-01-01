@@ -9063,6 +9063,23 @@
      "def check("
     ]
    }
+  },
+  {
+   "id": "mediastinum-normweit",
+   "titel": "„Das Mediastinum normweit.“ fällt weg, wenn eine Verbreiterung, Raumforderung oder Verlagerung des Mediastinums diktiert ist; bei verneinten Formen bleibt der Satz.",
+   "quelle": "Auftrag Peter (Kanban #1000) – kaiscribe-mediastinum-1000",
+   "datum": "2027-01-02",
+   "status": "ergänzt",
+   "nur_rg": "",
+   "pruefwort": {
+    "source_code/normalgeruest.py": [
+     "_MED_FREMD",
+     "_MED_ENDE"
+    ],
+    "widerspruch_zuordnung.json": [
+     "shift|verschob|verschieb"
+    ]
+   }
   }
  ],
  "verworfen": [

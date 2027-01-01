@@ -307,6 +307,7 @@
   "mamma-herd-normalsatz",
   "mamma-oeffnen",
   "mammo-sono-im-befund",
+  "mediastinum-normweit",
   "mehrfach-untersuchung",
   "meyerding-aus-mm-immer",
   "na-atrophie-tendovaginitis",
@@ -7899,6 +7900,94 @@
   },
   "NR-STREICHE-KONTROLLE": {
    "fp": "a1e27cb06f23218e",
+   "vermerk": ""
+  },
+  "MED-1": {
+   "fp": "b403a74a8fc0586e",
+   "vermerk": ""
+  },
+  "MED-2": {
+   "fp": "a101bc6d482a2bd5",
+   "vermerk": ""
+  },
+  "MED-3": {
+   "fp": "ce37c0d8166f49c4",
+   "vermerk": ""
+  },
+  "MED-4": {
+   "fp": "50a8b29772583d5d",
+   "vermerk": ""
+  },
+  "MED-5": {
+   "fp": "04fc072e1a438392",
+   "vermerk": ""
+  },
+  "MED-GEGEN-1": {
+   "fp": "5d09cda5c5d6d62c",
+   "vermerk": ""
+  },
+  "MED-GEGEN-2": {
+   "fp": "727b3c1f127e644f",
+   "vermerk": ""
+  },
+  "MED-GEGEN-3": {
+   "fp": "6ab7d4735f0a0d01",
+   "vermerk": ""
+  },
+  "MED-GEGEN-4": {
+   "fp": "5126b5d7b1a4fed7",
+   "vermerk": ""
+  },
+  "MED-1-KP": {
+   "fp": "64f30d9e47198d5c",
+   "vermerk": ""
+  },
+  "MED-2-KP": {
+   "fp": "a8283ea6434b07ff",
+   "vermerk": ""
+  },
+  "MED-3-KP": {
+   "fp": "b5cf8b9034bcec53",
+   "vermerk": ""
+  },
+  "MED-4-KP": {
+   "fp": "ca13d4fd8fad3387",
+   "vermerk": ""
+  },
+  "MED-5-KP": {
+   "fp": "4565de244f864a17",
+   "vermerk": ""
+  },
+  "MED-GEGEN-1-KP": {
+   "fp": "aa49d044fbc348d3",
+   "vermerk": ""
+  },
+  "MED-GEGEN-2-KP": {
+   "fp": "d1395813f7ae830e",
+   "vermerk": ""
+  },
+  "MED-GEGEN-3-KP": {
+   "fp": "0a30816b2f2d8278",
+   "vermerk": ""
+  },
+  "MED-GEGEN-4-KP": {
+   "fp": "2e0524e4f6ada83b",
+   "vermerk": ""
+  },
+  "MED-NACHDIKTAT-6": {
+   "fp": "d9b14d6e47c59069",
+   "vermerk": ""
+  },
+  "MED-SHIFT-TEXTE-7": {
+   "fp": "e1d0c3390aca06a8",
+   "vermerk": ""
+  },
+  "MED-ERWEITERT-TEXTE-8": {
+   "fp": "895ee94434651214",
+   "vermerk": ""
+  },
+  "MED-VERNEINT-TEXTE-GEGEN-5": {
+   "fp": "782db0685f47cf99",
    "vermerk": ""
   }
  },

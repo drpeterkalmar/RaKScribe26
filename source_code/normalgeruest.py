@@ -3701,6 +3701,10 @@ def _negliste_kuerzen(x, befunde):
     return neu_x.strip()
 
 
+_MED_FREMD = r"\bnicht|\bkein|\bohne\b|\bnormal|regelrecht|unauffällig|schlank|mittelständ|altersentsprech|herz|kardi|hilus|hil[iä]|lunge"
+_MED_ENDE = r"(?!\w*\s+(?:\w+\s+){0,3}?(?:nicht|ausgeschlossen|rückgebildet|auszuschließen)\b)"
+
+
 # Regel 2c: Normalsatz-THEMA ↔ Befund-Art (allgemein, alle Untersuchungsarten; aus dem Gutachter-Lauf 19.12. über 1.240
 # Übungsfälle + Wortlaut-Liste). (Normalsatz-Muster, Befund-Muster): Normalsatz des Themas fällt weg, wenn ein diktierter
 # Befund desselben Abschnitts die Befund-Art bejaht. Venen-Kompressionssätze bleiben (Georg-Regel tvt-ansonsten).
@@ -3729,6 +3733,11 @@ _NSR_THEMEN = [(re.compile(n, re.I), re.compile(b, re.I)) for n, b in (
     (r"zwerchfell\w*\s+in\s+normaler\s+lage", r"zwerchfell\w*[-\s]*(?:\w+\s+){0,3}?(?:hochstand|tiefstand|hoch-?stehend|tief-?stehend|höher|tiefer|"
      r"abgeflacht|abflach|buckel|parese|lähmung|hernie|ruptur|adhäs|unscharf|verschatt|verkalk|ausziehung|zipfel)|"
      r"(?:höher|tiefer|hoch-?|tief-?)\s*stehend\w*\s+(?:\w+\s+)?(?:hemidiaphragma|zwerchfell)|phrenikusparese|relaxatio\w*\s+diaphrag"),
+    # kaiscribe-mediastinum-1000 (#1000): „Das Mediastinum normweit.“ fällt bei Verbreiterung, Raumforderung oder Verlagerung des
+    # Mediastinums; nicht bei „nicht verbreitert“, „normal breit“ oder wenn nur Herz/Hilus daneben verbreitert ist
+    (r"mediastinum:?\s+(?:ist\s+)?(?:normweit|normal\s+(?:weit|breit))",
+     r"mediastin(?:(?!" + _MED_FREMD + r")[^.;:,])*(?:verbreiter|erweiter|\bbreit|raumford|verlager|verschieb|verschob|shift)" + _MED_ENDE + r"|"
+     r"(?:verbreiter|erweiter|\bbreite|raumford|verlager|verschieb|verschob)(?:(?!" + _MED_FREMD + r"|\bmit\b)[^.;:,])*mediastin" + _MED_ENDE),
     (r"deckung\s+der\s+hüftk|deckung\s+des\s+hüftk|pfannendäch|pfannendach",
      r"überdach|dysplas|pfannendach\w*\s+(?:steil|flach)|\btep\b|prothes|coxa\s+(?:valga|vara|profunda)|pincer|protrusio"),
     (r"ccd-?\s*winkel", r"coxa\s+(?:valga|vara)|ccd-?\s*winkel\w*\s+(?:\w+\s+){0,2}(?:vergrößert|vermindert|erhöht|erniedrigt)"),

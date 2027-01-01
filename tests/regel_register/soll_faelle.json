@@ -92361,6 +92361,734 @@
     "hoerfehler": []
    },
    "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Der Gelenkspalt ist allseits normal weit. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kleiner Gelenkserguss. Ansonsten unauffällige Weichteile.\n\n## Ergebnis\nKleiner Gelenkserguss."
+  },
+  {
+   "id": "MED-1",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMediastinalverbreiterung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-2",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verbreitertes Mediastinum."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Verbreitertes Mediastinum. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerbreitertes Mediastinum.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-3",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verbreiterung des oberen Mediastinums."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Verbreiterung des oberen Mediastinums. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerbreiterung des oberen Mediastinums.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-4",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Mediastinum ist nach rechts verlagert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist nach rechts verlagert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nDas Mediastinum ist nach rechts verlagert.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-5",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mediastinale Raumforderung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "mit bestätigten Texten (rg) rückt die Widerspruchssperre den Lungensatz als „Die übrigen Lungenfelder …“ nach hinten (Bestand, eigene Karte); der Mediastinum-Satz fällt dort ebenso weg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Mediastinale Raumforderung.\n\n## Ergebnis\nMediastinale Raumforderung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-1",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Keine Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-2",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Mediastinum ist nicht verbreitert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist nicht verbreitert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nDas Mediastinum ist nicht verbreitert.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-3",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pleuraerguss links ohne Mediastinalverlagerung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Pleuraerguss links ohne Mediastinalverlagerung. Ansonsten das Zwerchfell beidseits glatt begrenzt. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPleuraerguss links ohne Mediastinalverlagerung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-4",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herz verbreitert, Mediastinum mittelständig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Herz verbreitert, Mediastinum mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Herz verbreitert.\n2. Mediastinum mittelständig.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-1-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMediastinalverbreiterung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-2-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verbreitertes Mediastinum."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Verbreitertes Mediastinum. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerbreitertes Mediastinum.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-3-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Verbreiterung des oberen Mediastinums."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Verbreiterung des oberen Mediastinums. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerbreiterung des oberen Mediastinums.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-4-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Mediastinum ist nach rechts verlagert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist nach rechts verlagert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nDas Mediastinum ist nach rechts verlagert.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-5-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mediastinale Raumforderung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Mediastinale Raumforderung.\n\n## Ergebnis\nMediastinale Raumforderung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-1-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Keine Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-2-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Das Mediastinum ist nicht verbreitert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Das Mediastinum ist nicht verbreitert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nDas Mediastinum ist nicht verbreitert.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-3-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pleuraerguss links ohne Mediastinalverlagerung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Pleuraerguss links ohne Mediastinalverlagerung. Ansonsten das Zwerchfell beidseits glatt begrenzt. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nPleuraerguss links ohne Mediastinalverlagerung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-GEGEN-4-KP",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Herz verbreitert, Mediastinum mittelständig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Herz verbreitert, Mediastinum mittelständig. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Herz verbreitert.\n2. Mediastinum mittelständig.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-NACHDIKTAT-6",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Pleuraerguss rechts."
+    },
+    {
+     "art": "diktat",
+     "text": "Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDie Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Pleuraerguss rechts. Ansonsten das Zwerchfell beidseits glatt begrenzt. Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Pleuraerguss rechts.\n2. Mediastinalverbreiterung.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-SHIFT-TEXTE-7",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Mediastinalshift nach links."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "Schlussprüfung läuft am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": []
+   },
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Mediastinalshift nach links. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nMediastinalshift nach links.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-ERWEITERT-TEXTE-8",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Oberes Mediastinum erweitert."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "Schlussprüfung läuft am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": []
+   },
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Der Herz-Gefäßschatten normal konfiguriert. Oberes Mediastinum erweitert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nOberes Mediastinum erweitert.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "MED-VERNEINT-TEXTE-GEGEN-5",
+   "herkunft": "kaiscribe-mediastinum-1000 (#1000), erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "mediastinum-normweit"
+   ],
+   "leistungen": [
+    {
+     "kurz": "thorax",
+     "text": "Thorax 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "",
+     "vorlage": "thorax_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true,
+     "ziffer": 1
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Keine Mediastinalverbreiterung."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "Schlussprüfung läuft am Übungsdienst",
+   "texte": {
+    "arzt": "rg",
+    "texte": []
+   },
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Die Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Keine Mediastinalverbreiterung. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
   }
  ]
 }
