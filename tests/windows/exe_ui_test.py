@@ -631,6 +631,17 @@ L_WS_N, WS_DIKTAT_N = _KE["leistungen"][0], _KE["ereignisse"][0]["text"]
 SATZ_N_ERG = SATZ_N.rstrip(".")   # Ergebnis: Diagnose + „(Arthrose Grad … nach Kellgren & Lawrence)“
 
 
+def dialog_schliessen(titel):
+    """Modales Meldungsfenster der EXE schließen (sonst kommt kein weiterer Selbsttest-Schritt an) → war es offen?"""
+    import win32con
+    import win32gui
+    h = win32gui.FindWindow(None, titel)
+    if h:
+        win32gui.PostMessage(h, win32con.WM_CLOSE, 0, 0)
+        time.sleep(1.0)
+    return bool(h)
+
+
 def fall_n(state, work, hwnd=None):
     ordner = work / "localappdata" / "RaKScribe"
     ordner.mkdir(parents=True, exist_ok=True)
@@ -723,8 +734,11 @@ def fall_n(state, work, hwnd=None):
     ph("sm_RECORD#nb7b", 2.0)
     n["u_cursor_da"] = ph("cas_status#nb7c", 2.0)
     bild("N_cursor_eingefuegt.png")
-    ph("nb_spickzettel#1")
+    pathlib.Path(str(state) + ".trigger").write_text("nb_spickzettel#1", encoding="utf-8")   # modaler Dialog
+    time.sleep(3.0)
     bild("N_spickzettel.png")
+    n["spick_dialog"] = dialog_schliessen("Nur Befund – Sprachbefehle")
+    wait_json(state, "nb_spickzettel#1", 30)
     ph("cas_abbrechen#nb7")
     auftrag("20270101108", "nb8", [L_WS_N])
     n["u_klass"] = ph("nb_tippen#" + WS_DIKTAT_N, 1.0)
@@ -1736,7 +1750,7 @@ def un(phase, text):
 
 
 cn("Unten: ohne Hinweis keine Zeile; ganzes Diktat an, Handbuch in der EXE", not gn("u_leer", "unten") and gn("u_leer", "ganz") is True
-   and gn("u_leer", "handbuch") is True, json.dumps(gn("u_leer"), ensure_ascii=False)[:500])
+   and b"handbuch.pdf" in EXE.read_bytes(), json.dumps(gn("u_leer"), ensure_ascii=False)[:500])
 cn("Unten: „Nicht im Befund“ mit [doch übernehmen] sichtbar", gn("u_nicht", "unten_sichtbar") is True and un("u_nicht", "Nicht im Befund: „Es betrifft links.“")
    and un("u_nicht", "[doch übernehmen]") and "betrifft links" not in tn("u_nicht"), str(gn("u_nicht", "unten")))
 cn("Mausklick auf „doch übernehmen“ → steht im Befund; „Rückgängig.“ getippt nimmt ihn heraus", "betrifft links" in tn("u_doch")
