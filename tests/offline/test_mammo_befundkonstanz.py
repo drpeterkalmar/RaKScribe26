@@ -210,7 +210,7 @@ with F._eingesetzt():
     M.regeln()["mammo_befundkonstanz"] = schalter or {}
 check("F2 kp, Röntgen, Thorax, Mamma-Sono allein: bit-gleich mit und ohne Schalter", mit == ohne and any(x["text"] for x in mit))
 check("F3 Schalter aus: Verhalten wie vorher", bool(ZEILE.search(s["text"])) and absatz(s) == MT, s["text"])
-check("F4 Schalter: Übung nur rg, Ordi aus", schalter is not None and schalter["uebung"] == ["rg"] and schalter["ordi"] == [])
+check("F4 Schalter: Übung und Ordi nur rg", schalter is not None and schalter["uebung"] == ["rg"] and schalter["ordi"] == ["rg"])
 s = nb(SATZ, leist=(THORAX, MAM))
 check("F5 Thorax + Mammographie: Vergleich bei der Mammographie mit Vorbefund", absatz(s) == f"{NEU} {MT}" and "## Thorax" in s["text"], s["text"])
 s = nb("Thorax: Geringe Kardiomegalie.", "Mammographie unverändert.", leist=(THORAX, MAM))

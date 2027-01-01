@@ -23,7 +23,7 @@ def check(name, ok, detail=""):
 
 
 S = json.loads((ROOT / "nur_befund_regeln.json").read_text(encoding="utf-8"))["mammo_herd"]
-check("A Schalter: Übung nur rg, Ordi leer", S["uebung"] == ["rg"] and S["ordi"] == [], S)
+check("A Schalter: Übung und Ordi nur rg (ordi-gleichstand-n1)", S["uebung"] == ["rg"] and S["ordi"] == ["rg"], S)
 F = bk.fassung(str(ROOT / "source_code"))
 with F._eingesetzt():
     import nur_befund as NB  # noqa: E402

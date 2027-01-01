@@ -382,6 +382,8 @@ jobs:
         run: python tests/offline/test_klassifikation_erkennen.py
       - name: Merkmal-Auswahl bei der Brust-Auffälligkeit – Schalter nur rg/Übung, Erkennen, Satzbau, Klick/Rücknahme, erfundene Merkmale (kaiscribe-birads-auswahl-n1)
         run: python tests/offline/test_birads_auswahl.py
+      - name: Gate Ordi = Übung (rg)
+        run: python tests/offline/test_gleichstand.py
       - name: Übung – Brustfälle öffnen mit Gerüst und Knopf „BI-RADS ein/aus“, auch Fälle anderer Ärzte (kaiscribe-uebung-mamma-geruest-oeffnen-n1)
         run: python tests/offline/test_uebung_mamma_oeffnen.py
       - name: Mammographie – Befundkonstanz mit Datum, Vorbefund ohne Prüfzeile, Sperren, kp/Ordi unverändert (kaiscribe-mammo-befundkonstanz-n1)

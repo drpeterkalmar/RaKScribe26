@@ -7,7 +7,7 @@ Version freigeben“ – „Das gilt auch für alle anderen Regeln!“
 Eine Version wird in der Übung erst „Heute live“/„Morgen“ und in der Ordi erst getauscht, wenn
   (1) Soll-Fälle je Regel in der EXE-Kette grün (soll_faelle.py, jede Regel mit Fall),
   (1a) Festschreibung grün (festschreiben.py: kein Soll-Fall gelöscht/abgeschwächt ohne „Georg <Datum>“, Georg 20.12.2026)
-       und jedes Prüfwort des Regel-Registers da,
+       und jedes Prüfwort des Regel-Registers da; Ordi = Übung für rg (gleichstand.py, Georg 01.01.2027),
   (2) Browser-Probe der Übung grün (e2e_uebung_web.py --soll: gerendertes Befundfeld wörtlich = Soll; dazu --probe),
   (3) Gate auf der VM grün (vm_uebung.py gate-paket: alle Fälle aller Übungstage – Gerüst beim Öffnen Übung ≡ EXE,
       jede CAS-Leistung mit Vorlage hat ihren Abschnitt, Befund nach Diktat Ordi ≡ Übung, Soll-Fälle),
@@ -112,6 +112,11 @@ def pruefen(ohne_vm=False, browser_json=None):
     rc_rr, aus_rr = _lauf([sys.executable, "tests/offline/test_regel_register.py"], 300)
     if rc_rr:
         grund.append("Regel-Register rot: " + "; ".join(z for z in aus_rr.splitlines() if z.startswith("❌"))[:300])
+    # (1a2) kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „immer alles für die Übung und für die Ordi“): was die Übung für rg
+    # kann, kann auch die EXE – Ausnahmen nur über die begründete Liste in gleichstand.py
+    rc_g, aus_g = _lauf([sys.executable, "tools/uebung/gleichstand.py"], 300)
+    if rc_g:
+        grund.append("Gleichstand Ordi = Übung rot: " + ("; ".join(z for z in aus_g.splitlines() if z.startswith("❌")) or aus_g[-200:])[:300])
     # (1b) kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Das darf auch nie wieder raus!!!“): Diagnose → Beschreibung
     # (Soll-Fälle mit aufgezeichneten Claude-Antworten, deterministische Prüfung) – rot = keine Freigabe
     rc_d, aus_d = _lauf([sys.executable, "tests/offline/test_diagnose_beschreibung.py"], 600)
@@ -170,7 +175,7 @@ def pruefen(ohne_vm=False, browser_json=None):
              "zeit": dt.datetime.now().isoformat(timespec="seconds"),
              "soll_exe": {"faelle": len(exe), "gruen": sum(e["ok"] for e in exe), "regeln_ohne_fall": ohne},
              "browser_soll": {"faelle": len(browser), "gruen": sum(b["ok"] for b in browser)},
-             "festschreibung": rc_fs == 0, "regel_register": rc_rr == 0,
+             "festschreibung": rc_fs == 0, "regel_register": rc_rr == 0, "gleichstand_ordi": rc_g == 0,
              "diagnose_beschreibung": rc_d == 0, "faehigkeiten_paritaet": rc_f == 0,
              "qualitaet_gate": rc_q == 0,
              "browser_probe": rc_p == 0, "browser_nb_aufnahme": rc_a == 0, "gate_vm": vm, "georg_faelle": georg,
@@ -184,6 +189,7 @@ def pruefen(ohne_vm=False, browser_json=None):
                 + f"- Soll-Fälle EXE-Kette: {beleg['soll_exe']['gruen']}/{beleg['soll_exe']['faelle']}\n"
                 f"- Festschreibung (keine Regel gekippt, Georgs Inventar) + Regel-Register: "
                 f"{'grün' if rc_fs == 0 and rc_rr == 0 else 'rot'}\n"
+                f"- Gleichstand Ordi = Übung (rg): {'grün' if rc_g == 0 else 'rot'}\n"
                 f"- Diagnose → Beschreibung (Soll-Fälle + Prüfung): {'grün' if rc_d == 0 else 'rot'}\n"
                 f"- Fähigkeiten-Parität klassischer Weg ↔ Nur Befund: {'grün' if rc_f == 0 else 'rot'}\n"
                 f"- Qualitäts-Regressionsgate (Referenzsatz, mind. gleich gut): {'grün' if rc_q == 0 else 'rot'}\n"

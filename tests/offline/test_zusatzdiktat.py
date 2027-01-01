@@ -75,15 +75,19 @@ for k in ("rg", "kp"):
 for k in ("rg", "kp"):
     st = H.rechne("knie", [G, "Es betrifft links.", {"art": "doch", "text": "Es betrifft links."}], k)
     check(f"{k}: doch übernehmen", "Es betrifft links." in st["text"] and not st.get("nicht"), (st.get("nicht"), st["text"]))
-# Ordi (ganzes Diktat, gd.ORDI): dort zeigt nichts die Zeilen „Nicht im Befund“ → alles bleibt wie bisher, Hinweise nie still weg
+# Ordi (ganzes Diktat, gd.ORDI): wie die Übung (ordi-gleichstand-n1); mit der Rückweg-Datei je Funktion wie bisher, Hinweise nie still weg
 with H.F._eingesetzt():
     import ganzes_diktat as gd  # noqa: E402
     import nur_befund as nb  # noqa: E402
-    check("Ordi-Schalter aus", nb.regeln()["saetze_einordnen"]["ordi"] == [] and nb.regeln()["cursor_nachsatz"]["ordi"] == [])
+    check("Ordi-Schalter nur rg", nb.regeln()["saetze_einordnen"]["ordi"] == ["rg"] and nb.regeln()["cursor_nachsatz"]["ordi"] == ["rg"])
 m = gd.ORDI.set("rg")
 st = H.F.nur_befund([{"art": "diktat", "text": x} for x in (G, "Streiche Meniskusriss.")], H.FALL["knie"], None, kuerzel="rg", texte=H.LEER)
+check("Ordi: „Nicht im Befund“ wie in der Übung", any("Meniskusriss" in x["text"] for x in st.get("nicht") or []), st)
+gd.funktionen_sperren("rg", ["saetze_einordnen"])
+st = H.F.nur_befund([{"art": "diktat", "text": x} for x in (G, "Streiche Meniskusriss.")], H.FALL["knie"], None, kuerzel="rg", texte=H.LEER)
 gd.ORDI.reset(m)
-check("Ordi unverändert: Hinweis bleibt im gewohnten Weg", not st.get("nicht") and any("Meniskusriss" in x for x in st["hinweise"] + [st["text"]]), st)
+gd.funktionen_sperren("rg", [])
+check("Ordi mit Rückweg-Datei: Hinweis bleibt im gewohnten Weg", not st.get("nicht") and any("Meniskusriss" in x for x in st["hinweise"] + [st["text"]]), st)
 r, s = sum(a[0] for a in zahl.values()), sum(a[1] for a in zahl.values())
 print("Richtig eingeordnet:", {a: f"{x}/{y}" for a, (x, y) in zahl.items()}, f"gesamt {r}/{s}; Fälle mit verlorenem Befund {verloren}, mit Steuersatz im Befund {steuer}")
 check.ende()

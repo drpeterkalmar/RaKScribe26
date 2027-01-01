@@ -76,5 +76,5 @@ for k in ("rg", "kp"):
     check(f"{k}: gelöschter Satz lässt keinen einzelnen Punkt", not re.search(r"(?:^|[.\s])\s\.(?:\s|$)", st["text"].split("## Ergebnis")[0]) and "Bakerzyste" in st["text"], st["text"])
 
 schalter = json.loads((H.ROOT / "nur_befund_regeln.json").read_text(encoding="utf-8"))["cursor_nachsatz"]
-check("Ordi bleibt aus, Übung an für rg und kp", schalter["ordi"] == [] and schalter["uebung"] == ["rg", "kp"], schalter)
+check("Ordi nur rg (kp nie), Übung an für rg und kp", schalter["ordi"] == ["rg"] and schalter["uebung"] == ["rg", "kp"], schalter)
 check.ende()

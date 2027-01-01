@@ -44,7 +44,7 @@ check("A: Scheuermann wörtlich (Georg 26.12.2026 19:58)", any(
 
 # ── B ──
 S = json.loads((ROOT / "nur_befund_regeln.json").read_text(encoding="utf-8"))["klassifikation_erkennen"]
-check("B Schalter: Übung nur rg, Ordi leer", S["uebung"] == ["rg"] and S["ordi"] == [], S)
+check("B Schalter: Übung und Ordi nur rg (ordi-gleichstand-n1)", S["uebung"] == ["rg"] and S["ordi"] == ["rg"], S)
 
 
 # ── C ──
