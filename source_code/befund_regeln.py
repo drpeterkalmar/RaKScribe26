@@ -106,11 +106,22 @@ _NEG = [
     "ohne nachweis", "ohne patholog", "ohne fraktur", "ohne arthrose",
     "kein hinweis", "keine zeichen", "nicht nachweis",
 ]
+
+
+def _nerv_ohne_textquelle():
+    """kaiscribe-nerven-kp-ergebnis-n1 (nur Übung, kp): Der Name „N. ulnaris“ allein ist kein Befund, „N. ulnaris rechts unauffällig“ bleibt unauffällig."""
+    try:
+        import nervensono   # noqa: PLC0415
+        return nervensono.ohne_textquelle()
+    except ImportError:     # pragma: no cover
+        return False
+
+
 def has_pathology(text):
     tl = (text or "").lower()
     for kw in _PATHO:
         idx = tl.find(kw)
-        if idx == -1:
+        if idx == -1 or (kw == "n. ulnaris" and _nerv_ohne_textquelle()):
             continue
         before = tl[max(0, idx - 30):idx]
         if not any(n in before for n in _NEG):

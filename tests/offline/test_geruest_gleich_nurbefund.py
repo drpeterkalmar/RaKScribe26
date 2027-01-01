@@ -17,8 +17,10 @@ import uebung_kern as K          # noqa: E402
 #   Hüft-TEP          der Normalsatz „Kein Nachweis von Lockerungszeichen (kein … Aufhellungssaum)“ löschte sich selbst → in der Übung behoben
 #   Seite im Bild     Titel-Seite und Prüfzeile „Seite im Bild …“ kennt erst „Nur Befund“ (Bild liegt dem Gerüst nicht vor)
 #   Karpaltunnel      „ohne Nachweis einer Seitendifferenz“ bleibt ohne Seitenvergleich weg (Lehrbuch 2)
+#   Plexus/Pudendus   zwei Wörter im Normaltext („C2/C3“, „ansonsten“) schreibt für rg seit jeher erst „Nur Befund“ anders; kp unberührt
 VORGERECHNET = {"BILD-LEISTUNG-FALSCH-RG", "BILD-FALSCH-DIKTAT-LEISTUNG-EINIG", "BILD-DIKTAT-GEGEN-BILD-HUEOP", "BILD-GEGEN-LEISTUNG-OHNE-DIKTAT-RG",
                 "BILD-HUEOP-OHNE-DIKTATSEITE-RG", "BILD-HUEOP-OEFFNEN-RG", "BILD-BECKEN-HUEFTE-SEITENLOS",
+                "NKP-PLEXUS-CERVICALIS", "NKP-PUDENDUS",
                 "LB2-OHNE-SEITENDIFFERENZ-1", "LB2-OHNE-SEITENDIFFERENZ-GEGEN-1", "LB2-KP-2"}
 
 ns = {"json": json, "pathlib": pathlib}

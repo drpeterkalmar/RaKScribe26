@@ -9,7 +9,7 @@ Georg mischt beim Nerv Beschreibung und Ergebnis. Dieses Modul sortiert als Schl
 - Verneinung, Verdacht, fraglich, Zustand nach Operation: nichts abgeleitet, das Diktierte bleibt.
 - „Der Nerv“ gehört zum Nerv des Abschnitts; passt der Ort nicht dazu, wird nichts abgeleitet (Prüfhinweis neben dem Befund).
 - Thenarast nicht erwähnt → Normalsatz weg; erwähnt → wie diktiert.
-Bestätigte Texte der Wortlautliste (befund_texte.QUELLE) gehen den Texten hier vor. Ohne QUELLE (Ordi, kp) geschieht nichts.
+Bestätigte Texte der Wortlautliste (befund_texte.QUELLE) gehen den Texten hier vor. In der Ordi geschieht nichts; kp (Übung, ohne QUELLE) bekommt die Sortierung mit den Texten hier.
 Tests: tests/offline/test_nerv_diagnose.py, Soll-Fälle ND-*."""
 from __future__ import annotations
 
@@ -522,7 +522,7 @@ class _Abschnitt:
 
     def _thenarast(self):
         """Nicht erwähnt → Normalsatz weg; erwähnt → der diktierte Satz an seiner Stelle. Von Hand Geschriebenes bleibt."""
-        if self.hand:
+        if self.hand or not ns.eigene_texte() and not bt.an():
             return
         da = [(i, s) for i, s in self.t.saetze(self.z) if _THENAR.search(s)]
         normal = [(i, s) for i, s in da if _THENAR_NORMAL.match(s)]
@@ -652,9 +652,9 @@ class _Abschnitt:
 
 
 def anwenden(text, dikt, cas=None, hand=False):
-    """→ (Text, [neue Sätze], [Prüfhinweise]). Ohne bestätigte Texte des angemeldeten Arztes (Ordi, kp) unverändert."""
+    """→ (Text, [neue Sätze], [Prüfhinweise]). Nur Übung (rg mit Textquelle, kp ohne); Ordi unverändert."""
     dikt = [x for x in dikt or () if (x or "").strip()]
-    if not bt.an() or not dikt or not (text or "").strip():
+    if not ns._uebung() or not dikt or not (text or "").strip():
         return text, [], []
     z, neu, h, abschnitte = text.split("\n"), [], [], []
     teile = bt._lesen(z)

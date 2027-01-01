@@ -246,11 +246,12 @@ os.environ.pop("KAISCRIBE_TEST_KONTO_B_MONAT_USD")
 # anderer Job im selben Monat verbraucht Konto B fast ganz; Vormonat und Konto A zählen nicht
 anderer = pathlib.Path(os.environ["KAISCRIBE_TEST_LOGDIR"]) / "anderer-job.jsonl"
 monat = tk.datetime.date.today().isoformat()[:7]
+tag = "-02" if tk.datetime.date.today().day == 1 else "-01"     # nie heute: sonst greift am Monatsersten die Tagesgrenze
 anderer.write_text("\n".join(json.dumps(z) for z in [
-    {"ts": monat + "-01T08:00:00", "art": "anthropic", "konto": "anthropic-b", "usd": 149.0},
+    {"ts": monat + tag + "T08:00:00", "art": "anthropic", "konto": "anthropic-b", "usd": 149.0},
     {"ts": "2000-01-01T08:00:00", "art": "anthropic", "konto": "anthropic-b", "usd": 500.0},
-    {"ts": monat + "-01T08:00:00", "art": "anthropic", "usd": 500.0},
-    {"ts": monat + "-01T08:00:00", "art": "gemini", "konto": "gcp-test", "usd": 500.0}]) + "\n")
+    {"ts": monat + tag + "T08:00:00", "art": "anthropic", "usd": 500.0},
+    {"ts": monat + tag + "T08:00:00", "art": "gemini", "konto": "gcp-test", "usd": 500.0}]) + "\n")
 b = tk.BUCH.summe_monat("anthropic-b")
 check("Monatssumme Konto B über alle Jobs, ohne Vormonat/Konto A/Gemini", abs(b - (149.0 + zeilen[-1]["usd"])) < 1e-9, b)
 tk.BUCH.gemeldet = False

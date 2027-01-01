@@ -2379,7 +2379,7 @@ _ND_FUELL = {"zeichen", "aspekt", "veränderung", "veränderungen", "bereich", "
 def _nd_schluessel(satz):
     s = " ".join((satz or "").split()).rstrip(".!? ")
     if not s or re.match(r"(?:kein\w*|ohne|nicht|sonst|ansonsten|im\s+übrigen|unauffällig\w*|regelrecht\w*|normal\w*)\b", s, re.I) \
-            or br._VERLAUF.search(s) or not (ng.ergebnisrelevant_nb(s) or nvd is not None and ng._uebungstexte_an() and nvd.nachdiktierbar(s)):
+            or br._VERLAUF.search(s) or not (ng.ergebnisrelevant_nb(s) or nvd is not None and ns._uebung() and nvd.nachdiktierbar(s)):
         return None
     kopf = _ND_KOPF_ENDE.split(s, maxsplit=1)[0]
     worte = re.findall(r"[A-Za-zÄÖÜäöüß][\wäöüß-]*", re.sub(r"-\s*(?=(?:zeichen|aspekt)\b)", "", kopf, flags=re.I))
@@ -2433,7 +2433,7 @@ def _nd_seite(D, k):
 def _nd_nerv(D, k):
     """Nerv und Seite, bei denen Satz k diktiert wurde (nerven-diagnose-n1, nur Übung) – „Verdickung im Karpaltunnel.“ rechts und
     links sind zwei Befunde, keine Dopplung."""
-    if ns is None or not ng._uebungstexte_an():
+    if ns is None or not ns._uebung():
         return "", ""
     nerv = ""
     for x in reversed(D[:k + 1]):
@@ -2882,7 +2882,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     u = gd.UEBUNG.get() if gd is not None else False
     stz_an = stz is not None and (ng._uebungstexte_an() or str(u or "") in ((regeln().get("saetze_einordnen") or {}).get("uebung") or [])) \
         and (gd is None or not gd.ORDI.get() or gd.ORDI.get() in ((regeln().get("saetze_einordnen") or {}).get("ordi") or []))
-    nerv_an = stz_an and ns is not None and (ns.aktiv(cas, kuerzel) or bool(_NERV_TITEL.search(intern or "")))
+    nerv_an = stz_an and ns is not None and (ns.aktiv_im_fall(cas, kuerzel) or bool(_NERV_TITEL.search(intern or "")))
     if stz_an:
         befehl_alt = befehl
 
@@ -3853,7 +3853,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
         intern_neu, p_neu = ng.platten_rest(intern_neu, intern, hf_dikt, gd._teile, gd.text_aus)
         gek = gek + p_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu]
-    if intern_neu.strip() and nvd is not None and ng._uebungstexte_an():       # Nerv (Georg 28.12.2026): Beschreibung und Ergebnis sortieren
+    if intern_neu.strip() and nvd is not None and ns._uebung():       # Nerv (Georg 28.12.2026): Beschreibung und Ergebnis sortieren
         merk_e = ns.NUR_ERGEBNIS.set(_nerv_ergebnis(D)) if ns is not None else None
         try:
             intern_neu, nd_neu, nd_pz = nvd.anwenden(intern_neu, hf_dikt, cas, hand=_hand_stand())
@@ -3983,7 +3983,7 @@ def _ganzes_diktat(st, prot, intern, alt, ops, templates, cas, ibl_saetze, vb_ct
         return None
     # Mammo/Mamma-Sono/DEXA behalten ihre eigenen Regeln: ihre Abschnitte sieht die KI nicht (fremd = nur für die Prüfung)
     fremd = _teile_text(list(mammo)) if mammo else ""
-    if ns is not None and ns.aktiv(cas, kuerzel) or any(gd.NICHT.search(t["titel"] or "") for t in ng._abschnitte(alt)):
+    if ns is not None and ns.aktiv_im_fall(cas, kuerzel) or any(gd.NICHT.search(t["titel"] or "") for t in ng._abschnitte(alt)):
         return None
     basis = _intern_stand(intern, [], [op for op in ops if op[0] == "unveraendert"], templates, cas, ibl_saetze, vb_ctx=vb_ctx,
                           kuerzel=kuerzel)
@@ -4548,7 +4548,7 @@ def _nerv_ergebnis(D):
     """Sätze, die nur ins Ergebnis gehören: „Ergebnis: X“ und in der Übung alles, was dahinter im selben Diktat folgt."""
     aus, block, sonst = [], None, set()
     for s in D:
-        if s.block and ng._uebungstexte_an():
+        if s.block and ns._uebung():
             block = s.ordnung[0]
         if s.nur_ergebnis:
             aus.append(s.text)
@@ -4571,8 +4571,8 @@ def _intern_stand_kern(intern, D, ops, templates, cas, ibl_saetze, mit_live=Fals
     diktat = " ".join(((s.kopf + ": ") if s.kopf and id(s) not in wdh else "") + _mit_punkt(s) for s in D)
     lv = None
     um = {}
-    if diktat.strip() and ns is not None and not (_hand_stand() and ns.nachdiktat_hand(intern, diktat, cas)) and (ns.aktiv(cas, kuerzel) or (not (intern or "").strip()
-                                                    and ns.diktat_ist_nerv(diktat, kuerzel))):
+    if diktat.strip() and ns is not None and not (_hand_stand() and ns.nachdiktat_hand(intern, diktat, cas)) and (ns.aktiv_im_fall(cas, kuerzel, diktat) or (not (intern or "").strip()
+                                                    and ns.diktat_ist_nerv(diktat, None if ns.ohne_textquelle() else kuerzel))):
         # kaiscribe-nervensono-n1 (Georg 17.12.2026, §15): Nervensono – je diktiertem Nerv ein eigener Abschnitt (Titel +
         # Normaltext der Einzel-Vorlage), Blockade eigener Abschnitt, Ergebnis nur aus dem Diktat
         merk = ns.NUR_ERGEBNIS.set(_nerv_ergebnis(D))

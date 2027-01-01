@@ -8440,6 +8440,22 @@
    }
   },
   {
+   "id": "nerven-kp",
+   "titel": "Nervenschall in der Übung auch bei der Anmeldung kp: Eine diktierte Nervendiagnose steht im Ergebnis und im Absatz ihrer Stelle, der Normalsatz dazu weicht. kp behält die Vorlagentexte (Thenarast, Ramus dorsalis ca. 5 cm); „unauffällig“ lässt den Vorlagentext Zeichen für Zeichen stehen.",
+   "quelle": "Georg Riegler 01.01.2027 09:29, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "def ohne_textquelle(",
+     "def aktiv_im_fall("
+    ],
+    "nur_befund_regeln.json": [
+     "nerven_karte"
+    ]
+   }
+  },
+  {
    "id": "nerven-normwerte",
    "titel": "Nervenschall-Normwerte nach Georg: Ulnaris im Sulcus < 10 mm², Tibialis am Tarsaltunnel < 16 mm² (ab 16 mm² kein „stellt sich regelrecht dar“ daneben); Tibialis in der Fossa poplitea und N. cutaneus femoris lateralis ohne Normwert, auch nicht bei diktiertem Maß. Ein diktierter Normwert und „verdickt“ gehen vor, keine Diagnose aus der Zahl. Medianus < 12, Loge de Guyon < 6, Radialis < 6, Peroneus < 13 unverändert.",
    "quelle": "Georg Riegler 01.01.2027 10:51 – kaiscribe-nerven-normwerte-n1",

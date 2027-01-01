@@ -86959,6 +86959,516 @@
    "soll_hinweise": [
     "Hochauflösende Sonographie des N. ulnaris rechts: Ergebnis nicht diktiert – bitte prüfen (unauffällig nur, wenn diktiert)"
    ]
+  },
+  {
+   "id": "NKP-MEDIANUS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus rechts. Mäßiggradiges Karpaltunnelsyndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nMäßiggradige Druckläsion des N. medianus im Karpaltunnel. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMäßiggradiges Karpaltunnelsyndrom rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-ULNARIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts. Geringgradiges Sulcus-nervi-ulnaris-Syndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Geringgradige Druckläsion des N. ulnaris im Sulcus nervi ulnaris. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Ansonsten keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\n\nIn der Loge de Guyon unauffällige Darstellung des Nervs. Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\n\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nGeringgradiges Sulcus-nervi-ulnaris-Syndrom rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-RADIALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv radialis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_radialis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. radialis rechts. Supinatorlogensyndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. radialis rechts\n\n## Befund\nDarstellung des N. radialis von der Axilla bis distal der Ellenbeuge inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. radialis ohne Nachweis einer faszikulären oder nervalen Auftreibung. Entlang des N. cutaneus brachii lateralis inferior und N. cutaneus antebrachii posterior keine Auffälligkeiten.\n\nRegelrechte Aufteilung des Nervus radialis in einen Ramus profundus und Ramus superficialis in der Ellenbeuge.\n\nDer Ramus profundus zeigt einen normalen Verlauf in der Ellenbeuge. Ein Nerven-Arterien-Konflikt mit der Arteria radialis recurrens lässt sich nicht abgrenzen. Supinatorlogensyndrom. Der Nerv verliert sich distal des Musculus supinator. Am Handgelenk normale Darstellung des Nervs unterhalb des 4. Strecksehnenfaches. Kein Nachweis einer sekundären Nervenaffektion ebendort.\n\nDer Ramus superficialis lässt sich bis nach distal verfolgen. Dieser zeigt über seinen gesamten Verlauf keine Auffälligkeiten. Kein Nachweis einer sekundären Nervenaffektion durch eine Tendovaginitis. Kein Nachweis eines Wartenberg-Syndroms.\n\nDer M. triceps brachii, M. supinator, M. brachioradialis sowie die Handgelenksextensoren seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nSupinatorlogensyndrom rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-ISCHIADICUS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ischiadicus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ischiadicus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ischiadicus rechts. Piriformis-Syndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. ischiadicus rechts\n\n## Befund\nDarstellung des N. ischiadicus vom Foramen infrapiriforme bis auf Höhe der Aufteilung in den N. peroneus und N. tibialis.\n\nPiriformis-Syndrom. Der M. piriformis sowie die übrigen Hüftaußenrotatoren stellen sich seitensymmetrisch dar. Kein Nachweis einer Muskelhypertrophie. Soweit methodisch fassbar kein Nachweis eines geteilten N. ischiadicus mit partiellem Verlauf durch den M. piriformis.\n\nSonomorphologisch stellt sich die ischiofemorale Distanz regelrecht dar. Kein Nachweis einer Atrophie des M. quadratus femoris. Kein Nachweis einer Hamstring-Tendinose. Kein Nachweis eines Nerven-Sehnen-Konfliktes. Am gesamten Oberschenkel seitensymmetrisches Kaliber des Nervus ohne Nachweis einer faszikulären oder nervalen Verdickung. Der Nerv teilt sich ca. 5 cm oberhalb der Fossa poplitea in den N. peroneus und N. tibialis.\n\nDie Hamstring-Muskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nPiriformis-Syndrom rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-PERONEUS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv peroneus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_peroneus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. peroneus rechts. Verdickung am Fibulaköpfchen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. peroneus rechts\n\n## Befund\nDarstellung des N. peroneus ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nVerdickung am Fibulaköpfchen. Ansonsten unauffälliger Verlauf des N. peroneus vom Abgang aus dem N. ischiadicus bis distal des Collum fibulae. Unauffälliger Abgang des Nervus cutaneus surae lateralis. Der Nervus peroneus teilt sich regelrecht in einen Ramus profundus und Ramus superficialis.\n\nDer Ramus superficialis lässt sich über seinen gesamten Verlauf verfolgen und zeigt keine nervale Verdickung. Der Durchtritt durch die tiefe Faszie des Unterschenkels im distalen Drittel stellt sich unauffällig dar. Im weiteren Verlauf kein Nachweis eines Nerven-Knochenkonfliktes mit der distalen Fibula. Der Ramus superficialis teilt sich ca. 10 cm oberhalb des Sprunggelenks in einen Ramus cutaneus dorsalis medialis und intermedius. Entlang der Endäste keine Auffälligkeiten.\n\nDer Ramus profundus in den einsehbaren Abschnitten mit unauffälligem Verlauf und unauffälliger Darstellung des Nervs ohne Nachweis einer faszikulären oder nervalen Auftreibung. Kein Nachweis einer sekundären Affektion auf Höhe des Sprunggelenks.\n\nDie Peroneal- und anteriore Unterschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung am Fibulaköpfchen rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-TIBIALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv tibialis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_tibialis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. tibialis rechts. Tarsaltunnelsyndrom."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. tibialis rechts\n\n## Befund\nDarstellung des N. tibialis ab dem Abgang vom N. ischiadicus bis nach distal inklusive sämtlicher abgehender Endäste.\n\nDer Nervus tibialis zeigt einen unauffälligen Verlauf vom Abgang aus dem N. ischiadicus bis distal der Fossa poplitea ohne Nachweis einer faszikulären oder nervalen Auftreibung. Unauffälliger Abgang des Nervus cutaneus surae medialis.\n\nAm gesamten Verlauf am Unterschenkel ebenso unauffällige Darstellung des N. tibialis. Kein Nachweis eines Nerven-Muskel-Faszien-Konfliktes.\n\nTarsaltunnelsyndrom. Entlang der Rr. calcanei mediales keine Auffälligkeiten. Kein Nachweis einer Tendovaginitis an den Sehnen des posterioren Tarsaltunnels. Kein Nachweis eines weit nach distal reichenden Muskelbauchs oder eines Zusatzmuskels.\n\nIm Flexions- und Extensionsversuch kein Nachweis eines Schnappens des Nervs oder des Ramus plantaris medialis über das Sustentaculum tali/Tuberculum mediale.\n\nIm weiteren Verlauf nach distal stellen sich der Ramus plantaris medialis und lateralis inklusive seiner abgehenden Äste unauffällig dar. Kein Nachweis einer Tendovaginitis am Knot of Henry. Kein Nachweis eines Morton-Neuroms.\n\nDie dorsale Unterschenkelmuskulatur sowie die kleinen Fußmuskeln seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nTarsaltunnelsyndrom rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-FEMORALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv femoralis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_femoralis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. femoralis rechts. Verdickung inguinal."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Nervus femoralis rechts\n\n## Befund\nDarstellung des Nervus femoralis vom einsehbaren Bereich knapp supraligamentär bis nach infraligamentär auf Höhe der Aufteilung in die Endäste.\n\nVerdickung inguinal. Der Nervus femoralis ansonsten seitensymmetrisch.\n\nDer Nervus femoralis in der Kontinuität erhalten. Dieser teilt sich knapp infraligamentär in seine motorischen und kutanen Endäste und zeigt hier keine Auffälligkeiten.\n\nDie anteriore Oberschenkelmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nVerdickung inguinal rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-FEMORALIS-CUTANEUS-LATERALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv femoralis cutaneus lateralis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_femoralis_cutaneus_lateralis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. cutaneus femoris lateralis rechts. Meralgia paraesthetica."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Nervus femoris cutaneus lateralis rechts\n\n## Befund\nDarstellung des Nervus femoris cutaneus lateralis von knapp oberhalb der Spina iliaca anterior superior (ASIS) inklusive sämtlicher abgehender Endäste.\n\nDer Nervus femoris cutaneus lateralis verläuft weit medial der ASIS. Kein Nachweis eines Nerven-Knochenkontaktes. Meralgia paraesthetica. Knapp distal der ASIS teilt sich der Nerv im Fett-Zwickel zwischen M. sartorius und M. tensor fasciae latae in seine Endäste. Ebendort keine suspekten Auffälligkeiten.\n\n## Ergebnis\nMeralgia paraesthetica rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-PLEXUS-BRACHIALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie plexus brachialis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_plexus_brachialis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Plexus brachialis rechts. Verdickung supraclaviculär."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Plexus brachialis rechts\n\n## Befund\nDarstellung des Plexus brachialis infra- und supraclaviculär bis zur Axilla.\n\nVerdickung supraclaviculär. Supraclaviculär ansonsten regelrechtes Kaliber der Nervenwurzeln C5 - Th1 und normale Formation in die Trunci. Unauffällige Nerven-Echogenität. Die Kontinuität sämtlicher Fasern erhalten. Kein Nachweis einer Stummel- oder Halsrippe.\n\nInfraclaviculär normale Darstellung der Faszikuli ohne Nachweis einer Verdickung. Der costoclaviculäre Raum imponiert normweit. Der Musculus subclavius seitensymmetrisch und nicht hypertrophiert. In Ruhe und bei Armabduktion (ca. 90°) kein NW einer signifikanten Stenose in der Arteria subclavia somit auch kein Nachweis eines arteriellen costoclaviculären TOS (Thoracic outlet syndroms). Im Verlauf Richtung Axilla unauffälliger Befund am Plexus. Kein Nachweis einer suspekten perineuralen Narbenbildung. Seitensymmetrische Darstellung der Pectoralmuskulatur. Kein Nachweis eines Langer'schen Muskelbauchs.\n\nNB: Kein Nachweis eines Neuroms an den Ästen der Nervi supraclaviculares.\n\n## Ergebnis\nVerdickung supraclaviculär rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-PLEXUS-CERVICALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie plexus cervicalis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_plexus_cervicalis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Plexus cervicalis rechts. Verdickung der Nervenwurzel C4."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Plexus cervicalis rechts\n\n## Befund\nSeitensymmetrische Darstellung des Musculus scalenus anterior und medius sowie des M. sternocleidomastoideus. Am Punctum nervosum keine Auffälligkeiten, insbesondere kein Nachweis einer Narbenbildung. Verdickung der Nervenwurzel C4.\n\nKein Nachweis höhergradiger Facettengelenksarthrosen oder osteophytärer Anbauten an der oberen HWS.\n\nDie aszendierenden Äste C2/C3 (Nervus auricularis magnus, Nervus occipitalis minor, Nervus transversus colli) über den gesamten verfolgbaren Verlauf regelrecht ohne Nachweis eines Neuroms oder einer nervalen Verdickung.\n\nDie deszendierenden Äste C3/C4 (Nervi supraclaviculares) über den gesamten verfolgbaren Verlauf regelrecht ohne Nachweis eines Neuroms oder einer nervalen Verdickung.\n\nDer Nervus phrenicus bis auf Höhe der Fossa jugularis verfolgbar und ebenso ohne Nachweis eines Neuroms oder einer nervalen Verdickung.\n\nEntlang der gesamten Nervenverläufe kein sonopalpatorisches Hoffmann-Tinel-Zeichen fassbar.\n\n## Ergebnis\nVerdickung der Nervenwurzel C4 rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-PUDENDUS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nervus pudendus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nervus_pudendus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. pudendus rechts. Kompression im Alcock-Kanal."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Nervus pudendus rechts\n\n## Befund\nDarstellung des Nervus pudendus am extra-abdominellen Verlauf gluteal.\n\nDer Nervus pudendus lässt sich extra-abdominell medial des Nervus ischiadicus auf Höhe des Ligamentum sacrospinale sonomorphologisch abgrenzen. Kompression im Alcock-Kanal. Das Ligamentum sacrospinale und Lig. sacrotuberale erscheinen regelrecht ohne Nachweis einer Verdickung. Der Nervus pudendus ohne eindeutigen intraligamentären Verlauf. Der Musculus obturator internus erscheint soweit einsehbar nicht hypertrophiert.\n\n## Ergebnis\nKompression im Alcock-Kanal rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-ILIOHYPOGASTRICUS-ILIOINGUINALIS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nervus iliohypogastricus ilioinguinalis rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nervus_iliohypogastricus_ilioinguinalis",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. iliohypogastricus rechts. Narbenneurom in der Leiste."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des Nervus iliohypogastricus und Nervus ilioinguinalis rechts\n\n## Befund\nDarstellung des Nervus iliohypogastricus und ilioinguinalis an seinem Verlauf zwischen Musculus transversus abdominis und Musculus obliquus internus bis nach distal inguinal. Darstellung des Ramus femoralis des N. genitofemoralis ab Höhe des Leistenbandes nach distal.\n\nNarbenneurom in der Leiste. Ansonsten entlang der Inguinalregion keine Auffälligkeiten. Der Leistenkanal erscheint regelrecht.\n\nDie schräge Bauchmuskulatur erscheint seitensymmetrisch ohne Nachweis einer Atrophie. Entlang des Nervus iliohypogastricus und Nervus ilioinguinalis an der seitlichen Bauchmuskulatur keine Auffälligkeiten, insbesondere kein Nachweis eines Neuroms oder einer Narbenbildung.\n\n## Ergebnis\nNarbenneurom in der Leiste rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-ULNARIS-UNAUFFAELLIG",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv ulnaris rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_ulnaris",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. ulnaris rechts unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. ulnaris rechts\n\n## Befund\nDarstellung des N. ulnaris von der Axilla bis distal der Loge de Guyon inklusive sämtlicher abgehender Endäste.\nAm gesamten Oberarm regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Sulcus nervi ulnaris mit regelrechter Querschnittsfläche von … mm² (Normwert < 8 bis 9 mm²). Kein Nachweis einer Nervenkompression am medialen Septum intermusculare oder am Osborne Ligament (zwischen den Köpfen des M. flexor carpi ulnaris). Die Osborne Faszie/das Retinaculum unauffällig. Kein Nachweis eines Schnappens des Nervs über den Epicondylus medialis humeri bei Ellbogenflexion. Keine Kompression des Nervs durch die Osborne Faszie oder die mediale Tricepsmuskulatur bei Armflexion.\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. ulnaris ohne Nachweis einer faszikulären oder nervalen Auftreibung. Der Ramus dorsalis entspringt ca. 5 cm oberhalb des Os pisiforme vom N. ulnaris und stellt sich unauffällig dar.\nIn der Loge de Guyon unauffällige Darstellung des Nervs mit normaler Querschnittsfläche von … mm² (Normwert < 6 mm²). Kein Nachweis einer sekundären Affektion des Nervs. Regelrechte Aufteilung in einen Ramus superficialis und Ramus profundus, welche bis nach distal unauffällig sind.\nDie Hypothenarmuskulatur, die vom N. ulnaris versorgte Lumbricalmuskulatur sowie der M. adductor pollicis seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nUnauffälliger Befund am N. ulnaris rechts.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-MEDIANUS-BEIDSEITS",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus beidseits",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "beidseits",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus beidseits. Rechts mittelgradiges Karpaltunnelsyndrom, links unauffällig."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nMittelgradige Druckläsion des N. medianus im Karpaltunnel. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nMittelgradiges Karpaltunnelsyndrom rechts.\n\n\n## Hochauflösende Sonographie des N. medianus links\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nUnauffällige Darstellung des Karpaltunnels. Der Nervus medianus wird nicht durch das Ligamentum carpi transversum eingeengt. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\nUnauffälliger Befund am N. medianus links.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
+  },
+  {
+   "id": "NKP-ERGEBNIS-ANSAGE",
+   "herkunft": "Georg Riegler 01.01.2027, Kanban #1008 – kaiscribe-nerven-kp-ergebnis-n1, erfundenes Diktat, Soll geprüft",
+   "regeln": [
+    "nerven-kp"
+   ],
+   "leistungen": [
+    {
+     "kurz": "x",
+     "text": "sonografie nerv medianus rechts",
+     "appc": "",
+     "modalitaet": "Sonographie",
+     "seite": "rechts",
+     "vorlage": "sonografie_nerv_medianus",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "N. medianus rechts. Karpaltunnelsyndrom.\n\nErgebnis:\nKarpaltunnelsyndrom rechts.\nIntramuskuläres Lipom des Musculus pronator teres.\nVerlaufskontrolle empfohlen."
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "kp",
+   "browser": false,
+   "browser_grund": "Nervenkarte ohne Textquelle läuft am Übungsdienst",
+   "uebung": "kp",
+   "soll": "## Hochauflösende Sonographie des N. medianus rechts\n\n## Befund\nDarstellung des N. medianus von der Axilla bis distal des Karpaltunnels inklusive sämtlicher abgehender Endäste.\n\nAm gesamten Oberarm regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung. Anatomisch regelrechter Verlauf des Nervs am Musculus pronator teres ohne Nachweis einer Kompression oder Verlagerung nach medial.\n\nAm gesamten Unterarm ebenso regelrechtes Kaliber des N. medianus ohne Nachweis einer faszikulären oder nervalen Auftreibung.\n\nDruckläsion des N. medianus im Karpaltunnel. Kein Nachweis einer Tendovaginitis/Bursitis der Flexorensehne im Karpalkanal. Der motorische Thenarast entspringt infraligamentär vom medianen Anteil des N. medianus. Entlang der Endäste, inklusive des Ramus palmaris keine Auffälligkeiten.\n\nDie Thenarmuskulatur sowie die vom N. medianus versorgte Lumbrikalmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie. Kein Nachweis von Muskel-Faszikulationen.\n\n## Ergebnis\n1. Karpaltunnelsyndrom rechts.\n2. Intramuskuläres Lipom des M. pronator teres rechts.\n3. Verlaufskontrolle empfohlen.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": []
   }
  ]
 }

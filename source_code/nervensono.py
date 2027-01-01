@@ -303,7 +303,7 @@ def geordnet(titel):
     """Abschnitt eines Nervs, dessen Normalsätze nerven_ort je Absatz selbst anpasst: spätere Abgleiche ändern dort nichts mehr
     (Verdickung am Oberarm ändert den Satz zur Frohse-Arkade nicht). Prüfung: tests/offline/test_nerven_ort.py."""
     n = nerv_finden(titel) if _uebung() else None
-    return n is not None and bool(n.vorlage or antworten())
+    return n is not None and bool(n.vorlage or eigene_texte())
 
 
 def seite_norm(w):
@@ -589,9 +589,40 @@ def _uebung():
     """Nur Übung (kaiscribe-nerven-diagnose-n1, Georg 28.12.2026): angemeldeter Arzt mit bestätigten Texten; Ordi und kp unverändert."""
     try:
         import befund_texte as bt   # noqa: PLC0415
-        return bt.an()
+        return bt.an() or ohne_textquelle()
     except ImportError:             # pragma: no cover
         return False
+
+
+def ohne_textquelle():
+    """Übung, angemeldet ohne eigene bestätigte Texte (kp, kaiscribe-nerven-kp-ergebnis-n1, Karte #1008): Nervenkarte und Nervendiagnose gelten,
+    alle Texte bleiben die der Vorlage. Kürzel: nur_befund_regeln.json → nerven_karte.uebung; in der Ordi (gd.UEBUNG leer) nie."""
+    import befund_texte as bt    # noqa: PLC0415
+    import ganzes_diktat as gd   # noqa: PLC0415
+    k = gd.UEBUNG.get()
+    if bt.an() or not isinstance(k, str) or not k or gd.ORDI.get():
+        return False
+    import nur_befund as nb      # noqa: PLC0415
+    return k.strip().lower() in ((nb.regeln().get("nerven_karte") or {}).get("uebung") or [])
+
+
+def eigene_texte():
+    """Textänderungen nach Georgs Antworten (Vorlage N. saphenus, neue Normwerte, 7 bis 8 cm, freier Absatz, Thenarast-Normalsatz): nur mit seiner Textquelle."""
+    return antworten() and not ohne_textquelle()
+
+
+def aktiv_im_fall(cas, kuerzel=None, diktat=None):
+    """Wie aktiv(), aber in der Übung auch für Angemeldete aus nerven_karte.uebung. Das Öffnen (Gerüst) fragt weiter aktiv(), und ein
+    Diktat, das nur „unauffällig“ sagt, behält den Vorlagentext Zeichen für Zeichen."""
+    if aktiv(cas, kuerzel) or not ohne_textquelle():
+        return aktiv(cas, kuerzel)
+    if not aktiv(cas) or diktat is None:
+        return aktiv(cas)
+    saetze = _satz_zerlegen(diktat)
+    if all(_nur_unauffaellig(s, nerv_finden(s)) for s in saetze):
+        return False
+    gebucht = any(nerv_leistung(l) and l.vorlage not in ALLGEMEIN_VORLAGEN for l in cas.alle)
+    return gebucht or any(nerv_finden(s) is not None or _EINGRIFF.search(s) for s in saetze)     # allgemein gebucht und kein Nerv genannt: wie bisher
 
 
 def antworten():
@@ -664,7 +695,7 @@ def _csa_normwert(body, nerv_id, saetze):
         if m is None or s not in body or re.search(r"norm", s, re.I):
             continue
         ort = [n for i, rx, n in _CSA_NORM if i == nerv_id and re.search(rx, s, re.I)]
-        if antworten():
+        if eigene_texte():
             ort = [_CSA_NORM_NEU.get((nerv_id, n), n) for n in ort]
         if len(ort) == 1 and ort[0]:
             body = body.replace(s, s[:m.end()] + f" (Normwert {ort[0]})" + s[m.end():], 1)
@@ -674,7 +705,7 @@ def _csa_normwert(body, nerv_id, saetze):
 def tarsal_ueber_norm(s):
     """Diktiertes Maß am Tarsaltunnel ab dem Normwert (auch ohne „verdickt“): der Normalsatz „regelrecht“ passt nicht mehr daneben.
     Ein mitdiktierter Normwert geht vor."""
-    if not antworten() or not re.search(r"tarsal", s, re.I):
+    if not eigene_texte() or not re.search(r"tarsal", s, re.I):
         return False
     zahl = r"(\d+(?:,\d+)?)"
     eigen = re.search(r"norm(?:al)?(?:wert)?\w*\s*(?:[:=]|bis|unter|kleiner(?:\s+als)?|von)?\s*<?\s*" + zahl, s, re.I)
@@ -1363,7 +1394,7 @@ SAPHENUS = (
 def _vorlage_antworten(a, body):
     """Textänderungen nach Georgs Antworten, hinter dem Schalter: R. dorsalis n. ulnaris ca. 7 bis 8 cm (Botte: 8,3 cm; Kim 2018, mus.25959:
     7,0 ± 1,0 cm), N. saphenus mit eigener Vorlage, übrige Nerven ohne Vorlage ein freier Absatz (nur das Diktat)."""
-    if a.nerv is None or not antworten():
+    if a.nerv is None or not eigene_texte():
         return body
     if a.nerv.vorlage:
         return body.replace("ca. 5 cm oberhalb des Os pisiforme", "ca. 7 bis 8 cm oberhalb des Os pisiforme") if a.nerv.id == "ulnaris" else body
@@ -1374,7 +1405,7 @@ def _vorlage_antworten(a, body):
 
 def karte_id(nerv):
     """Nerv → Schlüssel der Nervenkarte; Nerven ohne Vorlage: „frei“ (ein Absatz)."""
-    return nerv.id if nerv.vorlage or nerv.id == "saphenus" or not antworten() else "frei"
+    return nerv.id if nerv.vorlage or nerv.id == "saphenus" or not eigene_texte() else "frei"
 
 
 def _blockade_medikamente(text):
@@ -1523,7 +1554,7 @@ def _abschnitt_bauen(a, templates, sentinel=True, live=None):
     key = a.nerv.vorlage if (a.nerv and a.nerv.vorlage) else ALLGEMEIN
     body = _vorlage_antworten(a, br.csa_bereinigen(_vorlage_body(templates, key)))
     nid = a.nerv.id if a.nerv else ""
-    if nid and (a.nerv.vorlage or antworten()) and a.saetze and nid not in ("medianus", "ulnaris") and _uebung():
+    if nid and (a.nerv.vorlage or eigene_texte()) and a.saetze and nid not in ("medianus", "ulnaris") and _uebung():
         e = _eingeordnet(a, t, body, a.saetze, a.saetze)
         if e is not None:
             return e

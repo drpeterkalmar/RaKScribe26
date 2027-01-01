@@ -344,6 +344,7 @@
   "nd-verdickung",
   "nd-zuordnung",
   "nerven-antworten",
+  "nerven-kp",
   "nerven-normwerte",
   "nervensono-system",
   "nie-dexa-vorlage",
@@ -7350,6 +7351,66 @@
   },
   "NORM-SULCUS-EIGENER-NORMWERT": {
    "fp": "43d69705907a0236",
+   "vermerk": ""
+  },
+  "NKP-MEDIANUS": {
+   "fp": "b1a32d15a5f73ad3",
+   "vermerk": ""
+  },
+  "NKP-ULNARIS": {
+   "fp": "c16014c1167e0595",
+   "vermerk": ""
+  },
+  "NKP-RADIALIS": {
+   "fp": "83fc126f8db2dd84",
+   "vermerk": ""
+  },
+  "NKP-ISCHIADICUS": {
+   "fp": "9973e92a018bd9ed",
+   "vermerk": ""
+  },
+  "NKP-PERONEUS": {
+   "fp": "05b47acc140b5c42",
+   "vermerk": ""
+  },
+  "NKP-TIBIALIS": {
+   "fp": "7d9f61f6ed527f75",
+   "vermerk": ""
+  },
+  "NKP-FEMORALIS": {
+   "fp": "6d10029d1ba3354e",
+   "vermerk": ""
+  },
+  "NKP-FEMORALIS-CUTANEUS-LATERALIS": {
+   "fp": "0900788ac0eb74f6",
+   "vermerk": ""
+  },
+  "NKP-PLEXUS-BRACHIALIS": {
+   "fp": "fd84aa13d628317d",
+   "vermerk": ""
+  },
+  "NKP-PLEXUS-CERVICALIS": {
+   "fp": "b9fa559cbfb29c17",
+   "vermerk": ""
+  },
+  "NKP-PUDENDUS": {
+   "fp": "f38a06e22fa4506b",
+   "vermerk": ""
+  },
+  "NKP-ILIOHYPOGASTRICUS-ILIOINGUINALIS": {
+   "fp": "12386920e9f270b6",
+   "vermerk": ""
+  },
+  "NKP-ULNARIS-UNAUFFAELLIG": {
+   "fp": "071939ff5bc49412",
+   "vermerk": ""
+  },
+  "NKP-MEDIANUS-BEIDSEITS": {
+   "fp": "9f6699ca7602b2d3",
+   "vermerk": ""
+  },
+  "NKP-ERGEBNIS-ANSAGE": {
+   "fp": "760f41e75cd866b8",
    "vermerk": ""
   }
  },

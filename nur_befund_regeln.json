@@ -3213,6 +3213,12 @@
   ],
   "ordi": []
  },
+ "nerven_karte": {
+  "_doc": "kaiscribe-nerven-kp-ergebnis-n1 (Georg Riegler 01.01.2027, Karte 1008): Zuordnung nach der Nervenkarte und Nervendiagnose ins Ergebnis für Angemeldete OHNE eigene Textquelle. Alle Normaltexte bleiben die der Vorlage; Wortlautliste, Widerspruchssperre und Georgs Textänderungen gelten hier nicht. rg hat die Regeln schon über die Textquelle. uebung = Kürzel in der Übung (Rückweg: Kürzel herausnehmen); die Ordi liest diesen Schalter nicht.",
+  "uebung": [
+   "kp"
+  ]
+ },
  "nerven_antworten": {
   "_doc": "kaiscribe-nerven-antworten-n1 (Georg Riegler 01.01.2027 09:29, Antworten zum Nervenblatt): Thenarast mit dem diktierten Anteil (radial, median, ulnar), Supinator/Brachioradialis beim R. profundus nur, wenn so diktiert, Kennmuskeln des Plexus als letzter Absatz mit „Ansonsten die Kennmuskulatur …“, Scratch-Collapse-Test beim Oberarm und nie im Ergebnis, zweiter Nerv als letzter Satz, Ramus dorsalis ca. 7 bis 8 cm, Vorlage N. saphenus, freier Absatz für Nerven ohne Vorlage. In der Übung an, sobald eine Textquelle da ist (rg). „ordi“ = Kürzel in der EXE: leer = Nervenbefunde der Ordi wie bisher; erst auf Georgs Wort.",
   "ordi": []

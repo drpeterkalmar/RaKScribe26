@@ -275,7 +275,7 @@ def _auf_seite(s, sd, nerv):
 def zerlegen(saetze, cas_nerv=""):
     """[Satz] → ([Satz], [Prüfhinweise]). Ohne Übung oder ohne N. medianus/ulnaris unverändert.
     cas_nerv: der einzige gebuchte Nerv – gilt, solange das Diktat keinen nennt („Geringgradiges Sulcussyndrom.“)."""
-    if not bt.an():
+    if not ns._uebung():
         return list(saetze), []
     nerv, laeufe = "", []                                     # [(nerv, [(satz, original)])]
     for s in saetze:
@@ -454,7 +454,7 @@ def fremder_nerv(s, nerv):
 
 def aufteilen(saetze, nerv):
     """→ (Sätze für den bisherigen Weg, [(Art, Satz)]). Dieselbe Aussage später nochmals diktiert ersetzt die frühere."""
-    if not bt.an() or nerv not in ("medianus", "ulnaris"):
+    if not ns._uebung() or nerv not in ("medianus", "ulnaris"):
         return list(saetze), []
     import nerv_diagnose as nd   # noqa: PLC0415
     import nerven_karte as nk   # noqa: PLC0415
