@@ -171,6 +171,9 @@ hand = T.replace("Osteopenie", "Geringe Osteopenie")
 x = lauf(DEXA, dik("Kontrolle in 2 Jahren."), basis=hand)["text"]
 check("D von Hand geändert, dann diktiert", x == hand + "\nKontrolle in 2 Jahren.", x)
 
+x = ohne_pruef(lauf(DEXA, dik("Befund neu. Osteopenie der LWS."), T.replace("## ", "").replace("\n\nBefund\n", "\n\n").split("Ergebnis")[0] + "Ergebnis: Osteoporose.")["text"])
+check("D „Befund neu“, Ergebnis stand in einer Zeile", x.split("Ergebnis")[1].split() == [":", "Osteopenie", "der", "LWS."], x[-200:])
+
 # ── E Schalter, Brücke, kp ──
 for fall in (MAMMO, MASO, DEXA, KOMBI):
     for ev in ([], dik("BI-RADS 2."), dik("Osteopenie.")):

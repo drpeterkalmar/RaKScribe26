@@ -1506,15 +1506,22 @@ def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
         dx = [t for t in ts if nds.ist_dexa_titel(t.titel) or not t.titel and bestand.get("nur_dexa")]
         if not dx:
             return text, "", False
-        a, e = max(dx[0].kopf, 0), dx[0].ende
+        letzter = dx[0]
+        for t in ts[ts.index(dx[0]) + 1:]:             # Körperzusammensetzung und Knochendichte hintereinander
+            if t not in dx:
+                break
+            letzter = t
+        a, e = max(dx[0].kopf, 0), letzter.ende
         return norm("\n".join(z[:a] + z[e:])), norm("\n".join(z[a:e])), a == 0 and len(ts) > 1
 
     def leeren(text):
         l = Lage(text)
         l.nur_dexa = bool(bestand.get("nur_dexa"))
-        for t in l.teile()[:1]:
-            weg = [i for i in t.befund + t.punkte + t.rest if i != t.label and not gesperrt(l, i, 0, len(l.zeilen[i]))]
-            l.zeilen = [z for i, z in enumerate(l.zeilen) if i not in weg]
+        for t in l.teile():
+            if t.label in t.punkte and not gesperrt(l, t.label, 0, len(l.zeilen[t.label])):      # „Ergebnis: Osteopenie.“ in einer Zeile
+                l.zeilen[t.label] = l.zeilen[t.label][:_punkt_vorn(l.zeilen[t.label], True)].rstrip()
+        weg = {i for t in l.teile() for i in t.befund + t.punkte + t.rest if i != t.label and not gesperrt(l, i, 0, len(l.zeilen[i]))}
+        l.zeilen = [z for i, z in enumerate(l.zeilen) if i not in weg]
         return norm(l.text)
     andere, fest, vorn = teilen(bestand["text"])
     nd = Nachdiktat(dict(bestand, text=leeren(fest)), Helfer(templates, neu, kuerzel, vb))

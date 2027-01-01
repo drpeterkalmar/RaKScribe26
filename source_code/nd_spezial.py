@@ -96,12 +96,13 @@ def brust_label(z):
 # ───────────── Gesperrtes ─────────────
 _MESS = re.compile(r"(?<![A-Za-z])[TZ]-?\s?(?:Score|Wert)|g/cm|(?<![A-Z])BMD|FRAX|(?<![A-Za-z])TBS|Trabek|Vorwert|Calziumhydroxyl|Calciumhydroxyl|10-Jahres|Zentile|\d\s?%|kcal|kg/m|"
                    r"\bBMI\b|\bRSMI\b|\bRMR\b|\(VAT\)|\(SAT\)|A-G-Verh|(?:anteil|android|gynoid)\s*:|!!!|FEHLER|UNRESOLVED|\bQR\b|\t|[\x01\x07￼]", _K)
+_STATUS = re.compile(r"nicht\s+(?:ermittelt|übermittelt|validiert|gemessen)|^\W*ausstehend|LUNAR|Prodigy|Hologic", _K)      # Zeilen des Geräts ohne Wert
 _KOPFZEILE = re.compile(r"^\s*[*_]*[^.!?]{2,60}:\s*[*_]*\s*$")
 
 
 def dexa_zeile_zu(z):
     """Gesperrte Zeile im Messwertteil (vor „Ergebnis:“)? Überschriften, Werte, Tabellen, Bilder ja; Textsätze nein."""
-    return bool(z.strip()) and bool(_MESS.search(z) or _KOPFZEILE.match(z) or _DEXA_TEIL.match(z.strip("*_ #")) and len(z) <= 60)
+    return bool(z.strip()) and bool(_MESS.search(z) or _STATUS.search(z) or _KOPFZEILE.match(z) or _DEXA_TEIL.match(z.strip("*_ #")) and len(z) <= 60)
 
 
 def dexa_satz_zu(s):
@@ -295,6 +296,7 @@ class Spezial:
         reg = cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s))
         anders = [i for i in rest if reg & cv.regionen(teile[i].titel)]
         if dt:
+            dt = [i for i in dt if teile[i].label >= 0] + [i for i in dt if teile[i].label < 0]      # Körperzusammensetzung hat keine Beurteilung
             if _DEXA_SICHER.search(s) or not rest and not bt:
                 return dt[0], ""
             if _DEXA_VIELL.search(s):
