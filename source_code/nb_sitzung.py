@@ -121,7 +121,7 @@ FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_
 
 
 def funktionen_schalter(pfad, kuerzel):
-    """Beim Fall-Öffnen: {"rg": {"klassifikation_erkennen": "aus"}} → diese Funktion rechnet wie vor 3.35.139, alles andere
+    """Beim Fall-Öffnen: {"rg": {"klassifikation_erkennen": "aus"}} → diese Funktion rechnet wie vor kaiscribe-ordi-gleichstand-n1, alles andere
     bleibt. „aus“ gewinnt, „an“/fehlend/kaputt → nur_befund_regeln.json gilt (die Datei schaltet nie ein). → ausgeschaltete Namen"""
     d = schalter_lesen(pfad)
     d = d.get("befunder") if isinstance(d.get("befunder"), dict) else d

@@ -1,5 +1,6 @@
 """Hilfen zu test_ganzes_diktat_ordi.py: ein Soll-Fall der Übung (angemeldet rg) durch die EXE-Sitzung (nb_sitzung) mit
 ganzem Diktat, Ereignis für Ereignis wie nach jeder Pause; Modell = Attrappe der Soll-Fälle. Keine Patientendaten."""
+import contextvars
 import os
 import pathlib
 import sys
@@ -25,6 +26,8 @@ def modell(prompt, _system="", _p=None):
 
 def sitzung(leist, ibl=None, vb=None, senf=None, texte=None, bestand=None, kz="rg", ziel=None, **kw):
     """Wie RaKScribe._nb_geruest. None = kein Normalgerüst (EXE: alte Ansicht)."""
+    import befund_texte as bt  # noqa: PLC0415
+    assert not NB.gd.UEBUNG.get() and bt.QUELLE.get() is None, "EXE-Sitzung darf nie als Übung rechnen"
     b, neu, alle = None, None, leist
     if bestand:
         ND.AN_ORDI = [kz]
@@ -64,6 +67,11 @@ def einarbeiten(s, ki=modell):
 
 
 def uebung(fall, birads=None, ki=modell):
+    """Eigener Kontext: der Dienst setzt UEBUNG und QUELLE je Auftrag – stehen geblieben, rechnete die nächste EXE-Sitzung als Übung."""
+    return contextvars.copy_context().run(_uebung, fall, birads, ki)
+
+
+def _uebung(fall, birads=None, ki=modell):
     """Derselbe Fall über den Weg des Übungsdienstes → ganzer Stand (befund_kette._nb_fassung + Attrappe)."""
     leist = [dict(x) for x in fall.get("leistungen") or []]
     if fall.get("befundstand") is not None:

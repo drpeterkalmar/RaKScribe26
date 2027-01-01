@@ -1,4 +1,5 @@
-"""Gate kaiscribe-ganzes-diktat-ordi-n1 – das ganze Diktat in der Ordi (EXE) für rg (Georg 26.12.2026 „Bezüglich Ordi ja“).
+"""Gate kaiscribe-ganzes-diktat-ordi-n1 – das ganze Diktat in der Ordi (EXE) für rg (Georg 26.12.2026 „Bezüglich Ordi ja“),
+seit kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027) Ordi = Übung.
 
  A  Schalter: Ordi nur rg, kp nie; außerhalb der EXE-Sitzung rechnet nichts anders; Rückweg-Datei schaltet nur aus.
  P  Parität: jeder rg-Soll-Fall der Übung läuft Ereignis für Ereignis durch die EXE-Sitzung = Soll; auch wenn die KI
@@ -6,7 +7,8 @@
  F  Frist: der regelbasierte Befund steht sofort da, EOL wartet höchstens ordi_frist_s, danach Prüfzeile; ein spätes
     Ergebnis kommt nur, solange nichts diktiert, nichts von Hand geändert und der Fall offen ist.
  K  KI-Ausfall, Wiederholungen, zweiter Aufruf daneben, derselbe Auftrag nie doppelt.
- R  Rückweg „aus“ = regelbasierter Weg; kp unverändert; nur Mammo/DEXA → wie bisher.
+ R  Rückweg „aus“ = regelbasierter Weg, Rückweg je Funktion (ordi_funktionen.json); kp unverändert.
+ U  Leiste unter dem Befund (nb_sitzung.unten) trägt, was die Übung dort zeigt.
  W  Wortlautliste (befund_texte_rg.json): laden, unverändert = dasselbe Objekt, kaputt/fehlt → letzter guter Stand.
  M  „Muskelfaserriss …“ diktiert: der Befund mit „Regelrechte Darstellung“ im Ergebnis gewinnt nie gegen die KI-Antwort.
  X  Auszug der Wortlautliste aus dem Übungsstand: verlustfrei, nie durch eine leere Liste ersetzt.
@@ -22,6 +24,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ordi_ganz as O  # noqa: E402
+from katalog_attrappe import KAT  # noqa: E402
 
 NBS, NB, S, F = O.NBS, O.NB, O.S, O.F
 GD = NB.gd
@@ -37,37 +40,44 @@ def check(name, ok, detail=""):
 
 
 def pruefe(x):
-    """Ein Soll-Fall (Nummer, KI nach jeder Pause?) → (Kennung, Fehler). Die Schalter klassifikation_erkennen und
-    mammo_befundkonstanz sind in der Ordi noch aus; hier an, damit die Texte der Übung vergleichbar sind."""
-    f, jede = FAELLE[x[0]], x[1]
+    """Ein Soll-Fall (Nummer, KI nach jeder Pause?, volle Wortlautliste?) → (Kennung, Fehler). Schalter wie ausgeliefert
+    (kaiscribe-ordi-gleichstand-n1): EXE-Stand = Soll und = Stand des Übungsdienstes, Feld für Feld."""
+    f, jede, liste = FAELLE[x[0]], x[1], x[2]
     with F._eingesetzt():
         import befund_texte as bt  # noqa: PLC0415
-        for k in ("klassifikation_erkennen", "mammo_befundkonstanz", "saetze_einordnen", "cursor_nachsatz", "mammo_herd"):   # in der Ordi aus, hier nur für den Vergleich an
-            NB.regeln()[k]["ordi"] = ["rg"]
-        if not f.get("texte"):
-            bt.leer = lambda _k: None                    # Soll-Fall ohne Wortlautliste geschrieben
-        else:
-            bt.leer = LEER
+        bt.leer = LEER if f.get("texte") or liste else (lambda _k: None)   # Soll-Fall ohne Wortlautliste geschrieben
+        if liste:
+            f = dict(f, texte=LISTE)
         try:
             s, ist = O.durch(f, ki_nach_jedem=jede)
+            if s is None:
+                return f["id"], "kein Gerüst"
+            if not s.ganz and not all(GD.NICHT.search(v["text"]) for v in f["leistungen"]):
+                return f["id"], "ganzes Diktat aus"
+            ab = O.unterschied(s, O.uebung(f))
+            ok, grund = (True, "") if liste else S.vergleichen({k: v for k, v in f.items() if k not in OHNE}, ist)
         except Exception as e:  # noqa: BLE001
             return f["id"], repr(e)
-        if s is None:
-            return f["id"], "kein Gerüst"
-        if not s.ganz:
-            return f["id"], "" if all(GD.NICHT.search(l["text"]) for l in f["leistungen"]) else "ganzes Diktat aus"
-        ok, grund = S.vergleichen({k: ([h for h in v if not h.startswith("Nicht im Befund")] if k == "soll_hinweise" else v)      # zeigt nur die Übung
-                                     for k, v in f.items() if k not in OHNE}, ist)
-        return f["id"], "" if ok else grund + ": " + S.norm(ist["text"])[-300:]
+        return f["id"], ("" if ok else grund + ": " + S.norm(ist["text"])[-300:]) + "; ".join(f"{k}: {str(a)[:300]} ≠ {str(b)[:300]}" for k, a, b in ab)
 
 
 # Anzeige-Zusätze, die nur soll_faelle.exe_ist berechnet
-OHNE = ("soll_vorschlag", "soll_risiko", "soll_schreibplatz", "soll_eol", "soll_senf_falsch", "soll_satz_falsch", "soll_standardisiert")
-# Grad aus mm braucht das Alter – die EXE kennt es nicht (und klassifikation_erkennen ist in der Ordi aus)
-FAELLE = [f for f in O.faelle() if f.get("alter") is None or "Meyerding" not in (f.get("soll") or "")]
+OHNE = ("soll_risiko", "soll_schreibplatz", "soll_eol", "soll_senf_falsch", "soll_satz_falsch", "soll_standardisiert")
+FAELLE = O.faelle()
 with F._eingesetzt():
     import befund_texte as BT  # noqa: E402
 LEER = BT.leer
+LISTE = None                                             # volle Wortlautliste der Quelltexte (main)
+
+
+def volle_liste():
+    import wortlaut_modul as WM  # noqa: PLC0415
+    import wortlaut_texte as WT  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "wortlaut"))
+        WM.liste()
+        pathlib.Path(td, "wortlaut", "rg.json").write_text(json.dumps({"zeilen": {k: {"ok": True} for k in WT.daten()["zeilen"]}}), encoding="utf-8")
+        return WM.befund_quelle(td, "rg")
 
 
 class Ki:
@@ -97,7 +107,62 @@ def warte(bis, s=5.0):
     return bis()
 
 
+def je_funktion(name, text, leist=None, birads=None, cursor=None, art="hinweise"):
+    """Ein Diktat mit und ohne die Funktion (Datei auf X:) → (Stand an, Stand aus, Übung)."""
+    out = []
+    with F._eingesetzt(), tempfile.TemporaryDirectory() as td:    # Übungslauf davor setzt die Module zurück
+        p = pathlib.Path(td, "ordi_funktionen.json")
+        for aus in (False, True):
+            p.write_text(json.dumps({"rg": {name: "aus"}} if aus else {}), encoding="utf-8")
+            NBS.funktionen_schalter(str(p), "rg")
+            s, evs = O.sitzung(leist or KNIE, birads=birads), []
+            for t in text:
+                if cursor and t == text[-1]:
+                    pos = s.letzter.index(cursor) + len(cursor)
+                    if s.cursor_festhalten(pos, s.letzter):
+                        evs = None
+                s.ereignis({"art": "diktat", "text": t}, s.letzter)
+                evs = evs if evs is None else evs + [{"art": "diktat", "text": t}]
+                O.einarbeiten(s)
+            out.append(s.stand)
+        NBS.funktionen_schalter("", "rg")
+    return out[0], out[1], O.uebung({"leistungen": leist or KNIE, "texte": LEER("rg"), "ereignisse": [{"art": "diktat", "text": t} for t in text]}, birads)
+
+
+def funktionen():
+    """Rückweg je Funktion: aus = nur diese Funktion weg; an = Übung."""
+    gon, rauh = "Mäßige Gonarthrose.", "Streiche Meniskusriss."
+    an, aus, ueb = je_funktion("saetze_einordnen", [gon, rauh])
+    check("R saetze_einordnen: an = Übung, aus ≠ an", an.text == ueb["text"] and (an.nicht or []) == (ueb.get("nicht") or []) and an.nicht and not aus.nicht, (an.nicht, aus.nicht))
+    an = je_funktion("saetze_einordnen", [gon, "Es betrifft links."])[0]
+    check("U unter dem Befund: „Nicht im Befund“ mit „doch übernehmen“", any("Nicht im Befund" in str(z) and "doch übernehmen" in str(z) for z in NBS.unten(an)), NBS.unten(an))
+    an, aus, _u = je_funktion("cursor_nachsatz", [gon, "Kleiner Gelenkserguss."], cursor="Gonarthrose")
+    check("R cursor_nachsatz: an merkt die Stelle, aus nicht", (an.cursor or {}).get("an") and not (aus.cursor or {}).get("an"), (an.cursor, aus.cursor))
+    f = next(x for x in FAELLE if x.get("soll_vorschlag"))
+    an, aus, ueb = je_funktion("klassifikation_erkennen", [e["text"] for e in f["ereignisse"] if e.get("art") == "diktat"], f["leistungen"])
+    check("R klassifikation_erkennen: an = Übung, aus = keine Vorschlagszeile", an.klass_vorschlag and an.klass_vorschlag == ueb["klass_vorschlag"] and not aus.klass_vorschlag, (f["id"], an.klass_vorschlag))
+    check("U Vorschlagszeile unter dem Befund", any(z["typ"] == "klass" for z in NBS.unten(an)))
+    mam = next(f for f in S.faelle_lesen() if f["id"] == "ND-MAMMO-WIE-BISHER")["leistungen"]
+    an, aus, ueb = je_funktion("birads_auswahl", ["Herd rechts oben außen, 8 mm, zackig umrandet."], mam, birads=KAT)
+    check("R birads_auswahl: an = Übung, aus = keine Auswahl", (an.birads or {}).get("zeilen") and an.birads == ueb.get("birads") and not (aus.birads or {}).get("zeilen"), (an.birads, aus.birads))
+    check("U Merkmal-Auswahl unter dem Befund, Knopf aus → weg", any(z["typ"] == "br" for z in NBS.unten(an)) and not any(z["typ"].startswith("br") for z in NBS.unten(an, birads_an=False)))
+    check("R birads ohne Merkmaldatei: kein Fehler, keine Auswahl", not (je_funktion("-", ["Herd rechts oben außen, 8 mm."], mam)[0].birads or {}).get("zeilen"))
+    nerv = [{"kurz": "x", "text": "sonografie nerv tibialis rechts", "appc": "", "modalitaet": "Sonographie", "seite": "rechts",
+             "vorlage": "sonografie_nerv_tibialis", "ohne_vorlage": False, "bekannt": True}]
+    an, aus, ueb = je_funktion("nerven_antworten", ["N. tibialis rechts. Querschnittsfläche am Tarsaltunnel 15 mm²."], nerv)
+    check("R nerven_antworten: an = Übung (neuer Normwert), aus = bisheriger", an.text == ueb["text"] and "16 mm²" in an.text and "16 mm²" not in aus.text and "14 mm²" in aus.text,
+          (an.text[-900:], aus.text[-500:]))
+    for name, vor in (("mammo_herd", "MH-"), ("mammo_befundkonstanz", "BEFUNDKONSTANZ")):
+        fs = [x for x in FAELLE if x["id"].startswith(vor) or vor in x["id"]]
+        NB.gd.funktionen_sperren("rg", [name])
+        ohne = [O.durch(x)[1]["text"] for x in fs]
+        NB.gd.funktionen_sperren("rg", [])
+        mit = [O.durch(x)[1]["text"] for x in fs]
+        check(f"R {name}: aus ≠ an ({len(fs)} Fälle)", fs and mit != ohne)
+
+
 def main():
+    global LISTE
     # ── A Schalter ──
     e = GD.einstellung()
     check("A Schalter Ordi nur rg, Frist 20 s", e["ordi"] == ["rg"] and e["ordi_frist_s"] == 20 and GD.ordi_frist() == 20, e)
@@ -113,10 +178,15 @@ def main():
           and "neu_ordnen" not in [z["ereignis"] for z in NBS.leiste("kp")] + [z["ereignis"] for z in NBS.leiste()])
 
     # ── P Parität über alle rg-Fälle der Übung, KI am Ende bzw. nach jeder Pause ──
-    arbeit = [(i, j) for i in range(len(FAELLE)) for j in (False, True) if not j or len(FAELLE[i].get("ereignisse") or []) > 1]
+    LISTE = volle_liste()
+    arbeit = [(i, j, v) for v in (False, True) for i in range(len(FAELLE)) for j in (False, True)
+              if not j or len(FAELLE[i].get("ereignisse") or []) > 1]
     with mp.get_context("fork").Pool(min(4, os.cpu_count() or 1)) as p:
-        rot = [x for x in p.map(pruefe, arbeit, 8) if x[1]]
-    check(f"P EXE-Sitzung = Übung: {len(arbeit) - len(rot)}/{len(arbeit)} Läufe, {len(FAELLE)} Fälle", not rot and len(FAELLE) > 200, rot[:4])
+        erg = p.map(pruefe, arbeit, 8)
+    for v, name in ((False, "Soll und Übung"), (True, "Übung, mit voller Wortlautliste")):
+        n = [e for a, e in zip(arbeit, erg) if a[2] == v]
+        rot = [e for e in n if e[1]]
+        check(f"P EXE-Sitzung = {name}: {len(n) - len(rot)}/{len(n)} Läufe, {len(FAELLE)} Fälle", not rot and len(FAELLE) > 200, rot[:4])
     ids = {f["id"] for f in FAELLE}
     for i in ("GANZ-RH3", "GANZ-RH11", "GANZ-RH23", "GANZ-ERGAENZEN-NACH-FERTIG", "GANZ-HANDKORREKTUR", "HW-HAND-1"):
         check(f"P {i} dabei", i in ids)
@@ -228,8 +298,10 @@ def main():
     check("R Kürzel aus der Liste → aus", not O.sitzung(KNIE).ganz)
     regeln["ordi"] = ["rg"]
     mammo = next(f for f in S.faelle_lesen() if f["id"] == "ND-MAMMO-WIE-BISHER")["leistungen"]
-    s = O.sitzung(mammo)
-    check("R nur Mammographie → wie bisher", s is None or not s.ganz)
+    f = {"leistungen": mammo, "ereignisse": [{"art": "diktat", "text": "Herd rechts oben außen, 8 mm."}]}
+    s, _ist = O.durch(f)
+    check("R Brustfall: Feld für Feld wie in der Übung", s is not None and not O.unterschied(s, O.uebung(f)), s and O.unterschied(s, O.uebung(f)))
+    funktionen()
     kp, ab = [f for f in S.faelle_lesen() if f.get("art") == "nurbefund" and f.get("kuerzel") == "kp" and not f.get("uebung") and not f.get("bestand")][:25], []
     for f in kp:
         s = O.sitzung(f["leistungen"], f.get("ibl"), f.get("vorbefund"), f.get("senf"), kz="kp")
