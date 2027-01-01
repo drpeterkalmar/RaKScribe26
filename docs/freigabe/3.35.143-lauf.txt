@@ -1,0 +1,8 @@
+Freigabe-Lauf 3.35.143 rc=97
+[2027-01-01 20:13:58] START pid 51002 Stand c6ca0f9 VERSION 3.35.143 Python 3.14.10
+[2027-01-01 20:14:14] Browser frei - freigabe.py pruefen startet (Stand c6ca0f9)
+Terminated: 15             $PY tests/offline/test_uebung_paritaet.py > /tmp/freigabe-3.35.143-paritaet.log 2>&1 < /dev/null
+[2027-01-01 20:18:39] test_uebung_paritaet rc=143
+[2027-01-01 20:29:14] test_nur_befund_exe rc=0
+FREIGABE 3.35.143 FREIGEGEBEN
+[2027-01-02 00:27:54] ENDE pruefen rc=97
