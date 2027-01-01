@@ -30,11 +30,11 @@ Nebenbei behoben, auch in der Übung: Ein von Hand gelöschter Rho-Abschnitt kam
 - Rechenzeit je Fall 38 → 48 ms (Hetzner unter Last, kp-Vergleich). Wartezeit am Ordi-PC nicht gemessen.
 - Offline-Tests: rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide auch auf main rot. test_uebung_paritaet grün. Der volle Durchgang lief vor der letzten Änderung, danach 17 betroffene Tests grün.
 
-## Nachprüfung und Übung (kaiscribe-ordi-gleichstand-n1-einspielen, Stand 01.01.2027 20:10)
+## Nachprüfung und Übung (kaiscribe-ordi-gleichstand-n1-einspielen, Stand 01.01.2027 20:02)
 - 3.35.141 voll freigegeben, seit 01.01. 16:43 in der Übung. Am Live-Stand, nur lesend: 58 gespeicherte Diktate und 316 Soll-Fälle Ordi gegen Übung (rg) 0 Abweichungen; 1.710 Soll-Fälle grün. Von Hand gelöschter Rho-Abschnitt bleibt nach dem nächsten Diktat weg (rg Übung und Ordi, kp Übung).
 - Windows-Oberflächentest: erst Testfehler (ROOT nicht definiert, Folgezustand nach dem Nachdiktat), danach zwei echte Programmfehler: Abbrechen in der Pause ließ die Aufnahme offen; stand schon Text im Feld, ersetzte ihn ein leeres Blatt (erst seit 3.35.141). Behoben in 3.35.142 (kaiscribe-abbrechen-pause-n1). 3.35.141 geht deshalb nicht in die Ordi.
 - 3.35.142 (150251e, EXE sha256 313eedad4820a064c76eb77cd696bab77186de34a8c879147be27449b7b544fa): Windows-Oberflächentest grün (Lauf 53176238368, mit BI-RADS und Abbrechen), volle Freigabe samt Browser grün 01.01. 19:39. Gegenüber 3.35.141 nur die Programmoberfläche geändert, nicht die Rechenkette.
-- **Offen:** 3.35.142 ist noch nicht in der Übung. Das Skript am Mac wartet auf 15 Minuten ohne Eingabe (Frist 02.01. 22:00), sichert vorher, prüft mit VM-Gate und vergleicht Prüfsummen. Ergebnis und Beleg am Live-Stand: kaiscribe-abbrechen-pause-n1-einspielen, ab 02.01. 01:00.
+- **Offen:** 3.35.142 ist noch nicht in der Übung. Das Einspielen läuft seit 20:00 (nach 15 Minuten ohne Eingabe, 144 Dateien vorher gesichert); es prüft noch am Übungsserver und vergleicht danach die Prüfsummen. Ergebnis und Beleg am Live-Stand: kaiscribe-abbrechen-pause-n1-einspielen, ab 01.01. 22:00.
 - Tauschaufträge 04.01. und 05.01. haben Version, sha256 und Ergebnis.
 
 ## Ablauf
@@ -44,6 +44,6 @@ Freigabe und Übung bis So 03.01.2027 20:00 (Folgejob), Ordi-Tausch Mo 04.01. ab
 Seit Freitag, 01.01., 16:43 läuft in der Übung die Version, mit der die Ordi für dich gleich rechnet wie die Übung: Sätze einordnen, Befehle, Cursor, Nerven, Brust, BI-RADS-Merkmale, Klassifikation, Handbuch.
 Verglichen an der laufenden Übung: 58 gespeicherte Diktate und 316 Prüffälle, keine Abweichung.
 Beim Test des fertigen Programms fanden wir zwei Fehler: Nach „Abbrechen“ in der Pause blieb die Aufnahme offen, und vorhandener Text konnte verschwinden. Beide sind behoben, alle Prüfungen sind grün.
-Diese verbesserte Version kommt in die Übung, sobald dort 15 Minuten nichts eingegeben wird.
+Diese verbesserte Version wird seit 20:00 in die Übung eingespielt; die letzte Prüfung dort läuft noch.
 Es fehlt: der Test am Testpatienten in der Ordi. Das Nachdiktat aus der Vidierliste kommt erst nach eigener Abnahme.
 In die Ordi: Montag, 04.01., abends, Reserve 05. und 06.01.
