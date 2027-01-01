@@ -53,10 +53,16 @@ Gesucht: Regeln, die Nerv, Ort, Seite oder Grad einsetzen, die niemand diktiert 
 ## Grenzen
 Bei unbekannten Stellen oder anderen Strukturen (z. B. eine Sehne neben dem Nerv) steht der Satz am Ende des Befunds mit Prüfhinweis.
 
+## Einspielen (Stand 01.01.2027, 04:35)
+- Live in der Übung ist noch 3.35.131. n3 ist NICHT live, das Lehrbuch ist unverändert.
+- Freigabe 3.35.133 war rot: 1108 von 1109 Browser-Prüfungen grün. Der Schreibraum zeigte offene Hinweise nicht mehr gelb, weil sie seit n3 neben dem Befund stehen.
+- Behoben in 3.35.135 (287fe8d): Hinweise wieder gelb mit „Rückfrage an Arzt“, der Befundtext bleibt sauber. Dazu der rote GitHub-Test aus 3.35.134. 3.35.135 enthält n3, Nervenkarte und Zusatzdiktat.
+- Freigabe 3.35.135 läuft seit 04:24 am Mac, üblich sind rund zwei Stunden. Bei Grün baut der Hetzner das Release, danach spielt der Lauf nach 15 Minuten Ruhe selbst ein (Sicherung und Prüfsummen vorher und nachher). Bei Rot wird nichts eingespielt. GitHub-Tests zu 287fe8d liefen um 04:33 noch.
+- Live-Beleg und Lehrbuch: Folgeauftrag kaiscribe-nerven-diagnose-n3-beleg ab 07:15. Die Aufträge zu Nervenkarte und Zusatzdiktat warten dahinter und nutzen dieselbe Freigabe.
+
 ## Abschluss
-Nervenultraschall: Jeder Befund steht im Absatz seiner Stelle, Muskeln im Muskel-Absatz, Diagnosen nur im Ergebnis.
-In allen Untersuchungen werden Angaben und Anweisungen ausgeführt und nicht mehr geschrieben. Ist KaiScribe unsicher, bleibt der Satz stehen und ein Hinweis steht daneben.
-RH5: vorher Seite und Streichwunsch im Befund, jetzt Überschrift rechts, Kennmuskulatur weg, kein TOS. RH7: vorher falsch eingeordnet, jetzt alles beim Karpalkanal, der Rest unberührt.
-RH8 und RH9: vorher gemischt und „ulnaris“ eingesetzt, jetzt richtig eingeordnet. Keine Seite diktiert, daher nur ein Hinweis. Bei RH8 bleibt „Sulcus nervi ulnaris“ wie gehört, mit Hinweis.
-Noch nicht in der Übung: Das Einspielen ist als nächster Auftrag eingereiht und beginnt erst, wenn du 15 Minuten nichts eingibst.
-Offen: Nachdiktieren am Cursor und die Befehle, das ist der Auftrag danach.
+Die Änderungen am Nervenultraschall sind noch nicht in der Übung. Die Prüfung im Browser fand einen Fehler: Offene Hinweise wurden im Schreibraum nicht mehr gelb gezeigt.
+Das ist behoben. Die neue Version wird seit 04:24 geprüft. Ist alles grün, wird sie heute früh eingespielt, sobald du 15 Minuten nichts eingibst.
+RH5: vorher Seite und Streichwunsch im Befund, neu Überschrift rechts, Kennmuskulatur weg, kein TOS. RH7: vorher falsch eingeordnet, neu alles beim Karpalkanal.
+RH8 und RH9: vorher Befunde gemischt, neu getrennt. Bei RH9 steht radialis statt ulnaris. Die Seite fehlt im Diktat, daher nur ein Hinweis.
+Das ist bisher nur nachgerechnet, nicht in der Übung selbst geprüft. Diese Prüfung folgt ab 07:15, das Ergebnis kommt in diesen Chat.
