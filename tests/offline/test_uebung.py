@@ -533,7 +533,7 @@ _nsm = ast.parse((ROOT / "source_code" / "nervensono.py").read_text(encoding="ut
 _ns_imp = {a.name.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_nsm) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: nervensono nur Stdlib (ohne Netz/Unterprozess)",
-      _ns_imp <= {"__future__", "re", "contextvars", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte", "nerv_aussagen", "nerven_ort"}, _ns_imp)
+      _ns_imp <= {"__future__", "re", "contextvars", "dataclasses", "typing", "json", "os", "befund_regeln", "cas_vorlagen", "normalgeruest", "befund_texte", "nerv_aussagen", "nerven_ort", "ganzes_diktat", "nur_befund"}, _ns_imp)
 _ndm = ast.parse((ROOT / "source_code" / "nerv_diagnose.py").read_text(encoding="utf-8"))
 _nd_imp = {a.name.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_ndm) if isinstance(n, ast.ImportFrom) and n.module}

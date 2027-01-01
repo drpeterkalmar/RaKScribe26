@@ -343,6 +343,7 @@
   "nd-ulnaris",
   "nd-verdickung",
   "nd-zuordnung",
+  "nerven-antworten",
   "nervensono-system",
   "nie-dexa-vorlage",
   "normalsatz-endgueltig",
@@ -1111,12 +1112,12 @@
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NS-1NERV": {
-   "fp": "830e4bf3995e73ca",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
+   "fp": "7df32a99967c0778",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NS-3NERVEN": {
-   "fp": "aab30c25033f6079",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
+   "fp": "960634ea51be9595",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NS-BDS": {
    "fp": "06c5299abb12582e",
@@ -1175,16 +1176,16 @@
    "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: nach der Plaque folgt der Normalsatz mit „Ansonsten“ (Lehrbuch, Telegram 36082/36109)"
   },
   "NS-VM-KOPFZEILE": {
-   "fp": "3fdb762efe9bee38",
-   "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "30cd776d30e5b4bc",
+   "vermerk": "Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NS-VM-BLOCKADE-BEFUND": {
    "fp": "db701d4a9c6a13bf",
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
   },
   "NS-VM-NARBE-53B": {
-   "fp": "7fe6be1ea02e1a95",
-   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss"
+   "fp": "687291f1473c698c",
+   "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NS-VM-BEFUND-AM": {
    "fp": "9b7d14217bf12181",
@@ -1195,8 +1196,8 @@
    "vermerk": "18.12.2026 kaiscribe-rh43-ergebnis-je-untersuchung-n1 (Georg 18.12.2026 RH43 „Das Ergebnis immer nach jeder einzelnen Untersuchung und nicht gesammelt“): rg – Ergebnis je Untersuchung direkt unter ihrem Befund statt EIN Sammel-Ergebnis am Schluss; Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "NS-VM-UNAUF-AM": {
-   "fp": "3656e2ea9c165567",
-   "vermerk": ""
+   "fp": "c1b104c9720dfd33",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NB-MAMMO-OEFFNEN": {
    "fp": "6432709b1a30aa6c",
@@ -1387,8 +1388,8 @@
    "vermerk": ""
   },
   "NS-N4-ZWEITENS": {
-   "fp": "da7618c0ab339b2e",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "ed63a15390000437",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NS-N4-UNBEKANNT-NUMMERIERT": {
    "fp": "3adba6c1bd08cca0",
@@ -1555,8 +1556,8 @@
    "vermerk": ""
   },
   "NB-N9-MERALGIE-VERLAUF": {
-   "fp": "79b5c8753b0fe357",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
+   "fp": "277fb47492aad5bf",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb; Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "NB-N9-ARMVENEN-KP": {
    "fp": "f9a590c975d51e61",
@@ -3507,12 +3508,12 @@
    "vermerk": "Georg 28.12.2026 06:46 – kaiscribe-widerspruchssperre-n3-ansonsten (Fraktur: „Ansonsten normale Form …“; Skoliose: „Ansonsten harmonische Kyphose/Lordose …“)"
   },
   "LB2-NERV-ERGEBNIS-1": {
-   "fp": "81126c9ae8e23502",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "55fd459d33cc26ae",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-NERV-ERGEBNIS-2": {
-   "fp": "7abde6536d405808",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
+   "fp": "6b82823b298e56af",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-NERV-ERGEBNIS-3": {
    "fp": "b2470105aa320795",
@@ -3523,12 +3524,12 @@
    "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-1": {
-   "fp": "9632de86c332f87a",
-   "vermerk": ""
+   "fp": "0748abcfd948328c",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-2": {
-   "fp": "e393d30a4eeabc4f",
-   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3)"
+   "fp": "a97e84d54d43187d",
+   "vermerk": "Georg 26.12.2026 (20:06/20:15) – kaiscribe-gelerntes-einbauen-n3: verneinter Satz steht nicht mehr im Ergebnis (Auftrag n3, Teil 3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-NERV-ERGEBNIS-GEGEN-3": {
    "fp": "d96db09303eda6df",
@@ -3543,12 +3544,12 @@
    "vermerk": "Georg 27.12.2026: mit den bestätigten Texten (Übung) eigenes Soll – Gelenkerguss, V.a. Infiltrat, Randkonturen „Ansonsten“, Listhese „um … mm“"
   },
   "LB2-NERV-LUXATION-1": {
-   "fp": "dd7d52b86724e590",
-   "vermerk": ""
+   "fp": "6045dcdf5b1046e2",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-NERV-LUXATION-GEGEN-1": {
-   "fp": "25073969aca88a0d",
-   "vermerk": ""
+   "fp": "fdd54d570d9226e6",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB2-HERZKAMMER-1": {
    "fp": "03293c6617b232bb",
@@ -4003,16 +4004,16 @@
    "vermerk": ""
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-1": {
-   "fp": "1e6915a119e64787",
-   "vermerk": ""
+   "fp": "a50a4e0075fe41db",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-2": {
-   "fp": "bcf66aa08a9683eb",
-   "vermerk": "Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
+   "fp": "b54d1ceeaceb832a",
+   "vermerk": "Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB3-VERNEINT-NIE-ERGEBNIS-GEGEN-1": {
-   "fp": "ba32e7a18feaa10c",
-   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2)"
+   "fp": "9b34e677bf3e622c",
+   "vermerk": "Georg 27.12.2026 19:56/20:03 – kaiscribe-widerspruchssperre-n1; Georg 28.12.2026 14:01 – kaiscribe-nerven-diagnose-n1; Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "LB3-WIBERG-PATELLATILT-1": {
    "fp": "a11edf1f4c300a6c",
@@ -6051,60 +6052,60 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-SULCUS": {
-   "fp": "10133fd9df73f605",
-   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "5ecafc195fea84e2",
+   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "ND-SULCUS-OHNE-SEITE": {
-   "fp": "8e17328fcdb542a6",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "5eca5696c7e18795",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-SULCUS-NUR-VERDICKUNG": {
-   "fp": "a8889e9f14927125",
-   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
+   "fp": "88615f9fcefcb20e",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-SULCUS-VERNEINT": {
-   "fp": "3e58a27664939f39",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "8650292958331aa0",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-SULCUS-VORVERLAGERT": {
-   "fp": "cdc02e75c1d24014",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
+   "fp": "4649733e1243ba64",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-SULCUS-DIAGNOSE-DAZU": {
-   "fp": "2eeeacbf03e3dda9",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "3f950a488f59ace3",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-OSBORNE": {
-   "fp": "7e849be2996a1f11",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "57838b05ad9493d7",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-OSBORNE-BESTAETIGT": {
-   "fp": "076d211198eb4fe8",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "5e7ebc42622a4780",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-GUYON": {
-   "fp": "7bf32425fff3f125",
-   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb"
+   "fp": "c9a1da7edfd00bdc",
+   "vermerk": "Georg 31.12.2026 – kaiscribe-nerven-diagnose-n3: Befund am Ort, Hinweise außerhalb; Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "ND-GUYON-NUR-VERDICKUNG": {
-   "fp": "78271c340d487727",
-   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
+   "fp": "1e2391d69d5200b3",
+   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-GUYON-DIAGNOSE": {
-   "fp": "cd9a98ca4284a5ee",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3)"
+   "fp": "eec6586e70a7029b",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-ZWEI-NERVEN": {
-   "fp": "9c160dddd21837a8",
-   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2)"
+   "fp": "b2755d988d0460c1",
+   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
   },
   "ND-ZWEI-NERVEN-GENITIV": {
-   "fp": "ff098e0a1e4cf033",
-   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
+   "fp": "243531e52ef2c1b0",
+   "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-FALSCHER-NERV": {
-   "fp": "09ec639e019f33de",
-   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
+   "fp": "0f23e31902cb82c7",
+   "vermerk": "Georg Riegler 31.12.2026: Befund steht im Absatz seiner Stelle, Normalsätze anderer Stellen bleiben ohne „ansonsten“ (kaiscribe-nerven-diagnose-n3); Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-OHNE-NERV": {
    "fp": "8e89cd6684ff11ee",
@@ -6999,8 +7000,8 @@
    "vermerk": ""
   },
   "NA-ULNARIS-BEIDSEITS": {
-   "fp": "729aa1a5680de788",
-   "vermerk": ""
+   "fp": "99a06fe24fa4a1b1",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-KEIN-BEIDSEITS": {
    "fp": "ae3024da3ba32643",
@@ -7031,32 +7032,32 @@
    "vermerk": ""
   },
   "NA-LUXATION-SYNDROM": {
-   "fp": "52df802dcabec1da",
-   "vermerk": ""
+   "fp": "a9a77f3a519c616f",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-LUXATION-ALLEIN": {
-   "fp": "e32bf2862f530132",
-   "vermerk": ""
+   "fp": "28b4c0dbf03e1eb2",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-LUXATION-VERNEINT-GEGENPROBE": {
-   "fp": "3ad389cb939ce0f3",
-   "vermerk": ""
+   "fp": "da347e01b08f8f43",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-GUYON-NORMWERT": {
-   "fp": "68f2feb91aff9093",
-   "vermerk": ""
+   "fp": "cdbdc532e442524e",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-GUYON-AB-6": {
-   "fp": "ecf13b4b4c5e074c",
-   "vermerk": ""
+   "fp": "cbf62165d1dcff3c",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-LOSREGION-GEGENPROBE": {
    "fp": "b9471f29410d8aa4",
    "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NA-MASS-JE-ORT": {
-   "fp": "ae61b606d73465ea",
-   "vermerk": ""
+   "fp": "ee137b76e6d65043",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NA-KORREKTUR-ORT": {
    "fp": "168a5ba9842a7a58",
@@ -7147,16 +7148,16 @@
    "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NC-ORT-PLEXUS": {
-   "fp": "45cf6e6be4147bd6",
-   "vermerk": ""
+   "fp": "22fdf17c9b5399d9",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NC-ORT-RADIALIS": {
    "fp": "0907c505c066bf09",
    "vermerk": ""
   },
   "NC-ORT-ULNARIS-OBERARM-GEGENPROBE": {
-   "fp": "0fccc0ff03f3901c",
-   "vermerk": ""
+   "fp": "10d3cb9d261e6dbc",
+   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "NC-FREMDER-ORT": {
    "fp": "25cffe5b3687b89c",
@@ -7281,6 +7282,50 @@
   "MH-ORDI-UNVERAENDERT-7": {
    "fp": "87b872c576b746bc",
    "vermerk": "Georg 01.01.2027 (Brust: Normalsatz nie neben einem diktierten Herd) – kaiscribe-mammo-herd-normalsatz-n1"
+  },
+  "NA2-THENARAST-ULNAR": {
+   "fp": "398c26d8b973368b",
+   "vermerk": ""
+  },
+  "NA2-THENARAST-NICHT-DIKTIERT": {
+   "fp": "be824b74d67fd13c",
+   "vermerk": ""
+  },
+  "NA2-SUPINATOR": {
+   "fp": "5cc699d308eee181",
+   "vermerk": ""
+  },
+  "NA2-SUPINATOR-PROFUNDUS": {
+   "fp": "b8c934816a292ca9",
+   "vermerk": ""
+  },
+  "NA2-KENNMUSKEL-C6": {
+   "fp": "e04edcf391a0c6dd",
+   "vermerk": ""
+  },
+  "NA2-SCRATCH": {
+   "fp": "5f4ce78411257e58",
+   "vermerk": ""
+  },
+  "NA2-ZWEITER-NERV": {
+   "fp": "a9539413dc4d2bfd",
+   "vermerk": ""
+  },
+  "NA2-FEMORALIS-QF": {
+   "fp": "7694eab2b1f60fd7",
+   "vermerk": ""
+  },
+  "NA2-RDORSALIS-EIGENE-ZAHL": {
+   "fp": "82c96622c1a03288",
+   "vermerk": ""
+  },
+  "NA2-SAPHENUS": {
+   "fp": "33a5de7994c7d594",
+   "vermerk": ""
+  },
+  "NA2-SURALIS-FREI": {
+   "fp": "36b0a58dc1073c1f",
+   "vermerk": ""
   }
  },
  "entfernt": {}

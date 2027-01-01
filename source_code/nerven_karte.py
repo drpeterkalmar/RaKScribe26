@@ -287,11 +287,52 @@ KARTE = {
     ],
 }
 
+ANTWORTEN = {
+    'saphenus': [
+        (1, 'Adduktorenkanal (M. sartorius, M. vastus medialis)',
+         'addu[ck]tor|sartor|vastus|oberschenkel|femoral|hunter',
+         '',
+         'mm²|querschnitt|verdick|auftreib|faszikul',
+         '',
+         ''),
+        (2, 'R. infrapatellaris am medialen Knie',
+         '\\bknie|patell|tibiakopf|\\bpes\\b|arthroskop',
+         '',
+         'neurom|narb',
+         'infrapatell',
+         ''),
+        (3, 'Unterschenkel entlang der V. saphena magna bis Innenknöchel',
+         'unterschenkel|saphena|malleol|knöchel|wade|fu(?:ß|ss)|endäst',
+         '',
+         '',
+         '',
+         ''),
+    ],
+    'frei': [
+        (1, 'freier Absatz mit dem Diktat',
+         '.',
+         '',
+         '.',
+         '',
+         ''),
+    ],
+}
+
 
 @functools.lru_cache(None)
-def _karte(nerv):
+def _karte_lesen(nerv, antworten):
     r = lambda p: re.compile("(?i)" + p) if p else None   # noqa: E731
-    return [(nr, name) + tuple(r(x) for x in m) for nr, name, *m in KARTE[nerv]]
+    return [(nr, name) + tuple(r(x) for x in m) for nr, name, *m in antworten and ANTWORTEN.get(nerv) or KARTE[nerv]]
+
+
+def _karte(nerv):
+    import nervensono as ns   # noqa: PLC0415
+    return _karte_lesen(nerv, ns.antworten())
+
+
+def gibt(nerv):
+    """Nerv steht nur in der Karte nach Georgs Antworten (Vorlage N. saphenus, freier Absatz)."""
+    return nerv in ANTWORTEN
 
 
 _MUSKELAUSSAGE = re.compile("(?i)" + MUSKELSATZ + r"|umbau|kompartment|muskelb[aä]uch|muskelgrupp|ansteuer|ansprech")

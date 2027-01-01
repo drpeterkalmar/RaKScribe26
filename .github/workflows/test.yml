@@ -337,6 +337,8 @@ jobs:
         run: python tests/offline/test_nerv_aussagen.py
       - name: Nerv – jeder Befund im Absatz seiner Stelle, je Station jeder Vorlage ein Fall (kaiscribe-nerven-diagnose-n3)
         run: python tests/offline/test_nerven_ort.py
+      - name: Nerv – Georgs Antworten zur Nervenkarte (Thenarast, Supinator, Kennmuskeln, Scratch-Collapse, zweiter Nerv, Femoralis, R. dorsalis, Saphenus) mit Gegenproben (kaiscribe-nerven-antworten-n1)
+        run: python tests/offline/test_nerven_antworten.py
       - name: Sätze an KaiScribe ausführen, nie schreiben; kein Befundsatz geht verloren (kaiscribe-nerven-diagnose-n3)
         run: python tests/offline/test_steuersatz.py
       - name: Befund, Angabe, Korrektur, Ergänzung, Neudiktat, Anweisung richtig einordnen, kein Befundsatz verloren (kaiscribe-zusatzdiktat-n1)

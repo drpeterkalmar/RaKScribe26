@@ -11,6 +11,7 @@ mischt alles durcheinander“). Nur Übung; Ordi und kp unverändert. Gilt für 
 Grad, Seite und Zahl werden nie ergänzt. Tests: tests/offline/test_nerven_ort.py (je Station ein Fall), Soll-Fälle NC-*."""
 from __future__ import annotations
 
+import contextvars
 import re
 
 import nerven_karte as nk
@@ -134,6 +135,11 @@ NORMAL = {
         1: [(r"Entlang der Inguinalregion", "", "Ansonsten entlang der Inguinalregion keine Auffälligkeiten."), (r"Kein Nachweis einer Narbenbildung", r"narb", ""), (r"Der Leistenkanal", r"leistenkanal|hernie", "")],
         2: [(r"Die schräge Bauchmuskulatur", r"bauchmusk|obliqu|transversus|atroph", ""), (r"Entlang des Nervus iliohypogastricus", r"^(?!.*atroph)", "Ansonsten entlang des Nervus iliohypogastricus und Nervus ilioinguinalis an der seitlichen Bauchmuskulatur keine Auffälligkeiten.")]},
 }
+# Vorlage N. saphenus (nervensono.SAPHENUS), nur mit Georgs Antworten
+NORMAL_ANTWORTEN = {"saphenus": {
+    1: [(r"Im Adduktorenkanal", "", "Ansonsten stellt sich der N. saphenus am Oberschenkel regelrecht dar.")],
+    2: [(r"Der Ramus infrapatellaris", "", "Der Ramus infrapatellaris ansonsten unauffällig."), (r"Kein Nachweis eines Neuroms", r"neurom", "")],
+    3: [(r"Am Unterschenkel", "", "Ansonsten ist der N. saphenus am Unterschenkel in unauffälliger Weise darstellbar."), (r"Entlang der Endäste", r"endäst|neurom|ast\b|äste", "")]}}
 _SYMM = " ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie."
 # Muskelgruppen der Vorlage: Nerv → [(Muster, Name)]; einzelne Muskeln daraus lassen den Normalsatz mit „ansonsten“ stehen
 GRUPPEN = {**{k: ns.KENNMUSKELN[k] for k in ("radialis", "ulnaris", "medianus")},
@@ -165,7 +171,12 @@ def glaetten(s, nerv=""):
     return s
 
 
+_FREI = contextvars.ContextVar("nerv_name", default="")     # Name eines Nervs ohne Vorlage (Karte „frei“)
+
+
 def _name(nerv):
+    if nerv in ("saphenus", "frei"):
+        return _FREI.get()
     n = next((x[1] for x in ns.NERVEN if x[0] == nerv), "")
     return n
 
@@ -219,7 +230,8 @@ def zerlegen(satz, nerv):
             diag, rest = f"{w} {d.group('d')}", t[d.end():]
             t = t[:d.start()] + rest
         mm = _MIT_MUSKEL.search(t)
-        if mm and not _ist_muskel(t[:mm.start()], nerv) and t[:mm.start()].strip() and nk.ist_muskelsatz(mm.group("x"), nerv):
+        if mm and not _ist_muskel(t[:mm.start()], nerv) and t[:mm.start()].strip() and nk.ist_muskelsatz(mm.group("x"), nerv) \
+                and not (ns.antworten() and re.search(_MUSKEL_HW, t[:mm.start()], _K)):      # „Geringe Atrophiezeichen mit Denervationsödem des M. triceps“: ein Befund
             aus += [(t[:mm.start()], "befund"), (_nominativ(mm.group("x")), "befund")]
         elif t.strip(" ,;."):
             aus.append((t, "befund"))
@@ -295,6 +307,7 @@ _EIGEN = {"medianus": r"median|inteross\w*\s+ant|palmaris|digital|thenar|recurre
           "femoralis": r"^femoralis(?!\s+des)|femoris(?!\s+(?:cut|post))", "cfl": r"cutaneus|lateralis", "plexus_brachialis": r"brachialis|supra\w*vi[ck]|thora[ck]i[ck]us|suprascap|dorsalis\s+scap|wurzel",
           "plexus_cervicalis": r"cervic|zervik|auricul|occipitalis\s+min|transvers|supra\w*vi[ck]|phreni", "pudendus": r"pudend",
           "iliohypogastricus": r"ilio|genitofem|femoralis|genitalis"}
+_NEBEN = re.compile(r"hernie|leistenkanal-?\s?lipom|lymphknoten|plantar(?:fas|apo)\w*", _K)      # Nebenbefund ohne Nervbezug
 
 
 def fremder_nerv(s, nerv):
@@ -337,9 +350,13 @@ def _einbau(absatz, befunde, regeln, steht=()):
         if ns.patho(s):
             passt = [(i, e) for i, x in enumerate(da) for rx, bed, e in regeln if re.match(rx, x) and bed is not None and re.search(bed, s, _K)]
             passt = passt or [(i, e) for i, x in enumerate(da) for rx, bed, e in regeln if re.match(rx, x) and bed is None]
+            if ns.antworten() and re.search(r"inteross\w*\s+ant", s, _K) and not re.search(r"oberarm|axill|humer", s, _K):
+                passt = [(i, e) for i, e in passt if not da[i].startswith("Am gesamten Oberarm")]     # steht beim Pronator teres
             for i, e in passt:
                 neu[i] = e if neu[i] in (None, e) else ""
             stelle = min((i for i, _e in passt), default=letzte if letzte is not None else len(da))
+            if letzte is not None and _EBENDORT.match(s) and ns.antworten():
+                stelle = letzte                 # „Ebendort …“ steht direkt beim Satz davor
         else:                                  # unauffällig diktiert: statt des Normalsatzes zum selben Ort, sonst am Ende
             w = {x.lower()[:7] for x in re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", s) if not _RAR.search(x)}
             treffer = [(len(w & {x.lower()[:7] for x in re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", y)}), -i) for i, y in enumerate(da) if neu[i] is None and i not in fest]
@@ -358,13 +375,15 @@ def _einbau(absatz, befunde, regeln, steht=()):
     return " ".join(x for x in aus if x)
 
 
-def _muskeln(absatz, befunde, nerv):
-    """Muskelabsatz: Befunde vorn; der Normalsatz nennt nur noch die nicht betroffenen Muskeln."""
+def _muskeln(absatz, befunde, nerv, dort=()):
+    """Muskelabsatz: Befunde vorn; der Normalsatz nennt nur noch die nicht betroffenen Muskeln. dort = Muskelbefunde, die in einem anderen
+    Absatz stehen (beim R. profundus): auch diese Muskeln fehlen dann im Normalsatz."""
     m = _MUSKEL_NORMAL.search(absatz)
     krank = [s for s in befunde if ns.patho(s)]
     text = " ".join(befunde)
     if m is None:
         return (absatz + " " + text).strip()
+    krank += [s for s in dort if ns.patho(s)]
     liste, alle = GRUPPEN.get(nerv, []), " ".join(krank)
     betroffen = [n for rx, n in liste if re.search(rx, alle, _K)]
     if re.search(r"kennmusk", alle, _K) and not re.search(r"kennmuskel(?!n)", alle, _K):
@@ -400,23 +419,44 @@ def _alle_muskeln(saetze, nerv):
     return [satz if i == weg[0] else s for i, s in enumerate(saetze) if i == weg[0] or i not in weg]
 
 
-def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=()):
+# Georgs Antworten (kaiscribe-nerven-antworten-n1)
+_SCRATCH = re.compile(r"s[ck]rat\w*|[ck]ollaps\w*[\s-]*test", _K)                     # Absatz Oberarm, nie im Ergebnis
+_EBENDORT = re.compile(r"^\s*(?:und\s+|sowie\s+)?(?:ebendort|ebenda|dort|hier|an\s+dieser\s+stelle|in\s+diesem\s+(?:bereich|abschnitt))\b", _K)
+_AM_PROFUNDUS = re.compile(r"(?:r\w*\.?\s+profundus|inteross\w*\s+post\w*|frohse\S*|supinator-?\s?(?:loge|tunnel))", _K)
+_ANSONSTEN_KENN = "Ansonsten die Kennmuskulatur seitensymmetrisch ohne Nachweis einer Echogenitätssteigerung im Sinne einer Denervation oder einer Atrophie."
+
+
+def _kenn_rest(saetze):
+    """Plexus: nach dem diktierten Muskelbefund „Ansonsten die Kennmuskulatur …“ – nicht, wenn nichts krank ist, die ganze Kennmuskulatur
+    betroffen ist oder der Arzt den Rest selbst nennt."""
+    krank = [s for s in saetze if ns.patho(s)]
+    if not krank or re.search(r"\b(?:ansonsten|sonst|übrige\w*|restliche\w*|im\s+übrigen)\b", " ".join(saetze), _K):
+        return ""
+    ganz = any(re.search(r"kennmusk|armmusk|\bmuskulatur", s, _K) and not re.search(r"\b(?:c|th)\s?\d|\bmm?\.\s|bi[cz]eps|tri[cz]eps|delto|brachiorad|thenar|spinat", s, _K) for s in krank)
+    return "" if ganz else _ANSONSTEN_KENN
+
+
+def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=(), name=""):
     """→ (Befundtext, Ergebnispunkte Nerv, Ergebnispunkte Muskel, Hinweise, eingesetzte Sätze). saetze = diktierte Sätze des Abschnitts;
     steht = davon schon eingesetzt (Syndrom, Kennmuskeln): sie geben nur noch die Stelle für den folgenden Satz vor."""
-    if nerv not in nk.KARTE:
+    antw = ns.antworten()
+    if nerv not in nk.KARTE and not (antw and nk.gibt(nerv)):
         return None
+    _FREI.set(name)
+    frei = nerv == "frei"
     if nur_ergebnis:                            # „Ergebnis: 1. … 2. …“: die diktierte Nummer ist kein Text
         ohne_nr = lambda x: re.sub(r"^\s*\d{1,2}\.\s*(?=[A-ZÄÖÜ]|$)", "", x)   # noqa: E731
         nur_ergebnis = [ohne_nr(x) for x in nur_ergebnis]
         saetze = [y for y in map(ohne_nr, saetze) if y.strip(" .")]
     saetze = _alle_muskeln(saetze, nerv)
-    absaetze = body.split("\n\n")
+    absaetze = ["", body] if frei else body.split("\n\n")
     versatz = -1 if nerv == "plexus_cervicalis" else 0
     ziel, punkte, muskel, hinweise, ein, davor, vorher, nach_muskel = {}, [], [], [], [], None, None, False
-    fertig = [(p, a) for s in saetze for p, a in ([(s, "steht")] if s in steht else zerlegen(s, nerv) if not _nur(s, nur_ergebnis) else [(_punkt(glaetten(s, nerv)), "ergebnis")])]
+    fertig = [(p, a) for s in saetze for p, a in ([(s, "steht")] if s in steht else ([(_punkt(glaetten(s)), "befund")] if frei else zerlegen(s, nerv)) if not _nur(s, nur_ergebnis) else [(_punkt(glaetten(s, nerv)), "ergebnis")])]
     mus = set()                                 # Sätze für den Muskelabsatz
     beschrieben = any(a == "befund" and not _nur_diagnose(p) for p, a in fertig)
     orte_b = {nk.station(p, nerv)[0] for p, a in fertig if a == "befund" and not _nur_diagnose(p) and ns.patho(p) and not _ist_muskel(p, nerv)}
+    hinten, mus_dort, letzte_nr = {}, [], None   # Scratch-Test am Absatzende; Muskelbefunde beim R. profundus; Stelle des Satzes direkt davor
     fremd = False                               # letzter Schluss-Satz handelte von einem anderen Nerv
     for p, art in fertig:
         if art == "steht":
@@ -426,12 +466,21 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=()):
             continue
         if len(fertig) == 1 and re.match(r"unauffälliger\s+befund\s+(?:am|der|des|im\s+bereich)\s+(?:n\.|nn\.|nerv|plexus)", p, _K) and not ns.patho(p):
             continue                            # einziger Satz „Unauffälliger Befund am N. …“ = Ergebnis, die Normalsätze bleiben
-        ort = fremde_stelle(p, nerv)
+        if antw and nerv in ("medianus", "ulnaris", "radialis") and _SCRATCH.search(p):
+            hinten.setdefault(1, []).append(p)
+            ein.append(p)
+            continue
+        ort = "" if frei else fremde_stelle(p, nerv)
         if ort:
             hinweise.append(ORT_FREMD.format(ort=ort, nerv=_name(nerv)))
         nr, grund = nk.station(p, nerv, davor)
         im_muskel = _ist_muskel(p, nerv)
-        schluss, melden = _am_schluss(p, nerv) if not im_muskel else (False, False)
+        am_ast = antw and im_muskel and nerv == "radialis" and (nr == 3 or letzte_nr == 3 and bool(_EBENDORT.match(p)) or bool(_AM_PROFUNDUS.search(p)))
+        if am_ast:                              # „beim R. profundus“ bzw. „ebendort“ direkt danach: dort, im Ergebnis ein Muskelbefund
+            nr, grund = 3, "ort"
+        schluss, melden = _am_schluss(p, nerv) if not im_muskel and not frei else (False, False)
+        schluss_fest = schluss and bool(_SCHLUSS.search(p) or fremder_nerv(p, nerv))
+        neben = antw and not im_muskel and not frei and not schluss_fest and nerv != "plexus_cervicalis" and not _NERV_WORT.search(p) and bool(_NEBEN.search(p))
         if davor == -1 and grund == "davor" and not fremd and re.search(r"\bnervs?\b|" + _EIGEN.get(nerv, "."), p, _K):
             nr, grund = nk.station(p, nerv, vorher)
         if schluss:
@@ -440,7 +489,13 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=()):
             nr, grund = -1, "schluss"
         elif not im_muskel and (nach_muskel or grund != "muskel" and _MUSKEL_KLAR.search(p)) and grund != "ort" and nk.muskelaussage(p) and not _NERV_WORT.search(re.sub(r"(?:de|re)nervation\w*|muskel-?\s?faszikul\w*", "", p, flags=_K)) and nk.muskelabsatz(nerv):
             nr, grund, im_muskel = nk.muskelabsatz(nerv), "muskel", True      # „Kein fettiger Umbau.“ nach dem Muskelsatz
-        nach_muskel = im_muskel
+        if antw and not im_muskel and not schluss_fest and davor is not None and grund in ("ort", "muskel") and _EBENDORT.match(p) and nerv != "frei":
+            nr, grund = davor, "davor"          # „Ebendort zeigt sich …“: beim zuletzt genannten Ort
+        elif neben:
+            selbst = nk.station(p if nerv == "iliohypogastricus" and davor is None else re.sub(r"pressversuch", " ", _NEBEN.sub(" ", p), flags=_K), nerv)
+            nr, grund = selbst if selbst[1] == "ort" else (davor, "davor") if davor is not None else (-1, "schluss")
+        nach_muskel = im_muskel and not am_ast
+        letzte_nr = nr
         if art == "befund" and _nur_diagnose(p) and beschrieben and not (grund == "ort" and nr not in orte_b and re.search(r"läsion", p, _K)):
             art = "ergebnis"                    # Diagnose neben einer Beschreibung: nur ins Ergebnis
         if art == "ergebnis":
@@ -453,22 +508,29 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=()):
             davor = nr if grund != "vorgabe" else davor
             vorher = davor if davor != -1 else vorher
             p = _nerv_nennen(p, nerv) if nr not in ziel and nerv not in ("medianus", "ulnaris") else p
-        if im_muskel:
+        if am_ast:
+            mus_dort.append(p)
+        elif im_muskel:
             mus.add(p)
         if grund == "schluss":
-            if schluss and melden and not ort:
+            if schluss and melden and not ort and not (antw and fremd and not ns.krank(p)):
                 hinweise.append(AM_SCHLUSS.format(s=p, nerv=_name(nerv)))
         elif ort and grund in ("vorgabe", "aussage") and not im_muskel:
             nr = -1                             # Stelle eines anderen Nervs, hier ohne Entsprechung: ans Ende, Hinweis steht schon
-        elif (grund == "vorgabe" and not _AM_NERV.search(p) or grund in ("vorgabe", "aussage", "davor") and _ANDERE.search(p) and not _NERV_WORT.search(p)) and not im_muskel and ns.patho(p):
+        elif not frei and (grund == "vorgabe" and not _AM_NERV.search(p) or grund in ("vorgabe", "aussage", "davor") and _ANDERE.search(p) and not _NERV_WORT.search(p)) and not im_muskel and ns.patho(p):
             nr = -1                             # weder Stelle noch Nerv genannt („Kleine Zyste.“): wie bisher ans Ende, mit Hinweis
             hinweise.append(OHNE_ORT.format(s=p))
         if nur_ergebnis and any(p in x for x in ziel.values()):
             continue                            # wortgleich in Beschreibung und Ergebnis diktiert: steht schon
         ziel.setdefault(nr, []).append(p)
         ein.append(p)
+        zweiter = antw and not im_muskel and not frei and bool(fremder_nerv(p, nerv))
+        if (zweiter or frei and re.search(r"unauff|regelrecht|normal", p, _K)) and not ns.krank(p):
+            continue                            # „Der N. ulnaris im Sulcus regelrecht.“ neben dem N. medianus: nur Befund
         if ns.patho(p) and not re.match(r"(?:kein|keine|ohne)\b", p, _K) and not re.search(r"motilität|thenarast", p, _K):
-            (muskel if im_muskel else punkte).append((nr, "op" if re.match(r"status post|zustand nach|z\.\s?n\.", p, _K) else "befund", kurz(p, seite, nerv)))
+            (muskel if im_muskel else punkte).append((nr, "op" if re.match(r"status post|zustand nach|z\.\s?n\.", p, _K) else "zweiter" if zweiter else "befund", kurz(p, seite, nerv)))
+    if mus_dort and not mus and (i := next((i for i, x in enumerate(absaetze) if _MUSKEL_NORMAL.search(x)), None)) is not None:
+        absaetze[i] = _muskeln(absaetze[i], [], nerv, mus_dort)
     for nr, liste in sorted(ziel.items(), key=lambda x: (x[0] < 0, x[0])):
         if nr < 0:
             absaetze.append(" ".join(liste))    # eigener Absatz am Ende (Georgs Befunde)
@@ -480,15 +542,24 @@ def einordnen(body, nerv, saetze, seite="", nur_ergebnis=(), steht=()):
             schon = [x for x in _saetze(absaetze[k]) if any(ns._satz_ende(x) == ns._satz_ende(y) for y in steht)]
             for x in schon:                     # schon eingesetzter Muskelsatz: bleibt vor den weiteren stehen
                 absaetze[k] = " ".join(absaetze[k].replace(x, " ", 1).split())
-            absaetze[k] = _muskeln(absaetze[k], schon + liste, nerv)
+            absaetze[k] = _muskeln(absaetze[k], schon + liste, nerv, mus_dort)
         elif len(ist_mu) == len(liste) and nerv == "plexus_brachialis" and nr == 3:
-            absaetze.append(" ".join(liste))    # die Vorlage hat keinen Muskelabsatz: eigener Absatz am Schluss
+            absaetze.append(" ".join(liste + ([_kenn_rest(liste)] if antw and _kenn_rest(liste) else [])))    # die Vorlage hat keinen Muskelabsatz: eigener Absatz am Schluss
         else:
-            regeln = NORMAL.get(nerv, {}).get(nr, [])
+            if antw and ist_mu and nerv == "plexus_brachialis" and nr == 3:     # NB-Satz und Muskeln: die Muskeln in den eigenen Absatz
+                liste = [s for s in liste if s not in mus]
+                ziel_kenn = " ".join(ist_mu + [x for x in [_kenn_rest(ist_mu)] if x])
+            else:
+                ziel_kenn = ""
+            regeln = (NORMAL.get(nerv) or NORMAL_ANTWORTEN.get(nerv, {})).get(nr, [])
             t = _einbau(absaetze[k], liste, regeln, steht)
             if nerv == "plexus_brachialis" and nr == 3 and not t.startswith("NB:"):
                 t = "NB: " + t
             absaetze[k] = t
+            if ziel_kenn:
+                absaetze.append(ziel_kenn)
+    for nr, liste in hinten.items():
+        absaetze[nr] = f"{absaetze[nr]} {' '.join(liste)}".strip()
     if nerv == "plexus_brachialis" and any(_TOS.match(t) for _n, _a, t in punkte):
         absaetze = [re.sub(r"\s*In Ruhe und bei Armabduktion [^\n]*?\(Thoracic outlet syndroms?\)\.", "", a) for a in absaetze]     # diktiert: kein „kein TOS“ daneben
     diag = {n for n, a, _t in punkte if a == "diagnose" and re.search(_DIAG_HW, _t, _K)}

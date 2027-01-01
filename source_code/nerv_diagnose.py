@@ -631,6 +631,8 @@ class _Abschnitt:
         w = _worte(s)
         if _NACH_OP.search(s) or w and any(w <= x for x in self.bleibt):
             return False
+        if ns.antworten() and na.fremder_nerv(s, self.nerv):   # Plexus neben dem N. ulnaris: eigener Punkt
+            return False
         if w and any(w <= _worte(x) for x in saetze):
             return bool(punkte or unsicher)
         if diagnosen(s).get(do) == "ja":

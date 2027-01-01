@@ -8423,6 +8423,23 @@
    }
   },
   {
+   "id": "nerven-antworten",
+   "titel": "Georgs Antworten zur Nervenkarte: Thenarast, Kennmuskeln, Scratch-Collapse-Test, N. interosseus anterior, Pronator quadratus und ein zweiter Nerv stehen nur da, wenn sie diktiert sind; Supinator und Brachioradialis beim Muskelabsatz (ausdrücklich beim Ramus profundus: dort); Femoralis mit diktiertem Querschnitt ohne Normwert; Ramus dorsalis ca. 7 bis 8 cm oberhalb des Os pisiforme; Vorlage N. saphenus; Nerven ohne Vorlage als freier Absatz.",
+   "quelle": "Georg Riegler 01.01.2027 09:29 – kaiscribe-nerven-antworten-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "def antworten(",
+     "SAPHENUS"
+    ],
+    "source_code/nerven_karte.py": [
+     "ANTWORTEN"
+    ]
+   }
+  },
+  {
    "id": "zd-einordnen",
    "titel": "Alle Untersuchungen: Geschrieben wird nur Befund und Inhalt. Angaben zur Untersuchung, abgebrochene Wörter und Sätze an KaiScribe stehen nie im Befund, sondern daneben mit Grund; echte Befundsätze („Ergänzend MRT empfohlen“) bleiben, im Zweifel bleibt der Satz.",
    "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",

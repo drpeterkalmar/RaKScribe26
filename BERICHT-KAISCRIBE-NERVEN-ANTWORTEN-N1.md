@@ -1,0 +1,42 @@
+# Nervenschall: Georgs Antworten zum Nervenblatt (kaiscribe-nerven-antworten-n1, 01.01.2027)
+
+Auftrag: Georg Riegler, 01.01.2027 09:29. Gilt nur in der Übung (rg). kp, Ordi-Fassung und Ordi-Tausch am 04.01.2027 unverändert.
+
+## Abschluss
+Deine Antworten zum Nervenblatt sind eingebaut und geprüft, in der Übung sind sie noch nicht. Das Einspielen ist als nächster Auftrag eingereiht.
+Neu: Thenarast, Scratch-Collapse-Test, N. interosseus anterior, Kennmuskeln und ein zweiter Nerv stehen nur da, wenn du sie diktierst. Supinator und Brachioradialis stehen bei den Muskeln, außer du sagst es beim R. profundus. Der R. dorsalis entspringt jetzt „ca. 7 bis 8 cm“ oberhalb des Os pisiforme.
+Im richtigen Absatz stehen 84 statt 83 von 100 Sätzen. Das Ziel von 95 ist nicht erreicht; Tibialis 68 (vorher 62), Leiste 60 (57), Radialis unverändert 67.
+Der N. saphenus hat eine Vorlage. Der Text ist ein Entwurf von mir und steht auf Seite 2 des Nervenblatts; nach dem Einspielen siehst du ihn in der Übung mit „N. saphenus rechts unauffällig“.
+Offen: Lies bitte den Saphenus-Text einmal. Und soll beim Tibialis in der Kniekehle der Normwert unter 24 mm² bleiben? Studien nennen Mittelwerte von 19 bis 25,9.
+
+## Was gilt
+Regeln je Nerv: `docs/nerven/nervenkarte_georg.pdf`, Seite 2. Schalter `nervensono.antworten()` (Übung mit Georgs Textquelle). `templates.json` ist nicht geändert, der neue Text entsteht hinter dem Schalter.
+- Zusätzlich behoben: Eine diktierte Leistenhernie stand neben „Inguinalregion keine Auffälligkeiten“ und fehlte im Ergebnis. Jetzt „Ansonsten …“ davor und Hernie im Ergebnis.
+- Georgs Antworten 4 bis 6 sind nicht sicher den Fragen zuzuordnen; darum gilt für alle drei: nur wenn diktiert.
+- Saphenus-Formulierungen aus wiederkehrenden Sätzen der Befunde und dem Stil der Vorlagen, ohne Zahlen und Namen.
+
+## Messung (dieselben 741 Sätze, dasselbe Prüfprogramm)
+| | Sätze | 3.35.133 | jetzt |
+|---|---|---|---|
+| **alle** | 741 | 82,5 % | **83,9 %** |
+| Medianus | 216 | 90,7 % | 90,7 % |
+| Ulnaris | 148 | 89,2 % | 89,2 % |
+| Tibialis | 73 | 61,6 % | 68,5 % |
+| Plexus brachialis | 65 | 83,1 % | 86,2 % |
+| Peroneus | 61 | 83,6 % | 85,2 % |
+| Cutaneus femoris lateralis | 51 | 94,1 % | 94,1 % |
+| Radialis | 45 | 66,7 % | 66,7 % |
+| Ischiadicus | 30 | 66,7 % | 73,3 % |
+| Iliohypogastricus/Ilioinguinalis | 30 | 56,7 % | 60,0 % |
+| Femoralis | 19 | 78,9 % | 78,9 % |
+
+- Die Gewinne kommen teils schon aus 3.35.134 bis 137 (davor gemessen: 83,0 %). Nichts wurde auf die Messsätze hin eingestellt; die Abweichungen wurden aber angesehen, die Zahl ist nicht ganz unabhängig.
+- 11 Sätze findet das Prüfprogramm nicht wieder. Einzeln angesehen: neun stehen anders formuliert da. „Unauffälliger Befund“ entfällt neben einem Befund. Eine Luxation ohne Seite bei beidseitiger Untersuchung steht nur im Hinweis neben dem Befund („Seite nicht genannt, bitte prüfen“), nicht im Text: Seite wird nicht geraten.
+- Der Rest sind vor allem: Radialis-Befund steht im alten Text in einem anderen Absatz als der genannte Nervenast; Leistenhernie und Lymphknoten im alten Text bei der seitlichen Bauchwand statt in der Leiste; Nebenbefunde am Fuß am Ende statt beim zuletzt genannten Ort (so vorgegeben).
+
+## Prüfung
+- Neues Dauer-Gate `tests/offline/test_nerven_antworten.py`: je Punkt erfundene Fälle mit Gegenprobe, dazu kp, rg ohne Übung und Ordi-Weg unverändert.
+- 1.689 von 1.689 Soll-Fällen, bestätigte Texte, Festschreibung, Widerspruchssperre grün. Soll-Texte angepasst: R. dorsalis, Kennmuskeln, Saphenus-Vorlage (Vermerk Georg 01.01.2027, von ihm nicht einzeln gesehen).
+- RH1 bis RH5 und RH7 bis RH9 gegen 3.35.137: einzige Änderung ist der Satz zum R. dorsalis (einmal). Der Thenarast bleibt dort, weil er diktiert ist.
+- Übrige Offline-Tests gelaufen; rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide schon vorher auf main rot. Nach der letzten kleinen Korrektur (Nebenbefund neben „Unauffälliger Befund am N. …“) liefen die Nerven-, Soll- und Regelprüfungen neu, nicht alle 179.
+- Nicht gelaufen am Hetzner: test_nur_befund_exe, test_uebung_paritaet, Browser, volle Freigabe (Folgeauftrag).

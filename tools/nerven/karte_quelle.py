@@ -101,6 +101,30 @@ KARTE = {
   st(2, "Seitliche Bauchmuskulatur", r"entlang\s+des\s+nervus\s+ilio|seitlich|ilio(?:hypo|ing)|genitofem", muskel=r"bauchmusk|obliqu|transversus", ohne_ort=r"neurom")],
 }
 
+
+def _anders(nerv, **je):
+    """Kopie der Stationen eines Nervs mit geänderten Feldern: s1={"ohne_ort": …}; „+feld“ hängt ein Muster an."""
+    aus = []
+    for s in KARTE[nerv]:
+        s = dict(s)
+        for feld, wert in je.get(f"s{s['nr']}", {}).items():
+            k = feld.lstrip("+")
+            s[k] = f"{s[k]}|{wert}" if feld[0] == "+" and s[k] else wert
+        aus.append(s)
+    return aus
+
+
+# Stand nach Georgs Antworten vom 01.01.2027 (kaiscribe-nerven-antworten-n1): gilt nur hinter nervensono.antworten() (Übung, rg). Hier stehen nur
+# geänderte Nerven; „saphenus“ hat eine eigene Vorlage (Entwurf), „frei“ ist der eine Absatz der Nerven ohne Vorlage.
+ANTWORTEN = {
+ "saphenus": [
+  st(1, "Adduktorenkanal (M. sartorius, M. vastus medialis)", r"addu[ck]tor|sartor|vastus|oberschenkel|femoral|hunter", ohne_ort=r"mm²|querschnitt|verdick|auftreib|faszikul", engstellen=[E("Adduktorenkanal", ["Hunter-Kanal"], "")]),
+  st(2, "R. infrapatellaris am medialen Knie", r"\bknie|patell|tibiakopf|\bpes\b|arthroskop", vorrang=r"infrapatell", ohne_ort=r"neurom|narb", aeste=["R. infrapatellaris"]),
+  st(3, "Unterschenkel entlang der V. saphena magna bis Innenknöchel", r"unterschenkel|saphena|malleol|knöchel|wade|fu(?:ß|ss)|endäst", hinweis="Hautnerv: kein Muskelabsatz. Kein Normwert."),
+ ],
+ "frei": [st(1, "freier Absatz mit dem Diktat", r".", ohne_ort=r".")],
+}
+
 # häufigste Nerven ohne eigene Vorlage: ein freier Befundabsatz, eigener Titel; Stationen nur zur Orientierung
 OHNE_VORLAGE = {
  "saphenus": {"stationen": ["Oberschenkel / Adduktorenkanal", "R. infrapatellaris am Knie", "Unterschenkel bis Innenknöchel"], "muskeln": [], "diagnose": ["Neurom oder Narbe, oft R. infrapatellaris nach Knie-OP"]},

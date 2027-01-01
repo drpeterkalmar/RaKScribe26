@@ -3213,6 +3213,10 @@
   ],
   "ordi": []
  },
+ "nerven_antworten": {
+  "_doc": "kaiscribe-nerven-antworten-n1 (Georg Riegler 01.01.2027 09:29, Antworten zum Nervenblatt): Thenarast mit dem diktierten Anteil (radial, median, ulnar), Supinator/Brachioradialis beim R. profundus nur, wenn so diktiert, Kennmuskeln des Plexus als letzter Absatz mit „Ansonsten die Kennmuskulatur …“, Scratch-Collapse-Test beim Oberarm und nie im Ergebnis, zweiter Nerv als letzter Satz, Ramus dorsalis ca. 7 bis 8 cm, Vorlage N. saphenus, freier Absatz für Nerven ohne Vorlage. In der Übung an, sobald eine Textquelle da ist (rg). „ordi“ = Kürzel in der EXE: leer = Nervenbefunde der Ordi wie bisher; erst auf Georgs Wort.",
+  "ordi": []
+ },
  "cursor_nachsatz": {
   "_doc": "kaiscribe-zusatzdiktat-n1 (Georg Riegler 31.12.2026 20:26 „Wenn ich was vom Karpalkanal sage gehört dass dort hin und alles andere vom text bleibt unberührt“): mit gesetztem Cursor nachdiktiert → genannter Ort bzw. genau die Cursorstelle, jeder andere Absatz bleibt Zeichen für Zeichen (source_code/nachsatz.py). uebung/ordi = Kürzel je Ort; Ordi erst mit Georgs Wort. Rückweg: Kürzel herausnehmen (dann zählt der Cursor nicht, wie bis 3.35.132).",
   "uebung": [

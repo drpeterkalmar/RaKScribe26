@@ -190,6 +190,8 @@ def _ellipsen(t, allein):
     """Eine Aussage mit angehängten Ellipsen → vollständige Aussagen. allein = der ganze Diktatsatz (dann bleibt „rechts geringgradig,
     links hochgradig eingeengt“ beim bisherigen Weg)."""
     t = t.strip(" ,;")
+    if ns.antworten() and _THENARAST.search(t) and not re.search(_NB + _VERB + _NA, t, _K):     # „Thenarast rechts radial, links ulnar“
+        t = re.sub(r"^(?:der\s+)?(?:(?:motorische\w*|thenare\w*)\s+)*(?:thenar\s?-?ast|ast\b)\s+(?=(?:rechts|links)" + _NA + ")", "Der motorische Thenarast entspringt ", t, flags=_K)
     # „Kopf SEITE1 P1 und SEITE2 P2 Rest“: „Der Thenarast entspringt rechts radial und links median aus dem N. medianus“
     m = re.match(r"^(?P<k>[^,;]*?" + _NB + _VERB + r"(?:\s+[^,;]*?)?)\s+(?P<s1>rechts|links)\s+(?P<p1>[^,;]+?)(?:\s*,\s*(?:und\s+)?|\s+und\s+|\s+sowie\s+)(?P<s2>rechts|links)\s+(?P<p2>[^,;]+)$", t, _K)
     if m and m.group("s1").lower() != m.group("s2").lower() and not re.match(_KEIN, m.group("p2"), _K):
@@ -280,6 +282,8 @@ def zerlegen(saetze, cas_nerv=""):
         n = _nerv_von(s, "")
         if not n and nerv == "" and re.search(r"karpal|carpal|thenar(?!.*hypo)", s, _K):
             n = "medianus"
+        if n in ("medianus", "ulnaris") and nerv and nerv != n and ns.antworten() and _nur_erwaehnt(s):
+            n = nerv
         n = n or nerv or cas_nerv
         if n and n != nerv or not laeufe:
             nerv = n or nerv
@@ -300,6 +304,18 @@ def zerlegen(saetze, cas_nerv=""):
     return aus, hinw
 
 
+def _mehrere_nerven(s):
+    """Zwei ausgeschriebene Nerven in einem Satz: nie nach Maß oder Seite zerteilen, sonst bekommt der erste Nerv die Zahl des zweiten."""
+    namen = {x.lower() for x in re.findall(_NB + r"(?:nervus|nerven|n\.)\s*(medianus|ulnaris|radialis|musculocutaneus|axillaris)" + _NA, s, _K)}
+    return len(namen) > 1
+
+
+def _nur_erwaehnt(s):
+    """N. medianus/ulnaris mitten im Befund eines anderen Nervs („Auftreibungen des N. medianus am Oberarm“): kein Wechsel. Wechsel nur mit
+    Überschrift („N. medianus rechts …“), Diagnose („Karpaltunnelsyndrom“) oder „Kompression des N. medianus …“."""
+    return not (_nur_kopf(s) or re.match(r"\s*(?:nervus|n\.)\s", s, _K) or ns._DIAGNOSE_NAME.search(s) or ns._BEFUND_DES_NERVS.match(s))
+
+
 def _starr(s):
     """Eingriff, „Zweitens …“, „ansonsten unauffällig“: gehen unverändert den bisherigen Weg."""
     return bool(ns._EINGRIFF.search(s) or ns._ORDINAL_ANFANG.match(s) or ns._REST.match(s.strip()) or ns.unbekannter_nerv(ns.kopf(s, 4))
@@ -317,6 +333,9 @@ def _ohne_starr(teile, nerv):
     beide = {"rechts", "links"} <= set(x for s in teile for x in _seiten(s))
     for roh in teile:
         s = glaetten(roh, nerv)
+        if ns.antworten() and _mehrere_nerven(s):
+            alle.append(s)                                     # „N. medianus rechts mit 24 mm² sowie N. ulnaris rechts mit 20 mm²“: jeder Nerv behält seine Zahl
+            continue
         st = [z for y in _stuecke(s, beide) for x in _vergleich_trennen(y) for z in _masse_trennen(x)]
         kopf = 1 if st and _nur_kopf(st[0]) else 0
         einzeln = [y for k, x in enumerate(st) for y in (_ellipsen(x, len(st) - kopf == 1 and k >= kopf) if k >= kopf else [x])]
@@ -330,7 +349,8 @@ def _ohne_starr(teile, nerv):
     zwei = genannt == {"rechts", "links"} or len(genannt) == 1 and any("beidseits" in x for x in sd_alle)
     if not zwei:
         return alle, []
-    if any(len(x) == 2 for x in einzel):                      # ein Satz nennt noch beide Seiten: bisheriger Weg
+    if any(len(x) == 2 for x in einzel) or ns.antworten() and any("lınks" in s.lower() for s in alle):   # ein Satz nennt noch beide Seiten (auch der
+        # verdeckte Vergleich „rechts mehr als links“, nervensono.planen): bisheriger Weg
         return alle, []
     # nur einteilen, wenn die bisherige Zuordnung nicht reicht: ein Kopf je Seite und nichts zerlegt → unverändert
     koepfe = [k for k, s in enumerate(alle) if _nur_kopf(s) and einzel[k]]
@@ -426,6 +446,12 @@ def art(s, nerv):
     return ""
 
 
+def fremder_nerv(s, nerv):
+    """„Der Plexus brachialis supraclaviculär verdickt.“ beim N. ulnaris → True."""
+    import nerven_ort as no   # noqa: PLC0415
+    return bool(no.fremder_nerv(s, nerv))
+
+
 def aufteilen(saetze, nerv):
     """→ (Sätze für den bisherigen Weg, [(Art, Satz)]). Dieselbe Aussage später nochmals diktiert ersetzt die frühere."""
     if not bt.an() or nerv not in ("medianus", "ulnaris"):
@@ -468,10 +494,12 @@ def befundtext(a, s, nerv):
     """Text der Aussage im Befund."""
     if a == "T":
         w = {"radial" if re.search(r"radial", s, _K) else "", "median" if re.search(r"media[nl](?!us)", s, _K) else ""} - {""}
-        rest = re.search(r"trans\w*|extra\w*|sub\w*|durch\s+das|ulnar|zentral|variante|doppelt|zwei|akzessor|supra\w*|unauffäll|regelrecht", s, _K)
+        ulnar = "ulnar" if ns.antworten() and re.search(r"ulnar(?!is)", s, _K) else ""          # Georg 01.01.2027: „radialen, medianen und ulnaren“
+        w |= {ulnar} - {""}
+        rest = re.search(r"trans\w*|extra\w*|sub\w*|durch\s+das|" + ("" if ulnar else "ulnar|") + r"zentral|variante|doppelt|zwei|akzessor|supra\w*|unauffäll|regelrecht", s, _K)
         if len(w) == 1 and not rest and not _VERNEINT.search(s):
             lig = "infraligamentär " if re.search(r"infraligament", s, _K) else ""
-            return f"Der motorische Thenarast entspringt {lig}vom {'radialen' if 'radial' in w else 'medianen'} Anteil des N. medianus."
+            return f"Der motorische Thenarast entspringt {lig}vom {ulnar or ('radial' if 'radial' in w else 'median')}en Anteil des N. medianus."
         return _punkt(_ohne_seite(s))
     if a in ("M", "F"):
         return _punkt(_ohne_seite(s))

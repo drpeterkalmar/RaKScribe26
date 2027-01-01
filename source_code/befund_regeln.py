@@ -1373,7 +1373,12 @@ def _uebungstexte_an():
 
 def saetze_mit_lage(text, ordinal=False):
     """→ _saetze_mit_lage (gemerkt; immer eine eigene Liste). In der Übung ist auch „Rudimentäre 12. Rippe“ ein Satz."""
-    return list(_saetze_mit_lage(text or "", ordinal, _uebungstexte_an()))
+    return list(_saetze_mit_lage(text or "", ordinal, _uebungstexte_an(), ordinal and "I" in (text or "") and _nerven_antworten_an()))
+
+
+def _nerven_antworten_an():
+    import nervensono as ns   # noqa: PLC0415
+    return ns.antworten()
 
 
 if _bt is not None:
@@ -1381,7 +1386,7 @@ if _bt is not None:
 
 
 @_functools.lru_cache(maxsize=8192)
-def _saetze_mit_lage(text, ordinal=False, rippe=False):
+def _saetze_mit_lage(text, ordinal=False, rippe=False, strahl=False):
     """Text → [(start, ende)] je Satz (nicht nach Abkürzungen wie „bzw.“, „a.-p.“, „z. B.“; Zeilen sind Grenzen).
     ordinal=True: „des 3. Fingers“ bleibt ein Satz (Zahl + Punkt nach Artikel/Präposition, danach ein Wort)."""
     out, start, i, n = [], 0, 0, len(text or "")
@@ -1403,6 +1408,9 @@ def _saetze_mit_lage(text, ordinal=False, rippe=False):
                         and re.match(r" [A-Za-zÄÖÜäöüß]", text[i + 1:i + 3]):
                     i += 1
                     continue
+            if strahl and ch == "." and re.search(r"(?<![A-Za-zÄÖÜäöü])[IVX]{1,4}$", text[start:i]) and re.match(r" (?:Inter(?:metat|metac|digit)|Strahl|Finger|Zehe|Mittelfu)", text[i + 1:i + 16]):
+                i += 1                          # kaiscribe-nerven-antworten-n1: „zum II./III. Intermetatarsalraum“
+                continue
             _dv = text[start:i].split()
             if ordinal and ch == "." and _dv and re.fullmatch(r"[IVX]{1,4}", _dv[-1].lstrip("(")) and (
                     re.match(r" [a-zäöü]", text[i + 1:i + 3])
@@ -2955,6 +2963,21 @@ _NERV_PATHO_DIKTAT = re.compile(_NERV_PATHO.pattern + r"|affektion|narbe|atroph|
 # 53b nur, wenn „unauffällig“ diktiert ist oder ein allgemeiner Normal-Punkt ersetzt wird (echte Ordi-Befunde: sonst stand
 # „Unauffälliger Befund am N. medianus“ vor „hochgradiger Stenose des N. medianus am Karpalkanal“)
 _NERV_UNAUF_DIKTAT = re.compile(r"un[\s-]?auff(?:ä|ae)llig|regelrecht|o\.\s?b\.|\bnormal", re.I)
+
+
+def _nerv_schon_krank(punkte):
+    """kaiscribe-nerven-antworten-n1 (nur Übung): steht schon ein krankhafter Nervenpunkt da, kommt kein „Unauffälliger Befund am N. …“ davor
+    („Verdickung im Sulcus … Der Plexus brachialis unauffällig.“)."""
+    import nervensono as ns   # noqa: PLC0415
+    return ns.antworten() and any(ns.krank(p) and not re.match(r"\s*(?:status post|zustand nach|z\.\s?n\.)", p, re.I) for p in punkte)
+
+
+def _nur_nerv(punkte):
+    """ohne Nebenbefunde an anderen Strukturen („Verdickung des Tractus iliotibialis“, „Leistenhernie“): daneben bleibt „Unauffälliger Befund am N. …“."""
+    import nerven_ort as no   # noqa: PLC0415
+    return [p for p in punkte if no._NERV_WORT.search(p) or not (no._STRUKTUR.search(p) or no._NEBEN.search(p))]
+
+
 _BS_GROSS = re.compile(r"Beckenschiefstand von (\d+) mm(?:,\s*(rechts|links) tiefer(?:stehend)?)?")
 _HIPPO_SATZ = re.compile(r"^(?:Geringer Beckenschiefstand|Beckenschiefstand von|Kein Beckenschiefstand|Beinlängendifferenz von|"
                          r"Keine Beinlängendifferenz)")
@@ -3158,13 +3181,17 @@ def _nerv_patho(x):
     return ns._uebung() and ns.patho(x)
 
 
+_NERV_ANSONSTEN = re.compile(r"Ansonsten (?:am Ober|am Unter|entlang de[rs] (?:Inguinal|Nervus)|stellt sich der N\.|ist der N\.|unauffälliger Verlauf des N\.|in der Loge)")     # „Auftreibung am Oberarm.“ ohne das Wort Nerv
+
+
 def _uebrigen_nur_nach_patho(L, templates):
     s = _saetze_von(L)
     aend = []
     for j in range(1, len(s)):
         m = UEBRIGEN_ANFANG.match(s[j])
-        if not m or any(_patho_satz(x) or _nerv_patho(x) for x in s[:j]):
-            continue
+        if not m or any(_patho_satz(x) or _nerv_patho(x) for x in s[:j]) or s[j].startswith("Ansonsten die Kennmuskulatur seitensymm") \
+                or _NERV_ANSONSTEN.match(s[j]) and _nerv_schon_krank(s[:j]):
+            continue                            # (Kennmuskulatur: nerven_ort setzt den Satz nur hinter einen Muskelbefund)
         rest = s[j][m.end():]
         if _WID_VERB.match(rest.split(" ", 1)[0].lower()):
             neu = _vorlage_zurueck(rest, templates)
@@ -3418,7 +3445,7 @@ def georg_2311(report, diktat="", templates=None):
                 allgemein = any(_punkt(p).rstrip(".").lower() in ("unauffälliger befund", "regelrechte darstellung")
                                 for p in punkte)
                 if not nerv_patho and not any(name in p.lower() and "unauffällig" in p.lower() for p in punkte) \
-                        and (allgemein or _NERV_UNAUF_DIKTAT.search(diktat or "")):
+                        and (allgemein or _NERV_UNAUF_DIKTAT.search(diktat or "")) and not (punkte and _nerv_schon_krank(_nur_nerv(punkte))):
                     sd = wid_seite(titel) or (diktierte_seite(dk) if diktierte_seite(dk) in ("rechts", "links") else "")
                     satz = NERV_UNAUFFAELLIG.format(name=name, seite=(" " + sd) if sd else "")
                     punkte = [p for p in punkte if _punkt(p).rstrip(".").lower() not in ("unauffälliger befund",
