@@ -1,13 +1,13 @@
 # Nervenschall: Georgs Antworten zum Nervenblatt (v3.35.138, kaiscribe-nerven-antworten-n1, 01.01.2027)
 
-Auftrag: Georg Riegler, 01.01.2027 09:29. Gilt nur in der Übung (rg). kp, Ordi-Fassung und Ordi-Tausch am 04.01.2027 unverändert.
+Auftrag: Georg Riegler, 01.01.2027 09:29. Gilt nur in der Übung (rg). **In der Übung seit 01.01.2027 13:06** (3.35.138), am Live-Stand belegt (Abschnitt „Beleg“). kp, Ordi-Fassung und Ordi-Tausch am 04.01.2027 unverändert.
 
 ## Abschluss
-Deine Antworten zum Nervenblatt sind eingebaut und geprüft, in der Übung sind sie noch nicht. Das Einspielen ist als nächster Auftrag eingereiht.
-Neu: Thenarast, Scratch-Collapse-Test, N. interosseus anterior, Kennmuskeln und ein zweiter Nerv stehen nur da, wenn du sie diktierst. Supinator und Brachioradialis stehen bei den Muskeln, außer du sagst es beim R. profundus. Der R. dorsalis entspringt jetzt „ca. 7 bis 8 cm“ oberhalb des Os pisiforme.
-Im richtigen Absatz stehen 84 statt 83 von 100 Sätzen. Das Ziel von 95 ist nicht erreicht; Tibialis 68 (vorher 62), Leiste 60 (57), Radialis unverändert 67.
-Der N. saphenus hat eine Vorlage. Der Text ist ein Entwurf von mir und steht auf Seite 2 des Nervenblatts; nach dem Einspielen siehst du ihn in der Übung mit „N. saphenus rechts unauffällig“.
-Offen: Lies bitte den Saphenus-Text einmal. Und soll beim Tibialis in der Kniekehle der Normwert unter 24 mm² bleiben? Studien nennen Mittelwerte von 19 bis 25,9.
+Deine Antworten zum Nervenblatt sind seit heute 13:06 in der Übung, geprüft auf PC und Handy.
+Thenarast, Scratch-Collapse-Test, N. interosseus anterior, Kennmuskeln und ein zweiter Nerv stehen nur noch da, wenn du sie diktierst.
+Im richtigen Absatz stehen jetzt 83,9 statt 82,5 von 100 Sätzen. Das Ziel von 95 ist nicht erreicht.
+Neu ist eine Vorlage für den N. saphenus, der Text ist ein Entwurf. Bitte in der Übung „N. saphenus rechts unauffällig“ diktieren und einmal lesen.
+Der Normwert beim Tibialis in der Kniekehle steht in der Übung noch da. Er fällt mit dem nächsten Einspielen weg, das schon eingereiht ist.
 
 ## Was gilt
 Regeln je Nerv: `docs/nerven/nervenkarte_georg.pdf`, Seite 2. Schalter `nervensono.antworten()` (Übung mit Georgs Textquelle). `templates.json` ist nicht geändert, der neue Text entsteht hinter dem Schalter.
@@ -39,4 +39,11 @@ Regeln je Nerv: `docs/nerven/nervenkarte_georg.pdf`, Seite 2. Schalter `nervenso
 - 1.689 von 1.689 Soll-Fällen, bestätigte Texte, Festschreibung, Widerspruchssperre grün. Soll-Texte angepasst: R. dorsalis, Kennmuskeln, Saphenus-Vorlage (Vermerk Georg 01.01.2027, von ihm nicht einzeln gesehen).
 - RH1 bis RH5 und RH7 bis RH9 gegen 3.35.137: einzige Änderung ist der Satz zum R. dorsalis (einmal). Der Thenarast bleibt dort, weil er diktiert ist.
 - Übrige Offline-Tests gelaufen; rot nur test_ibl_altfall und test_untersuchungen_ruecklauf, beide schon vorher auf main rot. Nach der letzten kleinen Korrektur (Nebenbefund neben „Unauffälliger Befund am N. …“) liefen die Nerven-, Soll- und Regelprüfungen neu, nicht alle 179.
-- Nicht gelaufen am Hetzner: test_nur_befund_exe, test_uebung_paritaet, Browser, volle Freigabe (Folgeauftrag).
+- Am Hetzner nicht gelaufen: test_nur_befund_exe, test_uebung_paritaet, Browser, volle Freigabe. Volle Freigabe samt Paritätstest und Browser lief danach am Mac, grün um 12:42.
+
+## Beleg am Live-Stand (kaiscribe-nerven-antworten-n1-beleg, 01.01.2027)
+- **Eingespielt** mit der gemeinsamen Freigabe 3.35.138 (`kaiscribe-mammo-herd-normalsatz-n1-einspielen`), keine zweite Freigabe. Georgs Eingaben dabei: 125 Prüfsummen, 0 abweichend.
+- **Mit der Live-Fassung am Übungsserver gerechnet** (nur lesen): alle 53 Prüfungen aus `test_nerven_antworten.py` grün, auch „kp unverändert“ und „Ordi-Weg unverändert“. RH1 bis RH5 und RH7 bis RH9 gleich dem erwarteten Text, 8 von 8.
+- **Browser am Mac, echte Übung als rg**, PC und Handy, 14 von 14 grün: „N. medianus rechts unauffällig.“ ohne Thenarast-Satz, „N. saphenus rechts unauffällig.“ mit der neuen Vorlage ohne Muskelsatz und ohne Normwert, Web gleich Programm. Text eingetippt, nicht gesprochen. Schreibzugriffe waren gesperrt, nichts abgegeben, keine KI-Kosten.
+- **Offen:** Georg liest den Saphenus-Text. Neue Normwerte (Tibialis Kniekehle ohne Normwert, 3.35.139) sind auf main, das Einspielen ist eingereiht (`kaiscribe-nerven-normwerte-n1-einspielen`).
+- Werkzeuge: `~/cj/work/kaiscribe-nerven-antworten-n1-beleg` (vm.sh, nabweb.py, bau.py).
