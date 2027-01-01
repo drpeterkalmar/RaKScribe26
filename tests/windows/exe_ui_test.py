@@ -1185,7 +1185,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
         (appdata / "RaKScribe").mkdir()
         (appdata / "RaKScribe" / "rakscribe-praxis-key.json").write_text(json.dumps(dummy_key()), encoding="utf-8")
     if mit_fall_o:      # Profil eines PCs, an dem zuletzt rg diktiert hat (alter Ordner, zieht beim Start mit um)
-        (appdata / "RaKScribe" / "einstellungen.json").write_text(json.dumps({"kp_letzter_benutzer": "rg"}), encoding="utf-8")
+        (appdata / "RaKScribe" / "einstellungen.json").write_text(json.dumps({"kp_letzter_benutzer": "rg", "cas_minimieren": False}), encoding="utf-8")
     state = work / "selftest.json"
     env = dict(os.environ, APPDATA=str(appdata), LOCALAPPDATA=str(work / "localappdata"), RAKSCRIBE_SELFTEST=str(state),
                RAKSCRIBE_SELFTEST_GEOMETRY="zoomed", RAKSCRIBE_SELFTEST_DEMO="1" if demo else "0",
