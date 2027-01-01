@@ -1,4 +1,4 @@
-# Nervenschall bei kp: Diagnose im Ergebnis, Satz im richtigen Absatz (kaiscribe-nerven-kp-ergebnis-n1, 01.01.2027)
+# Nervenschall bei kp: Diagnose im Ergebnis, Satz im richtigen Absatz (v3.35.140, kaiscribe-nerven-kp-ergebnis-n1, 01.01.2027)
 
 Auftrag: Georg Riegler, 01.01.2027 09:29, Kanban #1008. Gilt nur in der Übung für kp. rg, Ordi-Fassung, `templates.json` und Ordi-Tausch am 04.01.2027 unverändert.
 
