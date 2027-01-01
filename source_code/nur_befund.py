@@ -2718,7 +2718,7 @@ def fall_rendern(intern, ereignisse, templates, cas=None, ibl_saetze=(), basis="
     elif leistungen:   # n12 (RH73): gesprochener Titel „Hüftgelenk beidseits in 2 Ebenen.“ bei CAS „Becken“ → Hüft-Vorlage
         intern, vt = ng.vorlage_nach_titel(intern, ereignisse, templates, leistungen, ibl_saetze)
     # kaiscribe-rho-immer-automatisch-n1 (Georg 31.12.2026): Rho-Schlussbefund von selbst; KI und Regeln sehen ihn nie
-    intern, ereignisse, r_lauf = ra.vorbereiten(intern, ereignisse, bool((basis or "").strip()), senf, cas)
+    intern, ereignisse, r_lauf = ra.vorbereiten(intern, ereignisse, bool(hand or (basis or "").strip()), senf, cas)
     b_lauf = None
     if birads_auswahl_an(kuerzel) and ba.ist_brust(intern, leistungen):     # birads-auswahl-n2: „Herdlesion“ → „Herdläsion“, nur Brust
         ereignisse = ba.hoerfehler(ereignisse)
