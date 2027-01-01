@@ -1420,6 +1420,7 @@ class RaKScribeApp(ctk.CTk):
         self.stream_transcript = ""  # Live-Anzeige: finale Streaming-Abschnitte (Gutachten P2-5: nie in final_transcript)
         self.stream_interim = ""     # Live-Anzeige: letzter Zwischenstand
         self._aufnahme = None        # aufnahme.Aufnahme der laufenden/letzten Aufnahme
+        self._abgebrochen_text = None   # (Diktat, Befund) des zuletzt abgebrochenen Nur-Befund-Falls
         self._einfuegen_ziel = None  # v3.5: (start, ende) im Befund, wenn an der Cursor-Stelle diktiert wird
         # 3.19.16 Befundfeld: was das laufende Diktat mit dem Feld macht (befundfeld.modus), erster und letzter
         # KaiScribe-Stand des Falls (Reset / Restructure-Diff), ein Schritt zurück (Strg+Z im Befundfeld)
@@ -3619,10 +3620,11 @@ class RaKScribeApp(ctk.CTk):
             return False
         return self._erg_eol_aktion() in (_bf.EOL_EINFUEGEN, _bf.EOL_WARTEN)
 
-    def _ergaenzung_offen_fragen(self, was):
+    def _ergaenzung_offen_fragen(self, was, offen=False):
         """Fenster zu / CAS abbrechen bei offener Ergänzung: nicht still verlieren (Peter 26.11., Fall 20261126060).
-        True = Vorgang abbrechen (Ergänzung wird eingefügt), False = weitermachen."""
-        if not self._ergaenzung_offen() or wav_modus() or os.environ.get("RAKSCRIBE_SELFTEST"):
+        True = Vorgang abbrechen (Ergänzung wird eingefügt), False = weitermachen. offen = der Aufrufer weiß schon, dass
+        Diktiertes offen ist (Nur Befund, _nb_diktat_offen)."""
+        if not (offen or self._ergaenzung_offen()) or wav_modus() or os.environ.get("RAKSCRIBE_SELFTEST"):
             return False
         log(f"[EINFÜGEN] {was} bei offener Ergänzung – Rückfrage.")
         if messagebox.askyesno(was, "Das eben Diktierte steht noch nicht im Befund.\n\n"
@@ -4826,7 +4828,8 @@ class RaKScribeApp(ctk.CTk):
         if getattr(self, "_nb", None) is None and getattr(self._cas, "bestand", None) is not None:
             # kaiscribe-nachdiktat-vidierliste-n1: Leistung ohne Vorlage – der bestehende Befund wird trotzdem gezeigt
             self._nb_geruest(self._cas, _types.SimpleNamespace(intern="", ibl=None, text="", hinweise=[]))
-        if getattr(self, "_nb", None) is None and liste and not (st is not None and st.alle_befundet):
+        if getattr(self, "_nb", None) is None and liste and not (st is not None and st.alle_befundet) \
+                and not self._cas_hat_inhalt():      # abbrechen-pause-n1: steht schon Text da, nie still leeren → alte Ansicht
             # kaiscribe-ordi-gleichstand-n1: keine Vorlage (24/30, DEXA …) → wie in der Übung leeres Feld, das Diktat steht als Text da
             self._nb_geruest(self._cas, _types.SimpleNamespace(intern="", ibl=None, text="", hinweise=[]), leer=True)
         if getattr(self, "_nb", None) is None:  # kaiscribe-nur-befund-exe-n1: kein Gerüst (Mammo/DEXA/…) → alte Ansicht
@@ -7217,7 +7220,7 @@ class RaKScribeApp(ctk.CTk):
         if e == "ersetzen":
             k.antworten(self._cas, "ersetzt", grund=f"neuer Auftrag {a.nr}")
         laeuft = self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING)
-        if self._gesendet and not laeuft:
+        if (self._nb_abgebrochen_steht() or self._gesendet) and not laeuft:
             self._felder_leeren()  # schon eingefügter Befund gehört zum vorigen Patienten → frisch beginnen
         inhalt = laeuft or self._cas_hat_inhalt()
         if not inhalt:
@@ -8578,7 +8581,10 @@ class RaKScribeApp(ctk.CTk):
         """Knopf „Abbrechen“ im Band: Auftrag zurückgeben — die Brücke startet das normale Diktatprogramm."""
         if getattr(self, "_cas", None) is None:
             return
-        if self._ergaenzung_offen_fragen("CAS-Diktat abbrechen"):   # ergaenzung-ohne-ins-n1
+        nb = bool(getattr(self, "_nb_fall_an", False)) and not getattr(self, "_kompakt", False)
+        if self._ergaenzung_offen_fragen("CAS-Diktat abbrechen", nb and self._nb_diktat_offen()):   # ergaenzung-ohne-ins-n1
+            return
+        if self._cas is None:            # während der Rückfrage von der Brücke beendet
             return
         nr = self._cas.nr
         try:
@@ -8586,7 +8592,44 @@ class RaKScribeApp(ctk.CTk):
         except OSError:
             log_exception("[CAS] Abbruch nicht gemeldet")
         self._cas_beenden()
+        if nb:
+            self._nb_abgebrochen()
         self._kurzhinweis(f"CAS-Diktat {nr} abgebrochen – CAS startet das normale Diktat", 8000)
+
+    # ── kaiscribe-abbrechen-pause-n1: „Abbrechen“ ließ in Nur Befund die Aufnahme (meist pausiert) offen – der nächste Fall
+    # galt als „Diktat läuft“: kein Gerüst, alter Text, und die alte Aufnahme wäre dem neuen Patienten zugeordnet worden.
+    def _nb_diktat_offen(self):
+        """Nur Befund: Diktiertes, das noch nicht im Befund steht (Pause mit allem eingearbeitet = nichts offen)."""
+        z = self._job.zustand
+        if z in (_js.RECORDING, _js.PROCESSING) or getattr(self, "_erg_offen", 0):
+            return True
+        return z == _js.PAUSED and not getattr(self, "_nb_lauf", False)   # Aufnahme vor dem Gerüst: wird erst mit INS Text
+
+    def _nb_abgebrochen(self):
+        """Nach „Abbrechen“ in Nur Befund (Lauf-Datei ist geschrieben): Aufnahme zu, späte Ergebnisse verworfen. Der Text bleibt
+        zum Nachlesen stehen, bis der nächste Fall kommt (_nb_abgebrochen_steht)."""
+        if self._job.zustand in (_js.RECORDING, _js.PAUSED, _js.PROCESSING):
+            self._job.ereignis("reset")
+            self.is_recording = False
+            self._aufnahme_stoppen()
+            log("[CAS] Abbrechen: laufende Aufnahme beendet, gehört nicht zum nächsten Fall")
+            self.final_transcript = self.stream_transcript = self.stream_interim = ""
+            self._einfuegen_ziel = self._einbau = None
+            self._erg_zuruecksetzen()
+            self._sm_sitzung_leeren()
+            self.update_status("READY", "ready")
+            self.record_btn.configure(state="normal", text=" Aufnahme Starten (F10) ", fg_color=ACCENT_PURPLE)
+            self.level_indicator.configure(width=0)
+        self._aufnahme = None
+        self._abgebrochen_text = self._beide_felder()
+
+    def _beide_felder(self):
+        return self.transcript_text.get("1.0", "end-1c"), self.result_text.get("1.0", "end-1c")
+
+    def _nb_abgebrochen_steht(self):
+        """Steht noch unverändert der Text des abgebrochenen Falls da? (einmal gefragt, beim nächsten Auftrag)"""
+        alt, self._abgebrochen_text = getattr(self, "_abgebrochen_text", None), None
+        return alt is not None and any(t.strip() for t in alt) and alt == self._beide_felder()
 
     def _cas_pcm(self):
         teile = []

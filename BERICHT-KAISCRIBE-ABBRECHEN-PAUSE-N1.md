@@ -1,0 +1,32 @@
+# Abbrechen bei pausierter Aufnahme (kaiscribe-abbrechen-pause-n1)
+
+Ziel: Nach „Abbrechen“ im CAS-Band bei pausierter Aufnahme (Nur Befund, rg) öffnet der nächste Fall normal mit Gerüst; nichts von der abgebrochenen Aufnahme geht in den nächsten Fall.
+
+## Was war
+Nachgestellt (Offline-Test gegen den alten Stand: 19 Prüfungen rot, alle im neuen Teil 14):
+- „Abbrechen“ gab den Auftrag zurück, ließ die Aufnahme aber offen. Der nächste Fall galt als „Diktat läuft“: kein Gerüst, der alte Text blieb stehen.
+- Die alte Aufnahme **wurde dem nächsten Fall zugerechnet**.
+- Im laufenden Betrieb wurde in Nur Befund auch nie nach offenem Diktat gefragt: die Rückfrage hing an einer Anzeige, die es dort nicht gibt.
+- Zweiter Fehler, erst seit 3.35.141: Stand beim Eintreffen der Leistungen schon Text im Feld, öffnete sich ein leeres Blatt und der Text war weg. (Laut kaiscribe-ordi-gleichstand-n1-einspielen vermutlich auch die Ursache der roten BI-RADS-Prüfung im Windows-Test.)
+
+## Was jetzt gilt (rg, Nur Befund)
+- „Abbrechen“ beendet die Aufnahme, spätere Ergebnisse werden verworfen. Der Text bleibt zum Nachlesen stehen, bis der nächste Fall kommt; der beginnt frisch mit Gerüst.
+- Ist Diktiertes noch nicht im Befund (Aufnahme läuft, Erkennung läuft), kommt vorher die bekannte Rückfrage. Ja = Fall bleibt offen.
+- Wird der Text nach dem Abbrechen von Hand geändert, wird er nie still gelöscht (alte Ansicht, Text bleibt).
+- Leeres Blatt nur noch bei leerem Feld.
+- kp: unverändert (eigene Prüfung im Test).
+
+## Prüfungen
+- `test_nur_befund_exe_ui.py` mit neuem Teil 14: grün. 84 weitere Offline-Tests zur EXE: 82 grün; `test_ibl_altfall.py` rot, ohne die Änderung genauso; `test_uebung_paritaet.py` am Hetzner wegen Zeitgrenze nicht zu Ende, läuft in der CI bzw. Freigabe.
+- Windows-UI-Test: neue Fälle nb10/nb11 „Abbrechen in der Pause → nächster Fall mit Gerüst“.
+
+## Bewusst nicht geändert
+- Zieht die Brücke den Auftrag selbst zurück („Text bleibt stehen“), bleibt eine pausierte Aufnahme offen.
+- rg in der alten Ansicht (Notausgang) und kp verhalten sich beim Abbrechen wie bisher.
+- Fenster schließen während einer Aufnahme in Nur Befund fragt nicht nach.
+
+## Abschluss
+Was war: Nach „Abbrechen“ in der Pause blieb die alte Aufnahme offen, der nächste Fall kam ohne Normalbefund, und die alte Aufnahme hing am neuen Patienten.
+Jetzt: „Abbrechen“ beendet die Aufnahme, der nächste Fall beginnt frisch mit Normalbefund. Ist Diktiertes noch nicht im Befund, fragt KaiScribe vorher nach.
+Dazu behoben: Steht beim Öffnen eines Falls schon Text im Feld, wird er nicht mehr gelöscht.
+Ab wann: Zuerst in der Übung. In die Ordi mit dem Tausch am 04.01. abends, wenn bis 15:00 alle Prüfungen grün sind, sonst am 05. oder 06.01.

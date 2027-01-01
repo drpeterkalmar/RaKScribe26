@@ -14,6 +14,7 @@ Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich b
 12  Ganzes Diktat in der Ordi (kaiscribe-ganzes-diktat-ordi-n1): Befund sofort, KI ordnet nach, EOL höchstens bis zur Frist,
     zweites EOL sofort, Handänderung bleibt, KI-Ausfall. Teile 1–11 laufen mit der Rückweg-Datei {"rg": "aus"}.
  9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
+14  Abbrechen mit offener/pausierter Aufnahme → nächster Fall mit Gerüst, nichts vom alten (kaiscribe-abbrechen-pause-n1)
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
 import json
 import os
@@ -933,6 +934,128 @@ app.cas_abbrechen()
 S.pump(app, lambda: False, 0.2)
 os.remove(FUNK)
 mod.KI_GEN = alt_gen
+
+# ───── 14. Abbrechen mit offener Aufnahme (kaiscribe-abbrechen-pause-n1): nächster Fall mit Gerüst, nichts vom alten Fall ─────
+FRAGEN, ANTWORT = [], [False]
+mod.messagebox.askyesno = lambda *a, **k: (FRAGEN.append(a[0]), ANTWORT[0])[1]
+DIKTAT[0] = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
+GERUEST = t1                              # Gerüst des Knie-Falls aus Teil 1
+
+
+def naechster(nr, aid, name):
+    """Nächster Fall: Gerüst wie bei einem frischen Start, keine alte Aufnahme, kein alter Text, Aufnahme startbar."""
+    oeffnen(app, nr, aid, KNIE)
+    check(f"14 {name}: nächster Fall mit Gerüst, Nur Befund, ohne alten Text", app._nb_aktiv() and app.result_text.text == GERUEST
+          and not app.transcript_text.text.strip() and app._job.zustand == "READY", (app._job.zustand, app.result_text.text))
+    check(f"14 {name}: alte Aufnahme gehört nicht zum nächsten Fall", app._cas_aufnahmen == [] and app._aufnahme is None,
+          app._cas_aufnahmen)
+
+
+def abbruchfall(i):
+    global app
+    FRAGEN.clear()
+    ANTWORT[0] = False
+    fertige_ki()
+    app = neue_app()
+    oeffnen(app, f"2027010120{i}", f"a{i}", KNIE)
+    app.toggle_recording()
+    aufnehmen(app)
+
+
+# a) Pause, alles eingearbeitet → keine Frage
+abbruchfall(1)
+pause(app)
+alt_a = app._aufnahme
+app.cas_abbrechen()
+S.pump(app, lambda: bool(_laeufe("20270101201")), 3)
+check("14 Pause: keine Rückfrage, Brücke „abgebrochen“, Aufnahme zu", not FRAGEN and antwort("a1").get("status") == "abgebrochen"
+      and app._job.zustand == "READY" and not app.is_recording and alt_a is not None, (FRAGEN, antwort("a1"), app._job.zustand))
+check("14 Pause: Befund bleibt zum Nachlesen stehen, Diktat in der Lauf-Datei", SATZ in app.result_text.text
+      and len(_laeufe("20270101201")) == 1, _laeufe("20270101201"))
+naechster("20270101211", "a1b", "Pause")
+app.toggle_recording()
+aufnehmen(app)
+app.toggle_recording()
+bis_ruhe(app)
+check("14 Pause: im nächsten Fall wird normal diktiert", SATZ in erg(app.result_text.text) and app._job.zustand == "READY", app.result_text.text)
+app.befund_fertig()
+S.pump(app, lambda: antwort("a1b").get("status") == "fertig", 4)
+check("14 Pause: … und mit EOL gesendet", antwort("a1b").get("status") == "fertig", antwort("a1b"))
+
+# b) Aufnahme läuft → Frage; Ja = erst einarbeiten, der Fall bleibt offen; danach ohne Frage
+abbruchfall(2)
+ANTWORT[0] = True
+app.cas_abbrechen()
+check("14 Aufnahme: Rückfrage, Ja → Fall bleibt offen", len(FRAGEN) == 1 and app._cas is not None, FRAGEN)
+bis_ruhe(app)
+check("14 Aufnahme: Ja → Diktat steht im Befund", SATZ in erg(app.result_text.text) and app._job.zustand == "READY", app.result_text.text)
+app.cas_abbrechen()
+check("14 Ruhe: keine zweite Frage", len(FRAGEN) == 1 and app._cas is None, FRAGEN)
+naechster("20270101212", "a2b", "Ruhe")
+
+# c) Aufnahme läuft, Nein = verwerfen
+abbruchfall(3)
+app.cas_abbrechen()
+check("14 Aufnahme: Nein → abgebrochen, Aufnahme zu", len(FRAGEN) == 1 and app._cas is None and app._job.zustand == "READY", FRAGEN)
+naechster("20270101213", "a3b", "Aufnahme")
+
+# d) Abschnitt wird noch erkannt: das späte Ergebnis darf nicht in den nächsten Fall
+abbruchfall(4)
+los = threading.Event()
+chirp = mod._chirp3_worker
+mod._chirp3_worker = lambda *a: (los.wait(10), DIKTAT[0])[1]
+app.sm_record()
+S.pump(app, lambda: False, 0.2)
+app.cas_abbrechen()
+check("14 Erkennung läuft: Rückfrage", len(FRAGEN) == 1 and app._cas is None, FRAGEN)
+naechster("20270101214", "a4b", "Erkennung läuft")
+los.set()
+S.pump(app, lambda: False, 0.8)
+check("14 Erkennung läuft: spätes Ergebnis verworfen", app.result_text.text == GERUEST and not app._nb_diktat
+      and not getattr(app, "_erg_offen", 0), app.result_text.text)
+mod._chirp3_worker = chirp
+
+# e) Stopp gedrückt, Verarbeitung läuft
+abbruchfall(5)
+los.clear()
+mod._chirp3_worker = lambda *a: (los.wait(10), DIKTAT[0])[1]
+app.toggle_recording()
+check("14 Verarbeitung: Ausgangslage", app._job.zustand == "PROCESSING", app._job.zustand)
+app.cas_abbrechen()
+naechster("20270101215", "a5b", "Verarbeitung")
+los.set()
+S.pump(app, lambda: False, 0.8)
+check("14 Verarbeitung: spätes Ergebnis verworfen", app.result_text.text == GERUEST and app._job.zustand == "READY", app.result_text.text)
+mod._chirp3_worker = chirp
+
+# f) nach dem Abbrechen neu Geschriebenes gehört dem Benutzer: bleibt wie bisher stehen
+abbruchfall(6)
+pause(app)
+app.cas_abbrechen()
+app.result_text.text += " Von Hand."
+oeffnen(app, "20270101216", "a6b", KNIE)
+check("14 danach geändert: Text bleibt stehen (wie bisher), alte Aufnahme nicht dabei", "Von Hand." in app.result_text.text
+      and app._cas_aufnahmen == [], (app._cas_aufnahmen, app._job.zustand, app.result_text.text))
+
+# f2) Diktat vor den Leistungen (ohne Auftrag begonnen): kommt der Auftrag dazu, bleibt das Diktat stehen (war in 3.35.141 weg)
+fertige_ki()
+app = neue_app()
+app.result_text.text = "Schon diktierter Satz."
+oeffnen(app, "20270101217", "a8", KNIE)
+check("14 schon Text da: neuer Auftrag leert ihn nie still", "Schon diktierter Satz." in app.result_text.text, app.result_text.text)
+
+# g) kp: unverändert – Abbrechen fasst Aufnahme und Felder nicht an
+app = neue_app()
+oeffnen(app, "20270101207", "a7", KNIE, benutzer="kp")
+app.toggle_recording()
+aufnehmen(app)
+app.sm_record()
+S.pump(app, lambda: False, 0.2)
+app.cas_abbrechen()
+check("14 kp: unverändert (Aufnahme bleibt pausiert, kein Merker)", app._job.zustand == "PAUSED" and app._aufnahme is not None
+      and getattr(app, "_abgebrochen_text", None) is None, app._job.zustand)
+app.reset_dictation()
+S.pump(app, lambda: False, 0.2)
 
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",

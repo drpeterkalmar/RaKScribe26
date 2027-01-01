@@ -739,7 +739,7 @@ def fall_n(state, work, hwnd=None):
     bild("N_spickzettel.png")
     n["spick_dialog"] = dialog_schliessen("Nur Befund – Sprachbefehle")
     wait_json(state, "nb_spickzettel#1", 30)
-    ph("cas_eol#nb7", 1.0)                          # Pause offen: „Fertig“ schließt die Aufnahme (Abbrechen ließe sie stehen)
+    ph("cas_eol#nb7", 1.0)                          # Pause offen: „Fertig“ schließt die Aufnahme (Abbrechen: nb10)
     ph("cas_status#nb7d", 3.0)
     auftrag("20270101108", "nb8", [L_WS_N])
     n["u_klass"] = ph("nb_tippen#" + WS_DIKTAT_N, 1.0)
@@ -754,6 +754,24 @@ def fall_n(state, work, hwnd=None):
     bild("N_birads_aus.png")
     ph("nb_birads#an")
     ph("cas_abbrechen#nb9")
+    # kaiscribe-abbrechen-pause-n1: Abbrechen in der Pause → Aufnahme zu, nächster Fall mit Gerüst, nichts vom alten Fall
+    auftrag("20270101110", "nb10", [L_KNIE_N])
+    n["ab_geruest"] = ph("cas_status#nb10", 1.0)
+    ph("chirp#" + TESTDIKTAT_N)
+    ph("sm_RECORD#nb10a")
+    ph("sm_RECORD#nb10b", 2.0)                      # Pause → eingearbeitet
+    n["ab_pause"] = ph("cas_status#nb10c", 2.0)
+    n["ab_nach"] = ph("cas_abbrechen#nb10")
+    n["ab_antwort"] = antwort("nb10")
+    bild("N_abgebrochen.png")
+    auftrag("20270101111", "nb11", [L_KNIE_N])
+    n["ab_naechster"] = ph("cas_status#nb11", 1.0)
+    bild("N_nach_abbrechen.png")
+    ph("chirp#Kein Gelenkerguss.")
+    ph("sm_RECORD#nb11a")
+    ph("sm_RECORD#nb11b", 2.0)
+    n["ab_weiter"] = ph("cas_status#nb11c", 2.0)
+    ph("cas_abbrechen#nb11")
     return n
 
 
@@ -1763,6 +1781,13 @@ cn("Vorschlagszeile der Klassifikation; Klick übernimmt ins Ergebnis", un("u_kl
 cn("BI-RADS-Auswahl: Merkmal antippen → im Befund, kein Wert vorgeschlagen; Knopf aus → Auswahl weg", un("u_birads", "[wolkig]")
    and gn("u_birads", "birads_knopf") is True and "wolkig" in tn("u_birads_klick") and not re.search(r"BI-RADS\D{0,3}\d", tn("u_birads_klick"))
    and not un("u_birads_aus", "[wolkig]") and tn("u_birads_aus") == tn("u_birads_klick"), f"{gn('u_birads', 'unten')} / {tn('u_birads_klick')[-400:]}")
+
+cn("Abbrechen in der Pause: Brücke „abgebrochen“, Aufnahme zu", SATZ_N_ERG in tn("ab_pause") and (NN.get("ab_antwort") or {}).get("status")
+   == "abgebrochen" and "Pause" not in str(gn("ab_nach", "status")), f"{NN.get('ab_antwort')} / {gn('ab_pause', 'status')} / {gn('ab_nach', 'status')}")
+cn("… nächster Fall öffnet mit Gerüst, nichts vom abgebrochenen Fall", gn("ab_naechster", "aktiv") is True and len(tn("ab_geruest")) > 200
+   and tn("ab_naechster") == tn("ab_geruest") and gn("ab_naechster", "ereignisse") == 0, tn("ab_naechster"))
+cn("… und wird normal diktiert", "Gelenkerguss" in tn("ab_weiter") and gn("ab_weiter", "ereignisse") == 1 and SATZ_N_ERG not in tn("ab_weiter"),
+   tn("ab_weiter"))
 
 
 # H (v3.13.0): Selbsttest endet von selbst (RAKSCRIBE_SELFTEST_ENDE) — für den Ordi-Probelauf am Büro-PC
