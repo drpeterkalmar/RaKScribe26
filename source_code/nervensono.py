@@ -652,6 +652,9 @@ def _ansonsten_oberarm(body, nerv_id, saetze):
 _CSA_NORM = [("medianus", r"karpal|carpal|\b[kc]ts\b", "< 12 mm²"), ("ulnaris", r"sulcus|kubital|cubital|\bsus\b", "< 8 bis 9 mm²"),
              ("ulnaris", r"guyon", "< 6 mm²"), ("radialis", r"sulcus|oberarm", "< 6 mm²"),
              ("peroneus", r"fibula", "< 13 mm²"), ("tibialis", r"tarsal", "< 14 mm²"), ("tibialis", r"poplitea|kniekehle", "< 24 mm²")]
+# Georg 01.01.2027 (kaiscribe-nerven-normwerte-n1), nur hinter antworten(): Ulnaris im Sulcus und Tibialis am Tarsaltunnel neu, Kniekehle ohne Normwert
+_CSA_NORM_NEU = {("ulnaris", "< 8 bis 9 mm²"): "< 10 mm²", ("tibialis", "< 14 mm²"): "< 16 mm²", ("tibialis", "< 24 mm²"): None}
+TARSAL_NORM = 16
 _CSA_WERT = re.compile(r"(?:Querschnittsfläche|Querschnitt|CSA)[^.;\n]*?\d+(?:,\d+)?\s*mm²", re.I)
 
 
@@ -661,9 +664,23 @@ def _csa_normwert(body, nerv_id, saetze):
         if m is None or s not in body or re.search(r"norm", s, re.I):
             continue
         ort = [n for i, rx, n in _CSA_NORM if i == nerv_id and re.search(rx, s, re.I)]
-        if len(ort) == 1:
+        if antworten():
+            ort = [_CSA_NORM_NEU.get((nerv_id, n), n) for n in ort]
+        if len(ort) == 1 and ort[0]:
             body = body.replace(s, s[:m.end()] + f" (Normwert {ort[0]})" + s[m.end():], 1)
     return body
+
+
+def tarsal_ueber_norm(s):
+    """Diktiertes Maß am Tarsaltunnel ab dem Normwert (auch ohne „verdickt“): der Normalsatz „regelrecht“ passt nicht mehr daneben.
+    Ein mitdiktierter Normwert geht vor."""
+    if not antworten() or not re.search(r"tarsal", s, re.I):
+        return False
+    zahl = r"(\d+(?:,\d+)?)"
+    eigen = re.search(r"norm(?:al)?(?:wert)?\w*\s*(?:[:=]|bis|unter|kleiner(?:\s+als)?|von)?\s*<?\s*" + zahl, s, re.I)
+    grenze = float(eigen.group(1).replace(",", ".")) if eigen else TARSAL_NORM
+    rest = s[:eigen.start()] + s[eigen.end():] if eigen else s
+    return any(float(x.replace(",", ".")) >= grenze for x in re.findall(r"(?<![\d,])" + zahl + r"\s*mm²", rest))
 
 
 def _satz_zerlegen(text):

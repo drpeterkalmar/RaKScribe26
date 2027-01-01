@@ -507,7 +507,7 @@
       }
      ],
      "muskeln": [],
-     "normwert": "< 8 bis 9 mm²",
+     "normwert": "< 10 mm²",
      "diagnose": [],
      "hinweis": "Luxation = Schnappen: im Befund und als eigener Ergebnispunkt; der Normalsatz zum Schnappen fällt weg.",
      "haeufige_saetze": [
@@ -1583,7 +1583,7 @@
      ],
      "engstellen": [],
      "muskeln": [],
-     "normwert": "< 24 mm²",
+     "normwert": "",
      "diagnose": [],
      "hinweis": "",
      "haeufige_saetze": [],
@@ -1636,7 +1636,7 @@
       }
      ],
      "muskeln": [],
-     "normwert": "< 14 mm²",
+     "normwert": "< 16 mm²",
      "diagnose": [],
      "hinweis": "",
      "haeufige_saetze": [],

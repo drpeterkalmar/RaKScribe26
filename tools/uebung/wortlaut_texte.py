@@ -210,13 +210,22 @@ def _untersuchungen(g):
     return list(aus.values())
 
 
+_NORMWERT_NEU = (re.compile(r"(Sulcus nervi ulnaris.*?Normwert )<\s?8 bis 9 mm²"), r"\1<10 mm²")
+
+
+def _anzeige(saetze):
+    """Normwert am Sulcus nervi ulnaris seit 01.01.2027 „< 10 mm²“ (Georg): nur die Anzeige. Gespeicherter Stand und befund_quelle bleiben, weil
+    der Auszug auf X: auch in die Ordi geht; im Befund der Übung setzt nervensono den Wert."""
+    return [_NORMWERT_NEU[0].sub(_NORMWERT_NEU[1], x) for x in saetze]
+
+
 def text(d, key, wort=False, kurz=False):
     """Gültiger Stand für „Alle Befunde“ → {q, b, e, n: [[Satz, weg, neu]], nn je Untersuchung, stufen, …} (None = Einzelwort)."""
     if daten()["zeilen"].get(key) is None or wort:
         return None
     g = gruppe(d, key)
     s = stand_von(d, g)
-    aus = {"q": s["q"], "b": s["b"], "e": ergebnis_von(d, g, key, s), "n": [], "bestaetigt": s["bestaetigt"], "zurueck": False, **({"kl": 1} if s.get("kl") else {})}
+    aus = {"q": s["q"], "b": _anzeige(s["b"]), "e": ergebnis_von(d, g, key, s), "n": [], "bestaetigt": s["bestaetigt"], "zurueck": False, **({"kl": 1} if s.get("kl") else {})}
     if kurz:
         return aus
     tt, zz = d.get("texte") or {}, _CACHE["zeilen"]
@@ -243,11 +252,12 @@ _HERKUNFT = {"georg": "von dir bestätigt", "lehrbuch": "Lehrbuch", "bibliothek"
 
 def _varianten(g, jetzt):
     """Andere Beschreibungen derselben Diagnose → [[Diagnose, Herkunft, [Sätze]]]."""
-    aus, da = [], {" ".join(jetzt)}
+    aus, da = [], {" ".join(_anzeige(jetzt))}
     for k in g["keys"]:
         z, st = _CACHE["zeilen"][k], daten()["zeilen"][k]
         alt = z.get("beschreibung") or ""
         for q, b in ((st["q"], [] if st.get("kl") else st["b"]), ("bisher", _saetze(alt) if alt and not re.search(r"[⟨⟦„\[]|(?<!\w)(?:nach|ersetzt)\s[^.]*:", alt) else [])):
+            b = _anzeige(b)
             t = " ".join(b)
             if b and t not in da:
                 da.add(t)
@@ -516,7 +526,7 @@ def vorschau(d, key, grad, seite):
             x["grade"] = []
         return bt._fuellen(re.sub(r"\s*\((?:Arthrose )?(?:Grad )?<K&L>[^)]*\)", "", t), x, "", befund) or t  # noqa: SLF001
     eigen = s["stufen"].get(grad)
-    return {"b": [] if s.get("kl") else [fertig(t, bool(eigen), True) for t in (eigen or s["b"])], "e": [fertig(t, False, False) for t in s["e"]]}
+    return {"b": [] if s.get("kl") else [fertig(t, bool(eigen), True) for t in (eigen or _anzeige(s["b"]))], "e": [fertig(t, False, False) for t in s["e"]]}
 
 
 # ───────────────────────────── Richtigstellung bestehender Eingaben (einmal) ─────────────────────────────

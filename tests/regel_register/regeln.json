@@ -8440,6 +8440,20 @@
    }
   },
   {
+   "id": "nerven-normwerte",
+   "titel": "Nervenschall-Normwerte nach Georg: Ulnaris im Sulcus < 10 mm², Tibialis am Tarsaltunnel < 16 mm² (ab 16 mm² kein „stellt sich regelrecht dar“ daneben); Tibialis in der Fossa poplitea und N. cutaneus femoris lateralis ohne Normwert, auch nicht bei diktiertem Maß. Ein diktierter Normwert und „verdickt“ gehen vor, keine Diagnose aus der Zahl. Medianus < 12, Loge de Guyon < 6, Radialis < 6, Peroneus < 13 unverändert.",
+   "quelle": "Georg Riegler 01.01.2027 10:51 – kaiscribe-nerven-normwerte-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "nur Übung, nur rg (befund_texte.QUELLE); kp und Ordi unverändert",
+   "pruefwort": {
+    "source_code/nervensono.py": [
+     "_CSA_NORM_NEU",
+     "def tarsal_ueber_norm("
+    ]
+   }
+  },
+  {
    "id": "zd-einordnen",
    "titel": "Alle Untersuchungen: Geschrieben wird nur Befund und Inhalt. Angaben zur Untersuchung, abgebrochene Wörter und Sätze an KaiScribe stehen nie im Befund, sondern daneben mit Grund; echte Befundsätze („Ergänzend MRT empfohlen“) bleiben, im Zweifel bleibt der Satz.",
    "quelle": "Georg Riegler 31.12.2026 21:02 – kaiscribe-zusatzdiktat-n1",

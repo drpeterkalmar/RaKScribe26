@@ -364,6 +364,8 @@ def _einbau(absatz, befunde, regeln, steht=()):
             stelle = letzte if letzte is not None else len(da)
             if n and re.search(r"mm²", s) and not re.search(r"mm²|querschnitt", da[-i], _K):
                 stelle = -i + 1                 # reines Maß im Normbereich: der Normalsatz zum Ort bleibt davor stehen
+                if da[-i].startswith("Am posterioren Tarsaltunnel") and ns.tarsal_ueber_norm(s):
+                    neu[-i] = ""                # ab 16 mm² nicht mehr „regelrecht“ (Georg 01.01.2027)
             elif n:
                 neu[-i], stelle = "", -i
         vor.setdefault(stelle, []).append(s)

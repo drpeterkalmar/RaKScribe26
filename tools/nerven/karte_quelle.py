@@ -14,6 +14,7 @@ def st(nr, name, ort="", muskel="", ohne_ort="", vorrang="", fest="", aeste=(), 
 
 E = lambda name, syn=(), dia="": {"name": name, "synonyme_hoerfehler": list(syn), "diagnose": dia}
 
+# normwert: Stand Georg 01.01.2027 (Übung, hinter nervensono.antworten(); Kniekehle ohne Normwert). Ordi und kp: nervensono._CSA_NORM
 KARTE = {
  "medianus": [
   st(1, "Oberarm, Ellenbeuge, M. pronator teres", r"axill|oberarm|humer|medianusgabel|antebrachii\s+med|pronator(?!\s+quadr)|lacertus|struthers|ellenbeug|ellbog|ellenbog|epi[ck]ondyl|inteross\w*\s+ant|bi[cz]eps",
@@ -33,7 +34,7 @@ KARTE = {
  "ulnaris": [
   st(1, "Oberarm und Sulcus nervi ulnaris", r"axill|oberarm|sulcus|kubital|cubital|septum|osborne|epi[ck]ondyl|tri[cz]eps|an[ck]on\w+|ellbog|ellenbog|köpfen\s+des|eintritt\w*\s+in\s+den\s+(?:m\.|musculus)\s+flexor|sul[ck]us|epitrochl",
      fest=r"<\s*8|unter\s+(?:8|9)|antebrachii\s+med|(?<!teil)luxat|luxier|schnapp|humerus|ellenbogen", ohne_ort=r"mm²|querschnitt|verdick|auftreib|kompress|einengung|eingeengt|schnapp|luxat|luxier|vorverlager|status post|release|faszikul|epineur|narb",
-     normwert="< 8 bis 9 mm²", engstellen=[E("Sulcus nervi ulnaris", ["Kubitaltunnel", "SNUS"], "Sulcus-nervi-ulnaris-Syndrom"),
+     normwert="< 10 mm²", engstellen=[E("Sulcus nervi ulnaris", ["Kubitaltunnel", "SNUS"], "Sulcus-nervi-ulnaris-Syndrom"),
        E("Osborne-Ligament/Faszie", ["Osborn-Band", "Retinaculum", "zwischen den Köpfen des M. flexor carpi ulnaris"], "Sulcus-nervi-ulnaris-Syndrom"),
        E("mediales Septum intermusculare", [], ""), E("M. anconeus epitrochlearis (Variante)", ["Anconaeus"], ""), E("Schnappen/Luxation über den Epicondylus medialis", ["Subluxation"], "Luxation des N. ulnaris")],
      hinweis="Luxation = Schnappen: im Befund und als eigener Ergebnispunkt; der Normalsatz zum Schnappen fällt weg."),
@@ -68,10 +69,10 @@ KARTE = {
   st(4, "Muskeln", muskel=r"peron\w*-?\s?(?:und|musk|long|brev)|tibialis\s+ant|unterschenkelmusk|extensor|muskulatur|kompartment|muskelgrupp|muskeläst", muskeln=["Mm. peronei", "M. tibialis anterior", "Zehenstrecker, M. extensor digitorum brevis"], diagnose=["Atrophie der vom N. peroneus versorgten Muskulatur"]),
  ],
  "tibialis": [
-  st(1, "Fossa poplitea", r"poplit|surae\s+med|kniekehl|baker|bifurkation(?!\s+in)|kniegelenk", aeste=["N. cutaneus surae medialis"], fest=r"<\s*24", normwert="< 24 mm²"),
+  st(1, "Fossa poplitea", r"poplit|surae\s+med|kniekehl|baker|bifurkation(?!\s+in)|kniegelenk", aeste=["N. cutaneus surae medialis"], fest=r"<\s*24"),
   st(2, "Unterschenkel", r"unterschenkel(?!musk)|soleus-?\s?(?:arkade|bogen|access)|wade(?!nmusk)|frakturspalt"),
   st(3, "Posteriorer Tarsaltunnel", r"tarsaltun|calcane|kalkane|zusatzmusk|muskelbauch|malleol|ferse|flexor\s+hal+ucis\s+longus|tendovagin|dorsalext|musculus\s+flexor\s+hal+ucis(?!\s+brev)", vorrang=r"posteriore\w*\s+tarsal", fest=r"<\s*14|flüssigkeitsmark", ohne_ort=r"mm²|querschnitt|eingeengt|einengung|ganglion|kompress|varize",
-     aeste=["Rr. calcanei mediales"], normwert="< 14 mm²", engstellen=[E("posteriorer Tarsaltunnel", ["hinterer Tarsaltunnel"], "Tarsaltunnelsyndrom")]),
+     aeste=["Rr. calcanei mediales"], normwert="< 16 mm²", engstellen=[E("posteriorer Tarsaltunnel", ["hinterer Tarsaltunnel"], "Tarsaltunnelsyndrom")]),
   st(4, "Sustentaculum tali (Schnappen)", r"sustentac|tuberculum\s+med", vorrang=r"sustentac|tuberculum\s+med", ohne_ort=r"schnapp|flexions-\s+und\s+extens"),
   st(5, "Rr. plantares, Knot of Henry, Morton", r"plantar|henry|morton|metatars|metacarp|interdig|zehe|digital|baxter|\bmtp|strahl", vorrang=r"knot\s+of", ohne_ort=r"neurom|messend", aeste=["R. plantaris medialis", "R. plantaris lateralis"],
      engstellen=[E("Knot of Henry", ["Master Knot"], ""), E("Interdigitalraum (Morton)", ["Morton III/IV"], "Morton-Neurom")]),

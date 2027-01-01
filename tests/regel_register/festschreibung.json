@@ -344,6 +344,7 @@
   "nd-verdickung",
   "nd-zuordnung",
   "nerven-antworten",
+  "nerven-normwerte",
   "nervensono-system",
   "nie-dexa-vorlage",
   "normalsatz-endgueltig",
@@ -1112,8 +1113,8 @@
    "vermerk": "Georg 20.12.2026 09:13 (Nachtrag 5, RH14): Vergleichssatz unnummeriert als erster Ergebnis-Satz, Punkte danach ab 1. (Hausform rg+kp wie rh9-einheit-mm); Georg 28.12.2026 13:51 – kaiscribe-wortlaut-durchsicht-n1"
   },
   "NS-1NERV": {
-   "fp": "7df32a99967c0778",
-   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
+   "fp": "bca2892753e33004",
+   "vermerk": "Georg 26.12.2026 (Gelerntes Teil 2) – kaiscribe-gelerntes-einbauen-n2: gemessene Nervenfläche jetzt mit Normwert (Lehrbuch Juli); Georg 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite im Ergebnis (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage); Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "NS-3NERVEN": {
    "fp": "960634ea51be9595",
@@ -6052,16 +6053,16 @@
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2)"
   },
   "ND-SULCUS": {
-   "fp": "5ecafc195fea84e2",
-   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage)"
+   "fp": "85a643f899cef9b7",
+   "vermerk": "Georg 31.12.2026 (Nerven je Seite, kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Saphenus-Vorlage); Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "ND-SULCUS-OHNE-SEITE": {
    "fp": "5eca5696c7e18795",
    "vermerk": "Georg Riegler 31.12.2026: Pronator-Satz beim Oberarm, „ansonsten“ nur am Ort des Befunds, Thenarast/Motilität nur im Befund (kaiscribe-nerven-diagnose-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
   },
   "ND-SULCUS-NUR-VERDICKUNG": {
-   "fp": "88615f9fcefcb20e",
-   "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2); Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "9c31df239ed304f5",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "ND-SULCUS-VERNEINT": {
    "fp": "8650292958331aa0",
@@ -7000,8 +7001,8 @@
    "vermerk": ""
   },
   "NA-ULNARIS-BEIDSEITS": {
-   "fp": "99a06fe24fa4a1b1",
-   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "b73d28657391003c",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "NA-KEIN-BEIDSEITS": {
    "fp": "ae3024da3ba32643",
@@ -7032,8 +7033,8 @@
    "vermerk": ""
   },
   "NA-LUXATION-SYNDROM": {
-   "fp": "a9a77f3a519c616f",
-   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "a5e037583125bd38",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "NA-LUXATION-ALLEIN": {
    "fp": "28b4c0dbf03e1eb2",
@@ -7056,8 +7057,8 @@
    "vermerk": "Georg Riegler 31.12.2026 21:02 („alles ander auch einbauen“): jeder Befund im Absatz seiner Nervenkarte, Seite und Diagnose im Ergebnis, Maß nur im Befund (kaiscribe-nerven-anatomie-n2)"
   },
   "NA-MASS-JE-ORT": {
-   "fp": "ee137b76e6d65043",
-   "vermerk": "Georg 01.01.2027 Nervenkarte-Antworten (R. dorsalis 7 bis 8 cm, Kennmuskeln nach Diktat)"
+   "fp": "b784ef948a0ec250",
+   "vermerk": "Georg 01.01.2027 (Normwert Ulnaris im Sulcus < 10 mm²) – kaiscribe-nerven-normwerte-n1"
   },
   "NA-KORREKTUR-ORT": {
    "fp": "168a5ba9842a7a58",
@@ -7325,6 +7326,30 @@
   },
   "NA2-SURALIS-FREI": {
    "fp": "36b0a58dc1073c1f",
+   "vermerk": ""
+  },
+  "NORM-SULCUS-9": {
+   "fp": "8e0d49dbed153926",
+   "vermerk": ""
+  },
+  "NORM-SULCUS-10": {
+   "fp": "8cd77a9e7cb1e17d",
+   "vermerk": ""
+  },
+  "NORM-TARSAL-15": {
+   "fp": "28b21382826c1ab7",
+   "vermerk": ""
+  },
+  "NORM-TARSAL-16": {
+   "fp": "f7822f619380d348",
+   "vermerk": ""
+  },
+  "NORM-KNIEKEHLE-25": {
+   "fp": "e96a43a9cbdfe4fa",
+   "vermerk": ""
+  },
+  "NORM-SULCUS-EIGENER-NORMWERT": {
+   "fp": "43d69705907a0236",
    "vermerk": ""
   }
  },
