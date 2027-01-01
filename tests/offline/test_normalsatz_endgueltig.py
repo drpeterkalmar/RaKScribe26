@@ -62,6 +62,10 @@ OHNE = {
     # kaiscribe-ganzes-diktat-ordi-n1: gerechnet wird in Sitzung/fall_rendern
     ("nb_sitzung", "KeineKI"): "Fehlerklasse", ("nb_sitzung", "ganz_schalter"): "Schalter-Datei",
     ("nb_sitzung", "texte_laden"): "liest die Wortlautliste",
+    # kaiscribe-ordi-gleichstand-n1
+    ("nb_sitzung", "funktionen_schalter"): "Schalter-Datei", ("nb_sitzung", "birads_laden"): "liest die Merkmaldatei",
+    ("nb_sitzung", "birads_an_lesen"): "Schalter-Datei", ("nb_sitzung", "birads_an_schreiben"): "Schalter-Datei",
+    ("nb_sitzung", "cursor_aus"): "sucht nur die Cursorstelle", ("nb_sitzung", "unten"): "Zeilen unter dem Befund (Anzeige)",
     ("nb_sitzung", "alte_ansicht_heraus"): "Ansicht", ("nb_sitzung", "ansicht_an"): "Schalter",
     ("nb_sitzung", "ereignis_aus"): "Leisten-Ereignis", ("nb_sitzung", "leiste"): "Leiste",
     ("nb_sitzung", "leisten_text"): "Leiste", ("nb_sitzung", "marke_aus"): "Marke", ("nb_sitzung", "marken"): "Marken",
