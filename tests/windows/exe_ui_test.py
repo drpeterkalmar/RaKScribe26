@@ -49,6 +49,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 EXE = pathlib.Path(sys.argv[1]).resolve()
 OUT = pathlib.Path(sys.argv[2]).resolve(); OUT.mkdir(parents=True, exist_ok=True)
 TAG = sys.argv[3] if len(sys.argv) > 3 else "?"
+REPO = pathlib.Path(__file__).resolve().parents[2]
 AUDIO = pathlib.Path(__file__).resolve().parents[1] / "offline" / "audio"   # v3.16.0: ton_440.ogg / .mp3
 results = []
 
@@ -625,7 +626,7 @@ def fall_k(state, work, hwnd=None):
 L_KNIE_N = _l("knie2r", "Kniegelenk re. 2 Ebenen", "Röntgen", "kniegelenk_in_2_ebenen", "rechts")
 TESTDIKTAT_N = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
 SATZ_N = "Mäßige medial betonte Femoropatellararthrose rechts."
-_KE = next(f for f in json.loads((ROOT / "tests" / "regel_register" / "soll_faelle.json").read_text(encoding="utf-8"))["faelle"] if f["id"] == "KE-GENANT-8")
+_KE = next(f for f in json.loads((REPO / "tests" / "regel_register" / "soll_faelle.json").read_text(encoding="utf-8"))["faelle"] if f["id"] == "KE-GENANT-8")
 L_WS_N, WS_DIKTAT_N = _KE["leistungen"][0], _KE["ereignisse"][0]["text"]
 SATZ_N_ERG = SATZ_N.rstrip(".")   # Ergebnis: Diagnose + „(Arthrose Grad … nach Kellgren & Lawrence)“
 
@@ -785,7 +786,6 @@ def menu_foto(zustand, hwnd):
     return out
 
 
-REPO = pathlib.Path(__file__).resolve().parents[2]
 TESTBEFUND = ("## TEST RaKScribe-Brücke – bitte nicht vidieren\n\n## Befund\nTESTBEFUND ohne Diktat und ohne Patientenbezug. "
               "Dieser Text prüft nur die Übergabe von RaKScribe an CAS.\n\n## Ergebnis\nTEST – bitte nicht vidieren.")
 
@@ -1109,7 +1109,7 @@ def run_case(case, with_key, demo, send_f10, old_prompt=False, mit_fall_d=False,
     env["KAISCRIBE_NUR_BEFUND_DATEI"] = str(work / "nur_befund.json")
     env["KAISCRIBE_NUR_BEFUND_ZIEL_DATEI"] = str(work / "nur_befund_ziel.json")
     if mit_fall_n:                              # erfundener Merkmal-Katalog, nie die echte Datei
-        sys.path.insert(0, str(ROOT / "tests" / "offline"))
+        sys.path.insert(0, str(REPO / "tests" / "offline"))
         from katalog_attrappe import KAT
         (work / "birads_merkmale.json").write_text(json.dumps(KAT, ensure_ascii=False), encoding="utf-8")
         env["KAISCRIBE_BIRADS_DATEI"] = str(work / "birads_merkmale.json")
