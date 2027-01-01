@@ -21,6 +21,8 @@ Auftrag: Georg Riegler, 01.01.2027 19:30, „bauen. als regel in der Übung und 
 | 12c Normwert | Gilt auch, wenn die Stelle im Satz davor genannt ist. | nerven_regeln |
 | 5 Empfehlung | Alle Untersuchungen: nur im Ergebnis, auch als Nebensatz, nie verloren. Anlass („zur Verlaufskontrolle“) und DEXA-Satz unverändert. | empfehlung_ergebnis |
 
+Brust (Mammographie, Mammasonographie): Empfehlung und diktiertes Ergebnis rechnet der Schwesterauftrag (brust_regeln), die Nervenregeln greifen dort nicht ein.
+
 Rückweg je Schalter ohne neue EXE: `ordi_funktionen.json` (Tabelle in FOLGEJOB-KAISCRIBE-ORDI-GLEICHSTAND-N1.md). Code: `diktat_ansage.py`, `ergebnis_ort.py`, `nervensono.regeln_0101`.
 
 ## Die vier Fälle
@@ -38,7 +40,15 @@ Mit den gespeicherten Diktaten der Übung nachgestellt (nur gelesen). Vorher: al
 
 Dazu eine Prüfung in `test_nerv_aussagen.py` (Luxation, 10d). Neu: 35 Soll-Fälle `NR-…` mit Gegenproben, 13 Regeln `nr-…`, Dauertest `test_nerven_regeln_0101.py` (jede Nervenvorlage mit verhörter Ansage und mit mehreren Maßen). Alle Testtexte sind erfunden.
 
-@@PRUEFUNG@@
+## Prüfungen
+Stand: zusammengeführt mit den Brust-Regeln (3.35.146) und dem Nachdiktat Brust/Knochendichte (3.35.147).
+- Soll-Fälle EXE-Kette: 1.793/1.793 wörtlich in einem Lauf nach dem Zusammenführen mit den Brust-Regeln. Nach der letzten Zusammenführung in Teilen über alle Fälle; abweichend nur ND-VERGESSEN, ND-VERGESSEN-UND-AENDERN und TZ-RH11-EINZEL, und die nur im Teil-Lauf (siehe Grenzen).
+- kp vorher/nachher, mit kp angemeldet: 757 Fälle mit Arzt-Anmeldung oder Textquelle 0 Unterschiede (nach den Brust-Regeln). Die übrigen Fälle vorher: 0 Unterschiede.
+- Ordi-Sitzung gegen Übung, Feld für Feld: 527 von 562 Läufen, 0 Abweichungen nach einer Korrektur (BR-EMPFEHLUNG-THORAX-2, behoben). Der volle Test `test_ganzes_diktat_ordi.py` brauchte am ausgelasteten Mac zu lange.
+- Gate 11d schlug zuerst bei sieben Fällen falsch an (langer Normalsatz „ohne Nachweis einer … Auftreibung“). Behoben, mit eigenem Test; jetzt 0 Treffer.
+- Offline-Tests der CI-Liste vor dem Zusammenführen: rot nur test_live_anzeige_aus und test_maske_ablauf (am Mac schon länger rot, in der CI grün). Nicht zu Ende gelaufen (Zeitgrenze): test_nur_befund_exe, test_uebung_paritaet; nach dem Zusammenführen nur die betroffenen Tests wiederholt.
+- test_steuersatz war schon auf main rot (zwei neue Streichbefehl-Fälle ND-MAMMO-SONO-WEG); als Anweisungen eingetragen, grün.
+- **Offen:** CI-Lauf zum Push, Browser (Übung), Windows-Oberflächentest und die volle Freigabe: kaiscribe-uebung-0101-einspielen.
 
 ## Grenzen
 - Die Empfehlung ist ein eigener Ergebnispunkt. Für die Brust (ein Punkt mit der Läsion, Wertung) macht das der Schwesterauftrag.
@@ -46,6 +56,11 @@ Dazu eine Prüfung in `test_nerv_aussagen.py` (Luxation, 10d). Neu: 35 Soll-Fäl
 - Bei zwei gebuchten Untersuchungen und der Ansage „Kniegelenk rechts in 2 Ebenen.“ MIT Punkt danach kann der folgende Satz ohne KI im falschen Abschnitt landen. Das war schon vorher so und ist nicht geändert; ohne Punkt ist es jetzt richtig.
 - Der Knopf zur Auswahl des Nervs ist gerechnet und getestet, aber nicht im Browser oder in der EXE angeklickt.
 - Ob die Spracherkennung mit den neuen Begriffen besser hört, ist nicht gemessen.
+- Schon vorher so, auch auf main: ND-VERGESSEN, ND-VERGESSEN-UND-AENDERN und TZ-RH11-EINZEL stimmen nur, wenn im selben Programmlauf schon andere Fälle gerechnet wurden. Allein gerechnet fehlt bei TZ-RH11-EINZEL im Befund die Anterolisthese mit Maß. Nicht geändert, Karte im Kanban.
 
 ## Abschluss
-@@ABSCHLUSS@@
+Alle vier Nerven-Punkte von heute sind gebaut, für die Übung und die Ordi: die Ansage steht nie im Befund, der Nerv wird auch bei verhörter „Sonographie“ erkannt, Maße fallen ganz aus dem Ergebnis, Luxation, Osborne Faszie und Muskulatur wie besprochen.
+Für alle Untersuchungen gilt: Empfehlungen stehen nur im Ergebnis, und ein diktiertes Ergebnis steht nie doppelt.
+Deine vier Diktate vom 27.09. ergeben jetzt den besprochenen Text. Fehlt die Seite oder wird kein Nerv erkannt, steht ein Hinweis neben dem Befund.
+Bitte prüfen: „durch die“ Osborne Faszie fehlte in der Mitschrift. Ich habe es nach deiner Vorgabe ergänzt und den Ton nicht nachgehört.
+Noch nicht geprüft: Anklicken der Nerven-Auswahl am Bildschirm und die große Schlussprüfung. Erst danach wird es eingespielt.
