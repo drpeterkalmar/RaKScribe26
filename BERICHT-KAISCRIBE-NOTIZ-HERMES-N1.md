@@ -32,3 +32,17 @@ Je Notiz eine JSON-Datei (UTF-8), sofort geschrieben, auch ohne EOL:
 - EXE-Ablauf `test_nur_befund_exe_ui.py` mit neuem Teil 16: alles grün. Alle betroffenen Offline-Tests grün.
 - kp: 1710 Soll-Fälle samt Handänderung und Nachdiktat vorher/nachher gerechnet: zeichengleich.
 - Handbuch ergänzt, weiterhin 2 Seiten.
+- CI zu 3.35.145 (ac68069): „Tests“, Browser-Ablauf (53190549809, neue Punkte H1–H6: getippt, aufgenommen, „Notiz Ende“, unsicher, Dienst weg, „doch in den Befund“)
+  und Windows-UI-Test mit der gebauten EXE (53190761894): grün. „Notiz an Hermes“ selbst ist in der EXE nur über den Ablauftest (Teil 17) geprüft, nicht im Windows-UI-Test.
+- Nicht geprüft: echte Spracherkennung mit Georgs Stimme, Ordi-PC, Ablage auf dem echten X:.
+
+## Einspielen
+Geht mit `kaiscribe-uebung-0101-einspielen` (wartet noch auf die Brust- und Nerven-Regeln; Nachtrag mit Beleg-Schritten gesetzt). Ordi: mit dem Tausch am 04.01. ab 17:35,
+wenn die Version bis 03.01. 20:00 freigegeben ist, sonst 05. oder 06.01. Der Abendvergleich `kaiscribe-lernen-abend-n1` hat Format und Ort als Nachtrag.
+
+## Abschluss
+Sag am Satzanfang „Notiz an Hermes“ und dann, was du willst. Das steht nie im Befund, sondern klein darunter als „Notiz gespeichert“; mit „doch in den Befund“ holst du es zurück.
+Die Notiz gilt bis zur nächsten Pause. Willst du ohne Pause weiterdiktieren, sag „Notiz Ende“.
+Ist nicht sicher, ob du Hermes meinst, bleibt der Satz im Befund und ein Hinweis steht darunter.
+Geprüft ist es mit erfundenen Diktaten im Browser und im Ordi-Programm, noch nicht mit deiner Stimme. Kalmars Befunde bleiben Zeichen für Zeichen gleich.
+In die Übung kommt es mit den neuen Brust- und Nerven-Regeln, in die Ordi am 04.01. abends, sonst am 05. oder 06.01.
