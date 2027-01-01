@@ -61,7 +61,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, ndAn, ndNachHand, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, ndAn, ndNachHand, ndBestand, cursorErlaubt, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, OHNE_FALL, UEBUNG_TAG_SPEICHER, startTag, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
@@ -830,7 +830,7 @@ export default function App() {
         if (zielJetzt && zielJetzt[0] !== zielJetzt[1]) nbAuswahlRef.current = { von: zielJetzt[0], bis: zielJetzt[1], zeit: jetztMs() };
         const m = nbMarkeRef.current || nbMarkeFesthalten();
         // zusatzdiktat-n1 (Georg 31.12.2026): Cursor im Befund → das Nachdiktat gehört dorthin, nicht „irgendwohin“
-        nbCursorFesthalten(m || !zielJetzt || zielJetzt[0] !== zielJetzt[1] ? null : zielJetzt[0]);
+        nbCursorFesthalten(m || !zielJetzt || zielJetzt[0] !== zielJetzt[1] ? null : zielJetzt[0], !!m);
         einfuegeZielRef.current = null; einbauRef.current = null; geruestLaufRef.current = '';
         nbBisRef.current = 0; nbChunkVonRef.current = 0; nbVorschauRef.current = '';
         setStatusText(m ? `● Aufnahme – ersetzt markierten Text (${m.alt.length} Zeichen)` : nbCursorRef.current ? '● Aufnahme – Nachdiktat am Cursor' : '● Aufnahme');
@@ -1416,7 +1416,7 @@ export default function App() {
   const [brAn, setBrAn] = useState<boolean>(true);
   const [brMehr, setBrMehr] = useState<string[]>([]);
   const nbCursorRef = useRef<NbCursor | null>(null);   // zusatzdiktat-n1: Cursor beim Start des Nachdiktats (Text + Stelle)
-  const nbKlickRef = useRef<{ pos: number; zeit: number } | null>(null);
+  const nbKlickRef = useRef<{ pos: number; zeit: number; text: string } | null>(null);
   const nbEvRef = useRef<NbEreignis[]>([]);          // eingearbeitete Ereignisse dieses Falls
   const nbBasisRef = useRef<string>('');             // von Hand geänderter Stand ('' = Gerüst des Falls)
   const nbLetzterRef = useRef<string | null>(null);  // zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
@@ -1621,7 +1621,9 @@ export default function App() {
       if (nbGanzStandRef.current) nbGanzZeigen();
       c = nbLetzterRef.current === null ? null : cursorAus(structuredReportRef.current, c, nbLetzterRef.current);
     }
-    if (c) {                                               // Grundlage = genau der Text, in dem der Cursor stand
+    if (c && ndBestand(nbNdRef.current) && c.text === c.letzter) {   // Vidierliste (nachdiktat-cursor-n1): Kette bleibt → Rückgängig je Schritt
+      ev0 = { ...ev0, art: 'cursor', pos: c.pos, gesehen: c.text } as NbEreignis;
+    } else if (c) {                                        // Grundlage = genau der Text, in dem der Cursor stand
       nbBasisRef.current = c.text;
       nbEvRef.current = [...ndNachHand(nbNdRef.current), ...handsaetze(nbNdRef.current, [c.letzter, nbRueckTextRef.current], c.text, nbEvRef.current), ...klassMitnehmen(nbKlassRef.current), ...biradsMitnehmen(nbBiradsRef.current)];
       ev0 = { ...ev0, art: 'cursor', pos: c.pos, gesehen: c.text } as NbEreignis;
@@ -1642,6 +1644,7 @@ export default function App() {
     nbGanzStandRef.current = null;
     if (nbGanzRef.current && !nbGanzRef.current.passt(st, evs)) nbGanzAus();
     nbAnwenden(st);
+    if (ev0.art === 'cursor' && ndBestand(st) && nbCursorRef.current) nbCursorZeigen(nbCursorRef.current.pos, st.text);
     if (st.prompts?.some(p => p.ganz)) { if (!nbGanzRef.current) nbGanzStart(st, evs, basis); return; }
     // kaiscribe-diagnose-beschreibung-n1: diktierte Diagnose → Beschreibung (KI wie der klassische Weg, Dienst prüft)
     if (st.prompts && st.prompts.length) {
@@ -1771,17 +1774,26 @@ export default function App() {
     setNbMarke(m);
     return m;
   };
-  /** zusatzdiktat-n1: Cursor als Ziel des Nachdiktats – nur wenn die Fassung es kann und schon etwas diktiert/geändert ist. */
-  const nbCursorFesthalten = (pos: number | null) => {
+  /** zusatzdiktat-n1: Cursor als Ziel des Nachdiktats – nur wenn die Fassung es kann und schon etwas diktiert/geändert ist.
+   *  Befund aus der Vidierliste (nachdiktat-cursor-n1): sofort und ohne Frist, solange der Cursor an seiner Stelle steht. */
+  const nbCursorFesthalten = (pos: number | null, marke = false) => {
+    const text = structuredReportRef.current, st = nbNdRef.current, k = nbKlickRef.current;
     nbKlickRef.current = null;
-    const text = structuredReportRef.current, st = nbNdRef.current;
-    nbCursorRef.current = pos !== null && st?.cursor?.an && text.trim()
-      && (st.nachdiktat?.aktiv !== true) && (nbEvRef.current.length > 0 || !!nbBasisRef.current || text !== nbLetzterRef.current)
+    if (pos === null && !marke && ndBestand(st)) pos = k?.text === text ? k.pos : nbCursorRef.current?.text === text ? nbCursorRef.current.pos : null;
+    nbCursorRef.current = pos !== null && text.trim()
+      && cursorErlaubt(st, { ereignisse: nbEvRef.current.length, basis: !!nbBasisRef.current, hand: text !== nbLetzterRef.current })
       ? { text, pos, letzter: nbLetzterRef.current ?? text } : null;
+  };
+  /** Cursor sichtbar hinter das eben Eingefügte; am Handy und beim Tippen nur gemerkt (keine aufspringende Tastatur, Fokus bleibt). */
+  const nbCursorZeigen = (pos: number, text: string) => {
+    nbKlickRef.current = { pos, zeit: jetztMs(), text };
+    if (document.activeElement?.classList.contains('nb-tippen') || window.matchMedia?.('(pointer: coarse)').matches) return;
+    setReportView('text');
+    setCursorSetzen([pos, pos]);
   };
   const nbAuswahl = (e: React.SyntheticEvent<HTMLTextAreaElement>) => {
     const t = e.currentTarget;
-    nbKlickRef.current = t.selectionEnd === t.selectionStart && document.activeElement === t ? { pos: t.selectionStart, zeit: jetztMs() } : null;
+    nbKlickRef.current = t.selectionEnd === t.selectionStart && document.activeElement === t ? { pos: t.selectionStart, zeit: jetztMs(), text: t.value } : null;
     nbAuswahlRef.current = t.selectionEnd > t.selectionStart ? { von: t.selectionStart, bis: t.selectionEnd, zeit: jetztMs() } : null;
   };
   const nbEreignisAus = (text: string, marke: { alt: string; nr: number } | null, ton?: NbTon): NbEreignis =>
@@ -1811,7 +1823,7 @@ export default function App() {
     if (!t) { setNbTippen(''); druckWunschRef.current = false; druckOeffnen(); return; }
     const m = nbMarkeRef.current || nbMarkeFesthalten();
     const k = nbKlickRef.current;
-    nbCursorFesthalten(!m && k && jetztMs() - k.zeit < 60000 ? k.pos : null);
+    nbCursorFesthalten(!m && k && jetztMs() - k.zeit < 60000 && (!ndBestand(nbNdRef.current) || k.text === structuredReportRef.current) ? k.pos : null, !!m);
     setNbTippen('');
     setTranscript(x => (x ? x + ' ' : '') + t);
     nbSchritt(Promise.resolve(nbEreignisAus(t, m)));
@@ -1916,8 +1928,10 @@ export default function App() {
     nbVorschauRef.current = live;
     const m = nbMarkeRef.current, c = nbGanzRef.current ? null : nbCursorRef.current, t = applyMisheard(live, MISHEARD_COMPILED);
     if (nbCursorRef.current && !c) return;                 // Befund wird noch geordnet: keine Vorschau an einer alten Stelle
-    void d.nurBefund(ueTagRef.current, f.id, c ? [...ndNachHand(nbNdRef.current), { art: 'cursor', text: t, pos: c.pos, gesehen: c.text }]
-      : [...nbEvRef.current, nbEreignisAus(t, m)], c ? c.text : nbBasisRef.current, nbAntRef.current)
+    const kette = !!c && ndBestand(nbNdRef.current) && c.text === c.letzter;   // Vidierliste: gleiche Rechnung wie nach dem Abschnitt
+    void d.nurBefund(ueTagRef.current, f.id, c && kette ? [...nbEvRef.current, { art: 'cursor', text: t, pos: c.pos, gesehen: c.text }]
+      : c ? [...ndNachHand(nbNdRef.current), { art: 'cursor', text: t, pos: c.pos, gesehen: c.text }]
+      : [...nbEvRef.current, nbEreignisAus(t, m)], c && !kette ? c.text : nbBasisRef.current, nbAntRef.current)
       .then(st => {
         if (nbOffenRef.current > 0 || statusRef.current !== 'recording' || f !== ueFallRef.current
           || structuredReportRef.current !== nbLetzterRef.current) return;

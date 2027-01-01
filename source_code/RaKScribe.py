@@ -5855,11 +5855,12 @@ class RaKScribeApp(ctk.CTk):
         if s is None or getattr(self, "_kompakt", False):
             return False
         pos = None
-        if k is not None and not ohne and time.monotonic() - k[1] < 60:
+        bestand = self._nd_wortgleich()              # Befund aus der Vidierliste: der Cursor gilt, solange er steht (nachdiktat-cursor-n1)
+        if k is not None and not ohne and (bestand or time.monotonic() - k[1] < 60):
             feld = self.result_text.get("1.0", "end-1c")
             c = _nbs.cursor_aus(feld, {"text": k[2], "pos": k[0], "letzter": feld}, feld)   # Feld inzwischen neu geordnet
             pos = c["pos"] if c else None
-        if pos is None and weiter and not ohne:
+        if pos is None and (weiter or bestand) and not ohne:
             return s.cursor is not None
         an = s.cursor_festhalten(pos, self.result_text.get("1.0", "end-1c"))
         if an:
@@ -6474,8 +6475,22 @@ class RaKScribeApp(ctk.CTk):
             except Exception:
                 pass
         self._nb_anwenden(st)
+        self._nb_cursor_zeigen()
         self._nb_beschreiben(st)
         return st
+
+    def _nb_cursor_zeigen(self):
+        """Befund aus der Vidierliste: der Cursor steht sichtbar hinter dem eben Eingefügten, das nächste Diktat geht dort weiter."""
+        s = self._nb
+        if s is None or s.cursor is None or not self._nd_wortgleich():
+            return
+        try:
+            tb = self.result_text._textbox
+            i = _ng.tk_index(s.cursor["text"], s.cursor["pos"])
+            tb.mark_set("insert", i)
+            tb.see(i)
+        except Exception:
+            log_exception("[NURBEFUND] Cursor")
 
     def _nb_beschreiben(self, st):
         """kaiscribe-diagnose-beschreibung-n1 (Georg 16.12.2026 „Wir sagen diagnose und du beschreibst“): fehlt zu einer

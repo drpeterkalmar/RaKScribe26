@@ -87469,6 +87469,544 @@
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []
+  },
+  {
+   "id": "ND-CURSOR-WORT",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Medial.",
+     "pos": 205,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "1. Mäßiggradige Gonarthrose",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-SATZPUNKT",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Medial.",
+     "pos": 206,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "1. Mäßiggradige Gonarthrose.",
+     "ansicht": "text"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-SATZMITTE",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Deutliche",
+     "pos": 63,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "Mäßige",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige deutliche Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-SATZENDE",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Kleine Bakerzyste.",
+     "pos": 140,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "Regelrechte Stellung.",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung. Kleine Bakerzyste.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-SATZ-IM-PUNKT",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Kleine Bakerzyste.",
+     "pos": 206,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "1. Mäßiggradige Gonarthrose.",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose. Kleine Bakerzyste.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-ZWEIMAL",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Medial.",
+     "pos": 205,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "1. Mäßiggradige Gonarthrose",
+     "ansicht": "formatiert"
+    },
+    {
+     "art": "cursor",
+     "text": "Mit Synovitis.",
+     "pos": 212,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial mit Synovitis.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-ZURUECK",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Medial.",
+     "pos": 205,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "1. Mäßiggradige Gonarthrose",
+     "ansicht": "formatiert"
+    },
+    {
+     "art": "cursor",
+     "text": "Mit Synovitis.",
+     "pos": 212,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne."
+    },
+    {
+     "art": "cursor",
+     "text": "Rückgängig.",
+     "pos": 226,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial mit Synovitis.\n2. Verkalkung der Quadrizepssehne."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-MARKIERT",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "ersetzen",
+     "alt": "Kein Gelenkserguss",
+     "nr": 0,
+     "text": "Geringer Gelenkserguss."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Geringer Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-BEFEHL",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Ersetze Quadrizepssehne durch Patellarsehne.",
+     "pos": 140,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+     "wo": "Regelrechte Stellung.",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Patellarsehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-SCHREIBKRAFT",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "ussch",
+     "text": "Sonographie Schulter re.",
+     "appc": "",
+     "modalitaet": "Sono",
+     "seite": "rechts",
+     "vorlage": "sonografie_schultergelenk",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Sonographie Schulter rechts\n\nLange Bizepssehne: zart , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\nErgebnis:\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Verdickt.",
+     "pos": 65,
+     "gesehen": "## Sonographie Schulter rechts\n\n## Befund\nLange Bizepssehne: zart , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\n## Ergebnis\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+     "wo": "zart",
+     "ansicht": "text"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Sonographie Schulter rechts\n\n## Befund\nLange Bizepssehne: zart verdickt , 4 mm ;  im Sulcus gelegen.\n- Supraspinatussehne: intakt (Schreibweise der Schreibkraft)\n\nAC-Gelenk: geringe Arthrose.\n\n## Ergebnis\nGeringe AC-Gelenksarthrose\nVerlauf in 6 Wochen.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-ZWEI-UNTERSUCHUNGEN",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\nRöntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "cursor",
+     "text": "Medial.",
+     "pos": 205,
+     "gesehen": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.",
+     "wo": "Gonarthrose",
+     "ansicht": "formatiert"
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.\n\n\n## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-FUEGE-AN",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Füge bei Gonarthrose medial an."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-CURSOR-OHNE",
+   "herkunft": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“ – kaiscribe-nachdiktat-cursor-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-cursor"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Medial."
+    }
+   ],
+   "soll_eol": "nichts",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false
   }
  ]
 }

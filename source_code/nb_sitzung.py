@@ -859,7 +859,9 @@ class Sitzung:
         c = self.cursor if self.ganz and ev.get("art") == "diktat" else None
         if c is not None and self.hand_geaendert(feld):      # während des Sprechens von Hand geändert: Stelle neu suchen
             c = cursor_aus(feld, c, self.letzter)
-        if c is not None:                       # Grundlage = genau der Text, in dem der Cursor stand (zusatzdiktat-n1)
+        if c is not None and self._im_bestand() and c["text"] == c["letzter"]:      # Vidierliste: Kette bleibt (Rückgängig je Schritt)
+            ev = dict(ev, art="cursor", pos=c["pos"], gesehen=c["text"])
+        elif c is not None:                     # Grundlage = genau der Text, in dem der Cursor stand (zusatzdiktat-n1)
             self.hand = handsaetze([c["letzter"], self.rueck_text], c["text"], self.hand)
             self.basis, self.ereignisse = c["text"], self.nach_hand()
             ev = dict(ev, art="cursor", pos=c["pos"], gesehen=c["text"])
@@ -884,13 +886,19 @@ class Sitzung:
         return st
 
     # ── kaiscribe-zusatzdiktat-n1: Nachdiktat am Cursor (≡ App.tsx nbCursorFesthalten) ──
+    def _im_bestand(self):
+        """Steht der bestehende Befund aus der Vidierliste im Feld (nicht „Befund neu“)?"""
+        i = getattr(self.stand, "nachdiktat", None) or {}
+        return bool(i.get("aktiv")) and not i.get("neu")
+
     def cursor_festhalten(self, pos, feld):
         """Record/Weiter: Cursor im Befund als Ziel merken – nur, wenn die Regeln es können und schon etwas diktiert oder
-        geändert ist (im frischen Gerüst wird normal diktiert). pos None = kein Cursor. → gemerkt?"""
+        geändert ist (im frischen Gerüst wird normal diktiert). pos None = kein Cursor. → gemerkt? Im Befund aus der Vidierliste
+        gilt der Cursor sofort (nachdiktat-cursor-n1), nach „Befund neu“ wieder erst ab dem ersten Diktat."""
         st = self.stand
         ok = (self.ganz and pos is not None and (getattr(st, "cursor", None) or {}).get("an") and (feld or "").strip()
-              and not (getattr(st, "nachdiktat", None) or {}).get("aktiv")
-              and (self.ereignisse or self.basis or self.hand_geaendert(feld)))
+              and (self._im_bestand() or self.basis or self.hand_geaendert(feld)
+                   or (st.saetze if getattr(st, "nachdiktat", None) else self.ereignisse)))
         self.cursor = {"text": feld, "pos": int(pos), "letzter": self.letzter if self.letzter is not None else feld} if ok else None
         return self.cursor is not None
 
@@ -912,6 +920,8 @@ class Sitzung:
         if c is not None:
             if self.ki_laeuft():                # Befund wird noch geordnet: keine Vorschau an einer alten Stelle
                 return None
+            if self._im_bestand() and c["text"] == c["letzter"]:
+                return self.rechnen(self.ereignisse + [{"art": "cursor", "text": text, "pos": c["pos"], "gesehen": c["text"]}])
             nd = getattr(self.stand, "nachdiktat", None) or {}
             return self.rechnen(([{"art": "nd_neu"}] if nd.get("neu") else [])
                                 + [{"art": "cursor", "text": text, "pos": c["pos"], "gesehen": c["text"]}], basis=c["text"])

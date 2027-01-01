@@ -60,6 +60,12 @@ export const handsaetze = (st: NbStand | null | undefined, letzter: (string | nu
   return alle.length ? [{ art: 'handsatz', text: '', saetze: alle }] : [];
 };
 
+/** nachdiktat-cursor-n1: steht der bestehende Befund aus der Vidierliste im Feld (nicht „Befund neu“)? */
+export const ndBestand = (st: NbStand | null | undefined): boolean => st?.nachdiktat?.aktiv === true && !st.nachdiktat.neu;
+/** nachdiktat-cursor-n1: darf ein Diktat an den Cursor? Befund aus der Vidierliste sofort, sonst ab dem ersten Diktat/der ersten
+ *  Handänderung (im frischen Gerüst wird normal diktiert) – ≡ nb_sitzung.cursor_festhalten. */
+export const cursorErlaubt = (st: NbStand | null | undefined, o: { ereignisse: number; basis: boolean; hand: boolean }): boolean =>
+  st?.cursor?.an === true && (ndBestand(st) || o.basis || o.hand || (st.nachdiktat?.aktiv ? st.saetze > 0 : o.ereignisse > 0));
 /** zusatzdiktat-n1: Cursor beim Start des Nachdiktats: Text, Stelle, letzter Stand von KaiScribe davor. */
 export type NbCursor = { text: string; pos: number; letzter: string };
 /** Dieselbe Stelle in einem inzwischen neu geordneten Text (Zeichen davor bzw. dahinter müssen genau einmal vorkommen); sonst null. */

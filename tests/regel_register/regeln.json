@@ -8577,6 +8577,35 @@
      "BI-RADS bitte diktieren"
     ]
    }
+  },
+  {
+   "id": "nachdiktat-cursor",
+   "titel": "Nur Befund, Befund aus der Vidierliste: Steht der Cursor im Text, kommt das Diktat genau dorthin (auch ein einzelnes Wort mitten im Satz; Leerzeichen, Satzpunkt und Groß/klein passen sich an). Sonst ändert sich kein Zeichen, kein zusätzlicher Satz, kein neuer Ergebnispunkt. Der Cursor wandert hinter das Eingefügte, markierter Text wird ersetzt, Befehle gelten weiter („Ersetze …“, „Streiche …“, „Füge … an“, „Befund neu“, „Rückgängig“). Widerspricht das Eingefügte einem anderen Satz, bleibt dieser stehen und ein Hinweis steht unten. Ohne Cursor wird ein einzelnes Wort ohne Ziel nie ein Satz oder Punkt: nichts geändert, Hinweis unten. Messwerte der Knochendichte sind gesperrt.",
+   "quelle": "Georg Riegler 01.01.2027 19:46 „Wenn ich mit dem cursor in den text gehe und diktiere steht das ergebnis irgendwo“, Dauerregel 31.12.2026 – kaiscribe-nachdiktat-cursor-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Übung rg; Ordi rg, sobald NACHDIKTAT = rg in der config.ini steht (Schalter nachdiktat + cursor_nachsatz); kp unverändert",
+   "pruefwort": {
+    "source_code/nd_cursor.py": [
+     "def einsetzen("
+    ],
+    "source_code/nachdiktat.py": [
+     "def cursor_diktat(",
+     "def ohne_ziel("
+    ],
+    "source_code/nb_sitzung.py": [
+     "def _im_bestand("
+    ],
+    "source_code/RaKScribe.py": [
+     "def _nb_cursor_zeigen("
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export const cursorErlaubt"
+    ],
+    "tests/offline/test_nachdiktat_cursor.py": [
+     "Cursorstellen: nur das Diktierte kommt dazu"
+    ]
+   }
   }
  ],
  "verworfen": [

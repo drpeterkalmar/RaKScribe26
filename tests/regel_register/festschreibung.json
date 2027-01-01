@@ -312,6 +312,7 @@
   "na-selbstkorrektur",
   "na-zerlegen",
   "nachbefund-nur-offene",
+  "nachdiktat-cursor",
   "nachdiktat-vidierliste",
   "nb-befund-vorschau",
   "nb-diktat-ohne-vorlage-bleibt",
@@ -7411,6 +7412,58 @@
   },
   "NKP-ERGEBNIS-ANSAGE": {
    "fp": "760f41e75cd866b8",
+   "vermerk": ""
+  },
+  "ND-CURSOR-WORT": {
+   "fp": "1b33133043eac9e7",
+   "vermerk": ""
+  },
+  "ND-CURSOR-SATZPUNKT": {
+   "fp": "b8d9e083647ec080",
+   "vermerk": ""
+  },
+  "ND-CURSOR-SATZMITTE": {
+   "fp": "8d0756e01aa7132b",
+   "vermerk": ""
+  },
+  "ND-CURSOR-SATZENDE": {
+   "fp": "aafb7b020d860007",
+   "vermerk": ""
+  },
+  "ND-CURSOR-SATZ-IM-PUNKT": {
+   "fp": "633b278592bcf8e3",
+   "vermerk": ""
+  },
+  "ND-CURSOR-ZWEIMAL": {
+   "fp": "5b0e09b9cf49485e",
+   "vermerk": ""
+  },
+  "ND-CURSOR-ZURUECK": {
+   "fp": "04486055c2b0671d",
+   "vermerk": ""
+  },
+  "ND-CURSOR-MARKIERT": {
+   "fp": "fcb666f0b95ed083",
+   "vermerk": ""
+  },
+  "ND-CURSOR-BEFEHL": {
+   "fp": "1a90c43521222901",
+   "vermerk": ""
+  },
+  "ND-CURSOR-SCHREIBKRAFT": {
+   "fp": "6b595a6c2398bf5b",
+   "vermerk": ""
+  },
+  "ND-CURSOR-ZWEI-UNTERSUCHUNGEN": {
+   "fp": "2bd868d92f98fc09",
+   "vermerk": ""
+  },
+  "ND-CURSOR-FUEGE-AN": {
+   "fp": "1c72e087382cc7e8",
+   "vermerk": ""
+  },
+  "ND-CURSOR-OHNE": {
+   "fp": "80863383c060cba9",
    "vermerk": ""
   }
  },

@@ -259,6 +259,34 @@ def _nb_markieren(pg, alt, nr=0):
     return ok
 
 
+def _nb_cursor(pg, e):
+    """kaiscribe-nachdiktat-cursor-n1: echter Klick in den Befund hinter bzw. vor e["wo"] – in der formatierten Ansicht auf das Zeichen, in
+    der Bearbeiten-Ansicht ins Feld + Cursor dorthin. Ohne „wo“ steht der Cursor noch vom letzten Diktat. → Grund ("" = gut)"""
+    if not e.get("wo"):
+        return ""
+    if e.get("ansicht") == "text":
+        pg.click(".seg button:text-is('Bearbeiten')")
+        pg.click(".editor-report")
+        pg.evaluate("""p => { const t = document.querySelector('.editor-report'); t.focus(); t.setSelectionRange(p, p);
+            t.dispatchEvent(new Event('select', { bubbles: true })); document.dispatchEvent(new Event('selectionchange')); }""", e["pos"])
+    else:
+        pg.click(".seg button:text-is('Formatiert')")
+        ort = pg.evaluate("""([wo, vorne]) => { const w = document.createTreeWalker(document.querySelector('.report-view'), NodeFilter.SHOW_TEXT);
+            const x = wo.replace(/^\\d+\\.\\s+/, '');
+            for (let n = w.nextNode(); n; n = w.nextNode()) { const i = n.data.indexOf(x); if (i < 0) continue;
+                const r = document.createRange(), k = vorne ? i : i + x.length - 1; r.setStart(n, k); r.setEnd(n, k + 1);
+                n.parentElement.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect();
+                return [vorne ? b.left + 0.5 : b.right - 0.5, b.top + b.height / 2]; } return null; }""", [e["wo"], bool(e.get("vorne"))])
+        if not ort:
+            return f"Klickstelle nicht gefunden: {e['wo'][:40]}"
+        pg.mouse.click(*ort)
+    time.sleep(0.3)
+    ist = pg.evaluate("() => { const t = document.querySelector('.editor-report'); return t ? [t.selectionStart, t.selectionEnd, t.value] : null; }")
+    if ist != [e["pos"], e["pos"], e["gesehen"]]:
+        return f"Cursor steht nach dem Klick hinter „{e['wo'][:40]}“ bei {(ist or ['?'])[:2]} statt {e['pos']}"
+    return ""
+
+
 def _klass_klick(pg, e, antworten):
     """Klick auf die Vorschlagszeile (klassifikation-erkennen-n1): Zeile über die Kennung der letzten Dienst-Antwort finden
     (Reihenfolge der Knöpfe = klass_vorschlag), klicken, Zustand prüfen → "" oder Grund."""
@@ -327,6 +355,9 @@ def _nb_soll_fall(pg, fa, antworten):
             continue
         if e.get("art") == "ersetzen" and not _nb_markieren(pg, e["alt"], e.get("nr", 0)):
             return "", 0, {"grund": f"Markierung nicht gefunden: {e['alt'][:40]}"}
+        grund = _nb_cursor(pg, e) if e.get("art") == "cursor" and fa.get("bestand") else ""
+        if grund:
+            return feld_lesen(pg)[0], 0, {"grund": grund}
         pg.fill(".nb-tippen", e["text"])
         pg.press(".nb-tippen", "Enter")
         _nb_warten(pg)
