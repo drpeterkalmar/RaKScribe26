@@ -33,10 +33,13 @@ Pflichtfälle nach dem Zusammenführen mit 3.35.133 gerechnet: RH4, RH5, RH7 (au
 - Noch nicht gelaufen: Browser, `test_uebung_paritaet`, `test_nur_befund_exe` (nur am Mac möglich). Folgeauftrag kaiscribe-zusatzdiktat-n1-einspielen.
 - Ein Befehl, der eine Stelle nur ungenau nennt, wird nicht ausgeführt, sondern daneben gezeigt.
 
+## Nachtrag 01.01. 08:35 (Einspielauftrag)
+- 3.35.135 mit diesem Bau ist seit 06:15 in der Übung. Am Live-Stand nachgerechnet: 16/16 Soll-Fälle; RH4, RH5, RH7, RH21 bei rg ohne Anweisung im Befund; Tempo je Befund 0,119 → 0,117 s (Median 0,060 → 0,060 s), kein Befundinhalt verloren.
+- Fehler gefunden: Für kp war das Einordnen in der echten Übung aus (eine Textquelle hat nur rg, die Testfälle brachten eine mit). Behoben in 3.35.136; vorab an 61 echten Übungsfassungen: rg unverändert, Fälle mit Anweisung im Befund bei kp 2 → 0.
+- Offen, älter als dieser Bau: Bei kp kommt eine Nervendiagnose nicht ins Ergebnis (Karte angelegt).
+- Freigabe 3.35.136 läuft seit 08:30; Beleg im Browser: Auftrag kaiscribe-zusatzdiktat-n1-beleg.
+
 ## Abschluss
-Fertig gebaut, aber noch nicht in der Übung; das Einspielen ist als nächster Auftrag eingereiht, heute, sobald Sie 15 Minuten nichts eingeben.
-Neu für Sie und Peter: KaiScribe trennt Befund und Anweisung. „Korrigiere“, „Streiche“, „Ergänze“, „Titel“ und „Rückgängig“ ändern nur die gemeinte Stelle; ein Nachdiktat kommt dorthin, wo der Cursor steht.
-Geprüft: 64 von 64 erfundenen Diktaten richtig erkannt, kein Befundsatz verloren, gleich schnell wie vorher.
-Was KaiScribe nicht sicher zuordnen kann, steht neben dem Befund und lässt sich mit einem Klick übernehmen.
-Das Handbuch öffnen Sie nach dem Einspielen in KaiScribe im Menü unter „Handbuch“.
-Offen: die Prüfung im Browser. Die Ordi bleibt unverändert.
+Für dich läuft das neue Einordnen seit heute 06:15 in der Übung: Angaben und Befehle werden ausgeführt statt in den Befund geschrieben; RH4, RH5, RH7 und RH21 sind geprüft, kein Befundsatz fehlt, gleich schnell.
+Bei Peter griff das noch nicht; das ist behoben und wird gerade geprüft und eingespielt, voraussichtlich bis etwa 10:30.
+Noch offen: die Probe im Browser samt Knopf und Handbuch (Menü „Handbuch“), Ergebnis folgt bis Mittag. Die Ordi bleibt unverändert.
