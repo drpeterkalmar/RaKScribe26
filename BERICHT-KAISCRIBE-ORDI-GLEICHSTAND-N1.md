@@ -1,4 +1,4 @@
-# Ordi = Übung für rg (kaiscribe-ordi-gleichstand-n1)
+# Ordi = Übung für rg (v3.35.141, kaiscribe-ordi-gleichstand-n1)
 
 Ziel: gleicher Fall, gleiches Diktat → in der Ordi-EXE derselbe Befund, dasselbe Ergebnis, dieselben Hinweise und Bedienelemente wie in der Übung. Nur rg; kp in der Ordi unverändert.
 
