@@ -88007,6 +88007,118 @@
    "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose.\n2. Verkalkung der Quadrizepssehne.",
    "soll_ziel": null,
    "soll_fertig": false
+  },
+  {
+   "id": "NH-NOTIZ-AM-ENDE",
+   "herkunft": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1, erfundenes Diktat; Befund zeichengleich wie NB-LIVE",
+   "regeln": [
+    "notiz-an-hermes"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "eigener Browser-Ablauf H1–H6 (e2e_uebung_web.py)",
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "aufnahmen": [
+    "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss. Notiz an Hermes: Den Satz zum Gelenkspalt bitte kürzer."
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."
+    }
+   ],
+   "soll_hermes": [
+    "Den Satz zum Gelenkspalt bitte kürzer."
+   ],
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert.",
+   "soll_texte": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert."
+  },
+  {
+   "id": "NH-VERHOERT-NOTIZ-ENDE",
+   "herkunft": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1, erfundenes Diktat; verhört „Hermann“, Befund geht nach „Notiz Ende“ weiter, zeichengleich wie NB-LIVE",
+   "regeln": [
+    "notiz-an-hermes"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "eigener Browser-Ablauf H1–H6 (e2e_uebung_web.py)",
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "aufnahmen": [
+    "Notiz an Hermann Doppelpunkt Standardsatz Patella ist zu lang. Notiz Ende. Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."
+    }
+   ],
+   "soll_hermes": [
+    "Standardsatz Patella ist zu lang."
+   ],
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert.",
+   "soll_texte": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert."
+  },
+  {
+   "id": "NH-REINE-NOTIZ",
+   "herkunft": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1, erfundenes Diktat; zweite Aufnahme nur Notiz: kein Ereignis, Befund bleibt stehen",
+   "regeln": [
+    "notiz-an-hermes"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "browser": false,
+   "browser_grund": "eigener Browser-Ablauf H1–H6 (e2e_uebung_web.py)",
+   "leistungen": [
+    {
+     "kurz": "knie2r",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "aufnahmen": [
+    "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss.",
+    "Notiz an Hermi: Ausgeprägter Gelenkerguss stand falsch in der Vorlage."
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Gelenkspalt medial gering verschmälert. Kein Gelenkerguss."
+    }
+   ],
+   "soll_hermes": [
+    "Ausgeprägter Gelenkerguss stand falsch in der Vorlage."
+   ],
+   "soll": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Die Gelenkflächen sind normal geformt und kongruent. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert.",
+   "soll_texte": "## Kniegelenk rechts in 2 Ebenen\n\n## Befund\nNormale Form und Stellung der dargestellten Skelettabschnitte. Patella in regelrechter Position. Mineralgehalt und Knochenstruktur sind regelrecht. Glatte und scharfe Kontur der Kortikalis ohne pathologische Konturunterbrechung. Normale Breite der Kompakta. Gelenkspalt medial gering verschmälert. Kein Hinweis auf freie Gelenkkörper. Keine intra- oder periartikulären Verkalkungen. Kein Gelenkerguss. Unauffällige Weichteile.\n\n## Ergebnis\nGelenkspalt medial gering verschmälert."
   }
  ]
 }

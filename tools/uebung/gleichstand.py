@@ -39,7 +39,7 @@ ELEMENTE = {
     "nb-status": "self.nb_kopf", "nb-meldung": "self._kurzhinweis(", "nb-marke-info": "ersetzt markierten Text", "nb-leiste": "self.nb_leiste",
     "nb-knopf": "self.nb_knoepfe", "nb-menue": "def _nb_menue", "nb-spick": "def _nb_spickzettel", "nb-ziel": "self.nb_ziel_btn",
     "nb-feld": "self.result_text", "nb-unten": "self.nb_unten", "nb-tippen": "self.nb_tippen", "nb-tippen-zeile": "self.nb_tippen",
-    "nb-klass": '"klass"', "nb-notiz": '"notiz"', "nb-hinweis": '"hinweis"', "nb-nicht": '"nicht"', "nb-pruef": '"pruef"',
+    "nb-klass": '"klass"', "nb-notiz": '"notiz"', "nb-hermes": '"hermes"', "nb-hinweis": '"hinweis"', "nb-nicht": '"nicht"', "nb-pruef": '"pruef"',
     "nb-senf": '"senf"', "nb-senf-gruppe": '"senf_titel"', "nb-senf-titel": '"senf_titel"', "nb-senf-punkt": '"senf"', "nb-senf-nr": '"senf"',
     "nb-senf-text": '"senf"', "nb-senf-knopf": '"einarbeiten"', "nb-senf-sperre": '"sperre"', "br-schalter": "self.nb_birads_btn",
     "br-zeile": '"br"', "br-pruef": 'b.get("pruef")', "nd-neu": "self.nb_neu_btn",

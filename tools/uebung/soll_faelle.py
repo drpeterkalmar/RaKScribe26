@@ -403,6 +403,24 @@ def abdeckung(faelle, register=REGISTER, alt=ALT):
     return ohne, unbekannt, sorted(i for i in alt_ids if i not in gedeckt and i in ids)
 
 
+def aufnahmen_gleich(f, fall):
+    """Regel notiz-an-hermes: aufnahmen (gesprochen) müssen nach dem Abtrennen genau die ereignisse des Falls ergeben, die Notizen
+    soll_hermes; gerechnet wie Übung und Ordi vor dem Einarbeiten. → (grün?, Grund)"""
+    rest, notizen, hinweise = [], [], []
+    for a in fall["aufnahmen"]:
+        e = f.hermes(lambda nh, t=a: nh.trennen(t), fall["kuerzel"])
+        if not e:
+            return False, "„Notiz an Hermes“ ist aus"
+        rest += [e["rest"]] if e["rest"].strip() else []
+        notizen += e["notizen"]
+        hinweise += e["hinweise"]
+    for was, ist, soll in (("Befundteil", rest, [x["text"] for x in fall.get("ereignisse") or []]),
+                           ("Notiz an Hermes", notizen, fall["soll_hermes"]), ("Hinweis", hinweise, fall.get("soll_hermes_hinweise") or [])):
+        if ist != soll:
+            return False, f"{was} ≠ Soll: {ist}"
+    return True, ""
+
+
 def alle(quelle=None, pfad=SOLL):
     import befund_kette as BK  # noqa: PLC0415
     f = BK.fassung(quelle or os.path.join(REPO, "source_code"))
@@ -411,6 +429,8 @@ def alle(quelle=None, pfad=SOLL):
         try:
             ist = exe_ist(f, fall)
             ok, grund = vergleichen(fall, ist)
+            if ok and "aufnahmen" in fall:
+                ok, grund = aufnahmen_gleich(f, fall)
         except Exception as ex:   # noqa: BLE001
             ist, ok, grund = {"text": "", "hinweise": []}, False, f"{type(ex).__name__}: {ex}"[:200]
         aus.append({"id": fall["id"], "regeln": fall.get("regeln") or [], "ok": ok, "grund": grund, "ist": ist, "ereignisse": fall.get("ereignisse")})

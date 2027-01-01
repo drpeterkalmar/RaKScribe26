@@ -8606,6 +8606,25 @@
      "Cursorstellen: nur das Diktierte kommt dazu"
     ]
    }
+  },
+  {
+   "id": "notiz-an-hermes",
+   "titel": "„Notiz an Hermes: …“ (auch Hermi, verhört Hermann) am Satzanfang: alles bis zur Pause bzw. bis „Notiz Ende“ kommt nie in Befund, Überschrift, Ergebnis oder CAS und ändert am Befund nichts. Kleine Zeile „Notiz gespeichert: …“ mit Knopf „doch in den Befund“. Nicht sicher erkannt → der Satz bleibt im Befund, mit Hinweis. Abgelegt wird sofort, auch ohne EOL; Netz weg → lokal und nachgereicht. „Notiz: …“ bleibt die Notiz fürs Sekretariat.",
+   "quelle": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1",
+   "datum": "2027-01-01",
+   "status": "ergänzt",
+   "nur_rg": "Schalter notiz_hermes (Übung und Ordi rg); kp unverändert",
+   "pruefwort": {
+    "source_code/notiz_hermes.py": [
+     "def trennen("
+    ],
+    "nur_befund_regeln.json": [
+     "\"notiz_hermes\""
+    ],
+    "tests/offline/test_notiz_hermes.py": [
+     "doch in den Befund"
+    ]
+   }
   }
  ],
  "verworfen": [

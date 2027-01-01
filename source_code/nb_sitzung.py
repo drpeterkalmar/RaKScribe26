@@ -24,6 +24,7 @@ import re
 import threading
 import time
 
+import notiz_hermes as nh
 import nur_befund as nb
 
 SCHALTER_DATEI_STANDARD = "X:\\KaiScribe\\Daten\\nur_befund.json"
@@ -118,7 +119,7 @@ def ganz_schalter(pfad, kuerzel):
 # ───────────── kaiscribe-ordi-gleichstand-n1 (Georg 01.01.2027 „Am 7.1. … muss alles ganz gleich sein“) ─────────────
 # Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
 FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
-              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage")
+              "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes")
 
 
 def funktionen_schalter(pfad, kuerzel):
@@ -223,19 +224,24 @@ def birads_an_schreiben(pfad, kuerzel, an, jetzt=None):
 BIRADS_DIKTIERT = "Diktiertes Merkmal – anderes Merkmal antippen oder neu diktieren"
 
 
-def unten(st, feld="", birads_an=True, mehr=()):
+def unten(st, feld="", birads_an=True, mehr=(), hermes=(), hermes_hinweise=()):
     """Alles, was die Übung unter dem Befund zeigt (≡ App.tsx nb-unten), in derselben Reihenfolge und ungekürzt – nur die Zeilen,
     gezeichnet wird in RaKScribe.py. → [{"typ", "teile": [str | Knopf]}], Knopf = {"text", "an", "aus", "diktiert", "ev", "mehr"}:
-    ev = Ereignis (None = diktiertes Merkmal, nur Meldung), mehr = Zeile, deren übrige Merkmale auf-/zugeklappt werden."""
+    ev = Ereignis (None = diktiertes Merkmal, nur Meldung), mehr = Zeile, deren übrige Merkmale auf-/zugeklappt werden.
+    hermes = gespeicherte „Notizen an Hermes“ dieses Falls (kaiscribe-notiz-hermes-n1), hermes_hinweise = nicht sicher erkannt."""
     out = []
-    if st is None:
-        return out
 
     def knopf(text, ev=None, **kw):
         return dict({"text": text, "an": False, "aus": False, "diktiert": False, "ev": ev, "mehr": None}, **kw)
 
     def zeile(typ, *teile):
         out.append({"typ": typ, "teile": [t for t in teile if t]})
+    for n in hermes or ():
+        zeile("hermes", f"Notiz gespeichert: {n['text']}", knopf("doch in den Befund", {"art": "hermes_doch", "id": n["id"], "text": n["text"]}))
+    for h in hermes_hinweise or ():
+        zeile("hinweis", str(h))
+    if st is None:
+        return out
     b = (getattr(st, "birads", None) or {}) if birads_an else {}
     for z in b.get("zeilen") or []:
         zeile("br_titel", "Merkmale · " + str(z.get("titel") or ""))
@@ -583,6 +589,8 @@ class Sitzung:
         self.ereignisse, self.basis = [], ""
         self.letzter = None          # zuletzt von KaiScribe gesetzter Text (≠ Feld → von Hand geändert)
         self.stand = None
+        self.hermes, self.hermes_hinweise = [], []      # kaiscribe-notiz-hermes-n1: [{"id", "text", "e"}], nur Anzeige
+        self.hermes_neu, self.vorschau_da = [], False    # noch nicht abgelegt; Live-Vorschau steht im Feld
         self.offen = 0
         self.eol = nb.EolVormerkung()
         self.marke = None
@@ -911,6 +919,12 @@ class Sitzung:
         """Feld von Hand geändert → neue Ereignisliste; galt „Befund neu“, bleibt es dabei (nachdiktat.rendern)."""
         nd = getattr(self.stand, "nachdiktat", None) or {}
         return ([{"art": "nd_neu"}] if nd.get("neu") else []) + (klass_mitnehmen(self.stand) + birads_mitnehmen(self.stand) if self.ganz else [])
+
+    def hermes_trennen(self, text, vorlaeufig=False):
+        """„Notiz an Hermes: …“ vor dem Einarbeiten heraus (notiz_hermes.trennen); aus → Text unverändert."""
+        with self.ort():
+            an = nh.an(self.kuerzel)
+        return nh.trennen(text, vorlaeufig) if an else {"rest": text, "notizen": [], "hinweise": [], "leer": False}
 
     def vorschau(self, text, feld):
         """§2 laufender Abschnitt als Vorschau (nicht gemerkt). None = jetzt keine Vorschau (Feld von Hand geändert)."""

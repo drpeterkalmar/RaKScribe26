@@ -390,6 +390,8 @@ jobs:
         run: python tests/offline/test_mammo_befundkonstanz.py
       - name: Brust – Normalsätze und übernommener BI-RADS-Wert weichen einem diktierten Herd, Gegenproben, nur rg/Übung (kaiscribe-mammo-herd-normalsatz-n1)
         run: python tests/offline/test_mammo_herd_normalsatz.py
+      - name: „Notiz an Hermes“ – nie im Befund, Gegenproben, Ablage und Nachreichen, kp unverändert (kaiscribe-notiz-hermes-n1)
+        run: python tests/offline/test_notiz_hermes.py
 
 
       - name: Übung – Befund aus der Vidierliste per Diktat ändern (kaiscribe-nachdiktat-vidierliste-n1)

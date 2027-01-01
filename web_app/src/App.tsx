@@ -60,6 +60,7 @@ import { Resampler16k, Int16Puffer, float32ToInt16At16k, wavFromInt16, sliceWav 
 import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, geminiNoetig, versucheAnthropic, endgueltig } from './llmAnbieter.ts';  // Befund-KI-Anbieter (Standard Claude seit sonnet-n2)
 // kaiscribe-uebung-n1 (25.11.2026): Übungsmodus – gespiegelter Ordi-Tag vom VM-Dienst, nichts wird gesendet (Sperre: uebung.ts)
 import { befundUeberDienst } from './uebungKette.ts';
+import { hermesAn, hermesVerdacht, puffern, nachreichen, notfall, type HermesEintrag, type HermesNotiz } from './notizHermes.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
 import { nbAktiv, ndAn, ndNachHand, ndBestand, cursorErlaubt, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
@@ -1385,6 +1386,12 @@ export default function App() {
   const ohneFallRef = useLatest(ohneFall);
   const [nbStand, setNbStand] = useState<NbStand | null>(null);
   const nbNdRef = useRef<NbStand | null>(null);
+  // kaiscribe-notiz-hermes-n1: gespeicherte Notizen dieses Falls (nur Anzeige), noch nicht abgelegte, Stand vor der Live-Vorschau
+  const [nbHermes, setNbHermes] = useState<HermesNotiz[]>([]);
+  const [nbHermesHinweise, setNbHermesHinweise] = useState<string[]>([]);
+  const nbHermesNeuRef = useRef<{ n: HermesNotiz; tag: string; fall: UebungFall }[]>([]);
+  const nbHermesReinRef = useRef<boolean>(false);
+  const nbVorRef = useRef<{ st: NbStand | null; text: string } | null>(null);
   const nbRueckTextRef = useRef<string | null>(null);   // mit Strg+Z zurückgeholter Stand (#969)
   const nbAntRef = useRef<NbAntworten>({});   // diagnose-beschreibung-n1: KI-Antworten des Falls (Beschreibung aus Diagnose)
   const nbSttRef = useLatest<string[] | undefined>(nbStand?.stt_hinweise);   // Teil B §8: Senf-Fachwörter für die Spracherkennung
@@ -1588,6 +1595,7 @@ export default function App() {
   /** Stand des Dienstes übernehmen: Feld, Marken, Hinweise; Ziel-Befehl → als neue Einstellung merken; „Fertig“ → EOL. */
   const nbAnwenden = (st: NbStand, vorschau = false) => {
     const vorher = structuredReportRef.current;
+    if (!vorschau) nbVorRef.current = null; else nbVorRef.current ??= { st: nbNdRef.current, text: vorher };
     if (!vorschau && vorher !== st.text) rueckRef.current = vorher;
     structuredReportRef.current = st.text;
     nbLetzterRef.current = st.text; nbKlassRef.current = st.klass_vorschlag || []; nbBiradsRef.current = st.birads;
@@ -1708,6 +1716,63 @@ export default function App() {
     nbFertigPruefen();
     if (druckWunschRef.current && !nbAlle()) { druckWunschRef.current = false; setTimeout(() => druckOeffnenRef.current(), 0); }
   };
+  // ── kaiscribe-notiz-hermes-n1 (Georg 01.01.2027): „Notiz an Hermes: …“ nie im Befund, abgelegt auch ohne EOL ──
+  /** Abschnitt vor dem Einarbeiten teilen → Befundteil (leer = reine Notiz: kein Ereignis, Markierung/Cursor bleiben). */
+  const hermesHeraus = async (text: string): Promise<string> => {
+    const d = ueDienstRef.current, fall = ueFallRef.current, tag = ueTagRef.current;
+    if (!hermesAn(ueAngemeldet)) return text;
+    setNbHermesHinweise([]);
+    if (!d || !fall || !hermesVerdacht(text)) return text;
+    const fragen = () => d.notizTrennen(tag, fall.id, text);
+    try {
+      const e = await fragen().catch(() => new Promise(ok => window.setTimeout(ok, 800)).then(fragen));
+      if (!e.an) return text;
+      if (ueFallRef.current === fall) setNbHermesHinweise([...e.hinweise, ...(e.leer ? ['Notiz an Hermes war leer – nichts gespeichert'] : [])]);
+      nbHermesNeuRef.current.push(...e.notizen.map(n => ({ n, tag, fall })));
+      if (!e.rest.trim()) nbHermesReinRef.current = true;
+      return e.rest;
+    } catch {                          // Dienst weg: der Abschnitt bleibt im Befund UND liegt als Notiz im Browser zum Nachreichen
+      nbHermesNeuRef.current.push({ n: notfall(text), tag, fall });
+      return text;
+    }
+  };
+  const hermesNachreichen = () => {
+    const d = ueDienstRef.current;
+    if (d && hermesAn(ueAngemeldet)) void nachreichen(window.localStorage, ueAngemeldet, e => d.notizAblegen(e)).catch(() => undefined);
+  };
+  const hermesAblegen = () => {
+    const neu = nbHermesNeuRef.current;
+    if (!neu.length) return;
+    nbHermesNeuRef.current = [];
+    let gut = true;
+    for (const { n, tag, fall } of neu) {
+      const e: HermesEintrag = { ...n, tag, fall: fall.id, kuerzel: ueAngemeldet, befund: fall === ueFallRef.current ? structuredReportRef.current : '' };
+      if (!puffern(window.localStorage, e)) { gut = false; void ueDienstRef.current?.notizAblegen(e).catch(() => undefined); }
+    }
+    setNbHermes(l => [...l, ...neu.filter(x => x.fall === ueFallRef.current).map(x => x.n)]);
+    setStatusText(gut ? 'Notiz an Hermes gespeichert – steht nicht im Befund' : 'Notiz an Hermes wird gesendet …');
+    hermesNachreichen();
+  };
+  /** Die Live-Vorschau steht noch da, der Abschnitt war aber nur eine Notiz: letzter echter Stand zurück. */
+  const hermesVorschauWeg = () => {
+    const v = nbVorRef.current;
+    nbVorRef.current = null;
+    if (!v || structuredReportRef.current !== nbLetzterRef.current) return;
+    const rueck = rueckRef.current;
+    if (v.st && v.st.text === v.text) nbAnwenden({ ...v.st, meldungen: [] });
+    else { structuredReportRef.current = v.text; nbLetzterRef.current = v.text; setStructuredReport(v.text); }
+    rueckRef.current = rueck;
+  };
+  const hermesDoch = (n: HermesNotiz) => {
+    const fall = ueFallRef.current;
+    if (!fall) return;
+    setNbHermes(l => l.filter(x => x.id !== n.id));
+    nbCursorRef.current = null;
+    setTranscript(x => (x ? x + ' ' : '') + n.text);
+    nbSchritt(Promise.resolve({ art: 'diktat', text: n.text }));
+    puffern(window.localStorage, { ...n, tag: ueTagRef.current, fall: fall.id, kuerzel: ueAngemeldet, befund: structuredReportRef.current, zurueckgeholt: true });
+    hermesNachreichen();
+  };
   const nbNachdiktatRef = useRef<string>('');
   const nbSchritt = (quelle: Promise<NbEreignis | null>) => {
     nbOffenSetzen(nbOffenRef.current + 1);
@@ -1720,8 +1785,10 @@ export default function App() {
     nbKetteRef.current = nbKetteRef.current.then(async () => {
       const ev = await quelle.catch(() => null);
       if (ev && fall === ueFallRef.current) await nbRechnen(ev);
+      if (!ev && nbHermesReinRef.current) { nbHermesReinRef.current = false; if (fall === ueFallRef.current) hermesVorschauWeg(); }
     }).catch((err: unknown) => { setStatusText('⚠ Einarbeitung fehlgeschlagen: ' + fehlermeldung(err)); })
       .finally(() => {
+        hermesAblegen();
         nbOffenSetzen(nbOffenRef.current - 1); nbNachSchritt();
       });
   };
@@ -1816,14 +1883,30 @@ export default function App() {
     return rest.trim();
   };
   /** Getippter Satz (Übung ohne Mikrofon, Handy): genau wie ein diktierter Abschnitt. */
+  const nbTippCursor = (marke: boolean) => {
+    const k = nbKlickRef.current;
+    nbCursorFesthalten(!marke && k && jetztMs() - k.zeit < 60000 && (!ndBestand(nbNdRef.current) || k.text === structuredReportRef.current) ? k.pos : null, marke);
+  };
   const nbTippenSenden = () => {
     const t0 = nbTippen.trim();
     if (!t0 || !ueFallRef.current) return;
+    if (hermesAn(ueAngemeldet) && hermesVerdacht(t0)) {        // notiz-hermes-n1: erst teilen, der Befundteil geht wie getippt weiter
+      const m0 = nbMarkeRef.current || nbMarkeFesthalten();
+      const k0 = nbKlickRef.current, c0 = nbCursorRef.current;
+      nbTippCursor(!!m0);
+      setNbTippen('');
+      nbSchritt(hermesHeraus(t0).then(r => {
+        const rest = druckAusDiktat(r).trim();
+        if (!rest) { nbKlickRef.current ??= k0; nbCursorRef.current ??= c0; return null; }   // reine Notiz: Cursor bleibt, wie er war
+        setTranscript(x => (x ? x + ' ' : '') + rest);
+        return nbEreignisAus(rest, m0);
+      }));
+      return;
+    }
     const t = druckAusDiktat(t0);
     if (!t) { setNbTippen(''); druckWunschRef.current = false; druckOeffnen(); return; }
     const m = nbMarkeRef.current || nbMarkeFesthalten();
-    const k = nbKlickRef.current;
-    nbCursorFesthalten(!m && k && jetztMs() - k.zeit < 60000 && (!ndBestand(nbNdRef.current) || k.text === structuredReportRef.current) ? k.pos : null, !!m);
+    nbTippCursor(!!m);
     setNbTippen('');
     setTranscript(x => (x ? x + ' ' : '') + t);
     nbSchritt(Promise.resolve(nbEreignisAus(t, m)));
@@ -1858,7 +1941,10 @@ export default function App() {
         // grundgeruest-bau-c §12: Abschnitt-Zeiten in der Aufnahme + Wortzeitstempel (Zeile ↔ Ton im Schreibraum)
         const woerter: SttWort[] = [];
         const roh = (await transcribeAudio(wav, true, { ...sttKontext(lauf), woerter })).trim();
-        const t = applyMisheard(roh, MISHEARD_COMPILED).trim();
+        const t1 = applyMisheard(roh, MISHEARD_COMPILED).trim();
+        const t = (await hermesHeraus(t1)).trim();
+        if (t1 && !t) return null;            // reine Notiz an Hermes
+        if (t !== t1) woerter.length = 0;     // Wortzeiten gehören zum ganzen Abschnitt: ohne die Notiz keine
         if (!t) { setStatusText('⚠ Abschnitt nicht erkannt – bitte noch einmal diktieren'); return null; }
         setTranscript(x => (x ? x + ' ' : '') + t);
         const tb = druckAusDiktat(t);         // „Vorschau“ als eigener Satz → nach dem Einarbeiten öffnen
@@ -1881,6 +1967,7 @@ export default function App() {
     nbNdRef.current = null; nbRueckTextRef.current = null;
     nbKlassRef.current = []; nbEvRef.current = []; nbBasisRef.current = ''; nbAntRef.current = {}; nbLetzterRef.current = structuredReportRef.current;
     nbOffenSetzen(0); nbEolRef.current = new EolVormerkung(); setNbEolVor(false); nbFertigRef.current = false;
+    setNbHermes([]); setNbHermesHinweise([]); nbVorRef.current = null; hermesNachreichen();
     setNbMarke(null); nbAuswahlRef.current = null; nbCursorRef.current = null; nbKlickRef.current = null; setNbStand(null); setNbTippen('');
     setNbZiel(nbZielGemerkt); nbZielServerRef.current = nbZielGemerkt;
     const d = ueDienstRef.current;
@@ -1931,7 +2018,7 @@ export default function App() {
     const kette = !!c && ndBestand(nbNdRef.current) && c.text === c.letzter;   // Vidierliste: gleiche Rechnung wie nach dem Abschnitt
     void d.nurBefund(ueTagRef.current, f.id, c && kette ? [...nbEvRef.current, { art: 'cursor', text: t, pos: c.pos, gesehen: c.text }]
       : c ? [...ndNachHand(nbNdRef.current), { art: 'cursor', text: t, pos: c.pos, gesehen: c.text }]
-      : [...nbEvRef.current, nbEreignisAus(t, m)], c && !kette ? c.text : nbBasisRef.current, nbAntRef.current)
+      : [...nbEvRef.current, nbEreignisAus(t, m)], c && !kette ? c.text : nbBasisRef.current, nbAntRef.current, hermesAn(ueAngemeldet) && hermesVerdacht(t))
       .then(st => {
         if (nbOffenRef.current > 0 || statusRef.current !== 'recording' || f !== ueFallRef.current
           || structuredReportRef.current !== nbLetzterRef.current) return;
@@ -2611,6 +2698,13 @@ export default function App() {
           </div>
           {nbSicht && (
             <div className="nb-unten">
+              {nbAn && nbHermes.map(n => (
+                <div key={n.id} className="nb-hermes">Notiz gespeichert: {n.text}{' '}
+                  <button className="nb-senf-knopf" disabled={!ueFall || status === 'processing'} title="Steht nicht im Befund – ein Klick schreibt den Satz doch hinein"
+                    onMouseDown={e => e.preventDefault()} onClick={() => hermesDoch(n)}>doch in den Befund</button>
+                </div>
+              ))}
+              {nbAn && nbHermesHinweise.map(h => <div key={h} className="nb-hinweis">{h}</div>)}
               {brUnten.map(({ z, i }) => (   /* beim Bearbeiten steht die Auswahl unter dem Feld, sonst direkt unter dem Satz */
                 <div key={z.id} className="br-unten" onMouseDown={e => e.preventDefault()} onClick={brKlick} dangerouslySetInnerHTML={{ __html: brHtml(i, true) }} />
               ))}

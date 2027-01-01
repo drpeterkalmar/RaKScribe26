@@ -16,6 +16,7 @@ Georg 15.12.2026: „Ich will in der Ordi aber auch jene Version sehen die ich b
  9  Fehler beim Einarbeiten → Abschnitt wörtlich angehängt (nichts geht verloren)
 14  Abbrechen mit offener/pausierter Aufnahme → nächster Fall mit Gerüst, nichts vom alten (kaiscribe-abbrechen-pause-n1)
 15  Startansicht ohne Fall: Nur-Befund-Ansicht „Bitte Fall wählen“, Diktieren ohne Patient über ⋯ (kaiscribe-startansicht-n1)
+16  „Notiz an Hermes“: nie im Befund, Ablage auch ohne EOL, X: weg → lokal, „doch in den Befund“, kp (kaiscribe-notiz-hermes-n1)
 Synthetische Texte, keine Patientendaten.  Aufruf: python3 tests/offline/test_nur_befund_exe_ui.py"""
 import json
 import os
@@ -1191,6 +1192,81 @@ check("16: ohne Cursor: nichts geändert, Hinweis unten", app.result_text.text =
 app.cas_abbrechen()
 S.pump(app, lambda: False, 0.3)
 nd16.AN_ORDI = []
+
+# ───────────────────────────── 17. „Notiz an Hermes“ (kaiscribe-notiz-hermes-n1) ─────────────────────────────
+nh = mod._nh
+NOTIZEN, mod.USER_KEY_DIR = os.path.join(DATEN, "notizen_hermes"), tempfile.mkdtemp(prefix="rks_nb_puffer_")
+mod.CFG.notizen_hermes = NOTIZEN
+PUFFER = os.path.join(mod.USER_KEY_DIR, "notizen_hermes")
+da_echt, DA = cas._laufwerk_da, [False]
+cas._laufwerk_da = lambda p: DA[0]
+
+
+class KiSpaeter:
+    """KI antwortet während dieses Teils nicht: es zählt der sofort stehende Befund."""
+    anbieter, sender, namen, zuletzt = "anthropic", object(), [], "attrappe"
+
+    def __call__(self, *_a, **_k):
+        time.sleep(60)
+        raise OSError("spät")
+
+    def name(self):
+        return "attrappe"
+
+
+ki_vorher, mod.KI_GEN = mod.KI_GEN, KiSpaeter()
+
+
+def abgelegt(ordner=NOTIZEN):
+    return [e for t in (os.listdir(ordner) if os.path.isdir(ordner) else []) for e in nh.lesen(ordner, t)]
+
+
+def sagen(app, text):
+    DIKTAT[0] = text
+    if app._job.zustand == "PAUSED":
+        app.sm_record()
+    else:
+        app.toggle_recording()
+    aufnehmen(app, len(app._aufnahme.puffer) + 10 if app._aufnahme is not None else 10)
+    pause(app)
+    return app.result_text.text
+
+
+app = neue_app()
+app._hermes_uhr = 1                       # 60-s-Takt hier nicht – pump() kennt keine Wartezeit
+oeffnen(app, "20270107001", "h1", KNIE)
+vor = sagen(app, "Mäßige Gonarthrose.")
+ev0 = len(app._nb.ereignisse)
+nach = sagen(app, "Notiz an Hermes: Bitte den Satz zum Meniskus kürzer.")
+check("17: reine Notiz: Befund Zeichen für Zeichen gleich, kein Ereignis", nach == vor and len(app._nb.ereignisse) == ev0, nach)
+check("17: … steht neben dem Befund, nicht im Diktat", [n["text"] for n in app._nb.hermes] == ["Bitte den Satz zum Meniskus kürzer."]
+      and "Hermes" not in app.transcript_text.text and "Hermes" not in app._nb_diktat, app.transcript_text.text)
+check("17: X: nicht erreichbar → liegt lokal, auch ohne EOL", not abgelegt() and len(abgelegt(PUFFER)) == 1, abgelegt(PUFFER))
+DA[0] = True
+t = sagen(app, "Kein Gelenkerguss. Notiz an Hermes: Das fehlt in der Liste. Notiz Ende. Patella alta.")
+check("17: Befund vor und nach der Notiz eingearbeitet, Notiz nicht", "Kein Gelenkerguss" in t and "Patella alta" in t and "Liste" not in t, t)
+S.pump(app, lambda: len(abgelegt()) == 2 and not nh.offen(PUFFER), 5)
+l = abgelegt()
+check("17: X: wieder da → beide abgelegt, lokal leer", len(l) == 2 and not nh.offen(PUFFER), l)
+n = next((x for x in l if "Liste" in x["notiz"]), {})
+check("17: Ablage mit Fall, Kürzel, Untersuchung und KaiScribe-Text dazu", n.get("fall") == "20270107001" and n.get("kuerzel") == "rg"
+      and n.get("ort") == "ordi" and n.get("untersuchung") == ["Kniegelenk re. 2 Ebenen"] and n.get("befund") == t, n)
+t = sagen(app, "Notiz an Hermelin: Kleine Bakerzyste.")
+check("17: nicht sicher erkannt → Satz im Befund, Hinweis daneben", "akerzyste" in t and app._nb.hermes_hinweise and len(app._nb.hermes) == 2, t)
+x = app._nb.hermes[0]
+x["text"] = "Freier Gelenkkörper."
+app._hermes_doch(app._nb, {"art": "hermes_doch", "id": x["id"], "text": x["text"]})
+S.pump(app, lambda: any(e["zurueckgeholt"] for e in abgelegt()), 5)
+check("17: „doch in den Befund“ → eingearbeitet, Ablage vermerkt, Zeile weg", "elenkkörper" in app.result_text.text and len(app._nb.hermes) == 1
+      and [e["id"] for e in abgelegt() if e["zurueckgeholt"]] == [x["id"]], app.result_text.text)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.3)
+check("17: Abbrechen: Notizen bleiben abgelegt", len(abgelegt()) == 2)
+oeffnen(app, "20270107002", "h2", KNIE)
+check("17: nächster Fall: keine alte Notiz", app._nb is not None and not app._nb.hermes and not app._nb.hermes_hinweise)
+app.cas_abbrechen()
+S.pump(app, lambda: False, 0.3)
+cas._laufwerk_da, mod.KI_GEN = da_echt, ki_vorher
 
 src = (HIER.parents[1] / "source_code" / "RaKScribe.py").read_text(encoding="utf-8")
 check("Selbsttest-Phasen für den Windows-UI-Test (Nur Befund) vorhanden",

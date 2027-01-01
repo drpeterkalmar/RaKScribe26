@@ -68,8 +68,8 @@ def bauen(ziel=ZIEL):
                     rows.append([Paragraph(t(z.get("vorher_text") or z["vorher"] or "–"), klein),
                                  Paragraph(f'<b>„{t(z["sagen"])}“</b>' + (" " + marke if z.get("uebung") else ""), norm), Paragraph(t(z["steht"]), klein)])
                 tab = Table(rows, colWidths=[breite * .6, breite * .4] if a.get("breit") else [breite * .27, breite * .42, breite * .31])
-                tab.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -1), .5, linie), ("TOPPADDING", (0, 0), (-1, -1), 2),
-                                         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.8), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                tab.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -1), .5, linie), ("TOPPADDING", (0, 0), (-1, -1), 1.6),
+                                         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
                                          ("BACKGROUND", (0, 0) if a.get("breit") else (1, 1), (0 if a.get("breit") else 1, -1), colors.HexColor("#eef5fb"))]))
                 block.append(tab)
             if a.get("liste"):

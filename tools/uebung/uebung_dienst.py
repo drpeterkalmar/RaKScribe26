@@ -31,6 +31,7 @@ Protokoll: nur Zähler (zaehler.json), nie Inhalte.
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import mimetypes
@@ -333,6 +334,47 @@ class Dienst:
         if e["aktion"] == "nachbefund":              # die Brücke hängt den Nachtrag unten an den vorhandenen Befund
             text = info["alt"] + "\n\n\n" + text
         return text, e.get("hinweis") or "", 200
+
+    def hermes_vorschau(self, ereignisse, version, kuerzel):
+        """Live-Vorschau: „Notiz an Hermes: …“ auch im laufenden Abschnitt (letztes Ereignis) nie im Befund zeigen."""
+        quelle, _f = self.ks_quelle(version)
+        if not quelle or not ereignisse or ereignisse[-1].get("art") not in ("diktat", "ersetzen", "cursor"):
+            return ereignisse
+        e = BK.fassung(quelle).hermes(lambda nh: nh.trennen(ereignisse[-1]["text"], vorlaeufig=True), kuerzel)
+        if e is None:
+            return ereignisse
+        return ereignisse[:-1] + ([dict(ereignisse[-1], text=e["rest"])] if e["rest"].strip() else [])
+
+    def hermes(self, tag, fall, kuerzel, body, version):
+        """kaiscribe-notiz-hermes-n1 (Georg Riegler 01.01.2027). aktion „trennen“: Abschnitt → Befundteil + Notizen (Rechnung der
+        Fassung, wie die EXE); „ablegen“: eine Notiz nach <basis>/notizen_hermes (Format: source_code/notiz_hermes.py)."""
+        quelle, fassung = self.ks_quelle(version)
+        if not quelle:
+            return None
+        text = str(body.get("text") or "")[:20000]
+        if body.get("aktion") == "trennen":
+            def trennen(nh):
+                e = nh.trennen(text)
+                zeit = datetime.datetime.now().isoformat(timespec="seconds")
+                return dict(e, an=True, notizen=[{"id": nh.kennung(), "zeit": zeit, "text": n} for n in e["notizen"]])
+            return BK.fassung(quelle).hermes(trennen, kuerzel) or {"an": False, "rest": text, "notizen": [], "hinweise": [], "leer": False}
+        jetzt = datetime.datetime.now()
+        try:
+            zeit = datetime.datetime.fromisoformat(str(body.get("zeit") or ""))
+            if zeit.tzinfo is not None or abs(zeit - jetzt) > datetime.timedelta(days=30):
+                zeit = jetzt
+        except ValueError:
+            zeit = jetzt
+
+        def ablegen(nh):
+            e = nh.eintrag(text, kuerzel, "uebung", str(fall.get("id") or ""), str(body.get("befund") or "")[:60000],
+                           fall.get("untersuchungen") or [x.get("text") or x.get("kurz") for x in fall.get("leistungen") or []],
+                           fassung, falltag=tag, jetzt=zeit, id_=str(body.get("notiz_id") or ""))
+            if body.get("zurueckgeholt"):
+                e["zurueckgeholt"] = jetzt.isoformat(timespec="seconds")
+            nh.schreiben(os.path.join(self.basis, "notizen_hermes"), e)
+            return {"ok": True}
+        return BK.fassung(quelle).hermes(ablegen, kuerzel)
 
     def nur_befund(self, tag, fid, ereignisse, version=None, basis="", kuerzel="", antworten=None, bestand=None):
         """kaiscribe-grundgeruest-bau-a: Befund rechts in der Nur-Befund-Ansicht (rg) mit nur_befund der Fassung (wie die
@@ -1202,6 +1244,8 @@ class Handler(BaseHTTPRequestHandler):
             if not d.fall(tag, self._variante(q), fid, k):
                 return self._json(404, {"fehler": "fall"})
             try:
+                if body.get("vorschau"):
+                    ereignisse = d.hermes_vorschau(ereignisse, self._version_der_anfrage(k, body), k)
                 erg = d.nur_befund(tag, fid, ereignisse, self._version_der_anfrage(k, body), basis=basis, kuerzel=k,
                                    antworten=antworten, bestand=str(body.get("bestand") or "")[:60000])
             except Exception as ex:   # noqa: BLE001
@@ -1211,6 +1255,20 @@ class Handler(BaseHTTPRequestHandler):
             if erg.get("nachdiktat"):               # der Browser braucht nur die Schalter, den Text hat er schon
                 erg["nachdiktat"] = {x: erg["nachdiktat"].get(x) for x in ("aktiv", "neu", "gesperrt")}
             return self._json(200, erg)
+        if u.path == "/api/notiz":          # kaiscribe-notiz-hermes-n1: „Notiz an Hermes: …“ trennen bzw. ablegen
+            tag, fid = str(body.get("tag") or ""), str(body.get("id") or "")
+            if not K.TAG_RE.match(tag) or not K.FALL_RE.match(fid) or body.get("aktion") not in ("trennen", "ablegen") \
+                    or body["aktion"] == "ablegen" and (not str(body.get("text") or "").strip()
+                                                        or not re.fullmatch(r"[0-9a-z]{6,32}", str(body.get("notiz_id") or ""))):
+                return self._json(400, {"fehler": "eingabe"})
+            fall = d.fall(tag, self._variante(q), fid, k)
+            if not fall:
+                return self._json(404, {"fehler": "fall"})
+            try:
+                erg = d.hermes(tag, fall, k, body, self._version_der_anfrage(k, body))
+            except Exception as ex:   # noqa: BLE001 – nie Inhalte
+                return self._json(500, {"fehler": "notiz", "art": type(ex).__name__})
+            return self._json(200, erg) if erg else self._json(409, {"fehler": "aus"})
         if u.path == "/api/birads":                # kaiscribe-birads-auswahl-n1: Knopf „BI-RADS ein/aus“, je Kürzel gemerkt
             if not isinstance(body.get("an"), bool):
                 return self._json(400, {"fehler": "eingabe"})

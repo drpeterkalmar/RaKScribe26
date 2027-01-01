@@ -438,9 +438,9 @@ roh_d = (UE / "uebung_dienst.py").read_text(encoding="utf-8")
 import re as _re  # noqa: E402
 api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', roh_d)))
 check("SPERRE: Dienst kennt genau diese Endpunkte (n2: /api/korrektur, versionen-n1: /api/version, "
-      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, birads-auswahl-n1: /api/birads, nachdiktat-vidierliste-n1: /api/bestand)",
+      "cas-leistungen-n1: /api/befund, grundgeruest-bau-a: /api/nurbefund + /api/nbziel, birads-auswahl-n1: /api/birads, nachdiktat-vidierliste-n1: /api/bestand, notiz-hermes-n1: /api/notiz)",
       api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/bestand", "/api/birads", "/api/faelle", "/api/fall", "/api/korrektur",
-              "/api/live", "/api/loesung", "/api/nbziel", "/api/nurbefund", "/api/status", "/api/stt", "/api/tage",
+              "/api/live", "/api/loesung", "/api/nbziel", "/api/notiz", "/api/nurbefund", "/api/status", "/api/stt", "/api/tage",
               "/api/version", "/api/word"], api)
 # cas-leistungen-n1: befund_kette.py selbst importiert nur Stdlib + den KaiScribe-Code der Fassung (der kein Netz öffnet,
 # weil der Modell-Aufruf übergeben wird – Laufzeit-Beleg: tests/offline/test_uebung_befund_kette.py)
@@ -452,7 +452,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "llm_anbieter", "pipeline", "ibl_bausteine", "misheard",
                  "befundfeld", "normalgeruest", "nur_befund",
                  "schreibplatz", "re", "satz_bibliothek", "befund_texte",   # wortlaut-zusammenfassen-n1: reine Textregeln (Sperre unten)
-                 "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
+                 "notiz_hermes", "voruntersuchung",   # §14 besprochenes-bauen-n2: Mammo-Gerüst-Prüfzeile erkennen (ohne Netz)
                  "widerspruchssperre",   # kaiscribe-widerspruchssperre-n1: reine Textregeln (Stdlib, siehe unten)
                  "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
                  "befund_texte",   # kaiscribe-wortlaut-alle-befunde-n1: reine Textregeln (Stdlib, siehe unten)
@@ -510,6 +510,11 @@ _ra_imp = {a.name.split(".")[0] for n in ast.walk(_ram) if isinstance(n, ast.Imp
     {n.module.split(".")[0] for n in ast.walk(_ram) if isinstance(n, ast.ImportFrom) and n.module}
 check("SPERRE statisch: rho_auto nur Stdlib + Befund-Regeln (ohne Netz/Unterprozess)",
       _ra_imp <= {"__future__", "json", "os", "re", "threading", "time", "befund_regeln"}, _ra_imp)
+_nhm = ast.parse((ROOT / "source_code" / "notiz_hermes.py").read_text(encoding="utf-8"))
+_nh_imp = {a.name.split(".")[0] for n in ast.walk(_nhm) if isinstance(n, ast.Import) for a in n.names} | \
+    {n.module.split(".")[0] for n in ast.walk(_nhm) if isinstance(n, ast.ImportFrom) and n.module}
+check("SPERRE statisch: notiz_hermes nur Stdlib + Schalter (ohne Netz/Unterprozess)",
+      _nh_imp <= {"__future__", "datetime", "difflib", "json", "os", "re", "threading", "uuid", "nur_befund"}, _nh_imp)
 _skm = ast.parse((ROOT / "source_code" / "schluckakt.py").read_text(encoding="utf-8"))
 _sk_imp = {a.name.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.Import) for a in n.names} | \
     {n.module.split(".")[0] for n in ast.walk(_skm) if isinstance(n, ast.ImportFrom) and n.module}

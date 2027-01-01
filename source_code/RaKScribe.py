@@ -59,6 +59,7 @@ import umzug as _umzug  # kaiscribe-umzug-n1-exe: %APPDATA%\\RaKScribe → KaiSc
 import lebenszeichen as _lz  # kaiscribe-autostart-ueberall-n1: Wächter-Zeilen mit PC/Benutzer + Lebenszeichen je Minute auf X:
 import nervensono as _ns  # kaiscribe-nervensono-n1: Nervendiktat im ganzen System (Arzt-Schalter NERVENSONO)
 import normalgeruest as _ng  # kaiscribe-geruest-unauffaellig-plaza-n1: Normal-Gerüst, Sprachbefehle, Live-Check rechts
+import notiz_hermes as _nh      # kaiscribe-notiz-hermes-n1: „Notiz an Hermes: …“ nie im Befund, je Notiz eine Datei auf X:
 import tagesliste_ordi as _tlo  # kaiscribe-besprochenes-bauen-n3: §9 Tagesliste Wortlaute auch aus der Ordi (X:, maskiert)
 import plaza_mitlauf as _plaza  # kaiscribe-geruest-n2: Plaza-Mitlauf (nur lesen/protokollieren)
 import kompakt as _kp  # kaiscribe-kompakt-n1: KaiScribe Kompakt – ein Fenster, vorbefüllt (Senf/IB Lab/Vara), Lämpchen
@@ -569,6 +570,7 @@ LEKTOR_POOL = set()       # Vorlagen-/Bausteinsätze (Wächter + „reiner Norma
 STT_WAHL = None           # kaiscribe-transcribe1-umstellung-n1: stt.WahlSchalter (X:\KaiScribe\Daten\spracherkennung.json)
 _T1_CREDS = None
 _T1_TOKEN_CACHE = _keys.SttTokenCache()
+_HERMES_LOCK = threading.Lock()
 _T1_SPERRE = threading.Lock()
 
 
@@ -3421,6 +3423,8 @@ class RaKScribeApp(ctk.CTk):
                 log_exception("[NURBEFUND] Abschnitt nicht eingearbeitet – wird wörtlich angehängt")
                 self._kurzhinweis("⚠ Nur Befund: Abschnitt wörtlich angehängt – bitte prüfen", 10000)
                 job["nb"], job["ziel"] = False, None
+                text = job.get("nb_rest", text)
+                self._hermes_ablegen(self._nb)
         self._erg_offen = max(0, getattr(self, "_erg_offen", 0) - 1)
         self._erg_jobs = [j for j in getattr(self, "_erg_jobs", []) if j is not job]
         if not self._job.aktuell(gen):
@@ -5663,7 +5667,7 @@ class RaKScribeApp(ctk.CTk):
         t = self.nb_unten_text._textbox
         t.configure(cursor="arrow", takefocus=0, spacing1=2, spacing3=2)
         for typ, farbe in (("br_titel", TEXT_MUTED), ("br", TEXT_PRIMARY), ("hinweis", WARN_AMBER), ("nicht", WARN_AMBER),
-                           ("pruef", RECORDING_RED), ("klass", TEXT_MUTED), ("notiz", WARN_AMBER), ("senf_titel", TEXT_MUTED),
+                           ("pruef", RECORDING_RED), ("klass", TEXT_MUTED), ("notiz", WARN_AMBER), ("hermes", TEXT_MUTED), ("senf_titel", TEXT_MUTED),
                            ("senf", TEXT_PRIMARY)):
             t.tag_configure("z_" + typ, foreground=farbe, lmargin1=6, lmargin2=18)
         t.tag_configure("knopf", background=BORDER_COLOR, foreground=TEXT_PRIMARY)
@@ -5682,7 +5686,7 @@ class RaKScribeApp(ctk.CTk):
         s = getattr(self, "_nb", None)
         da = bool(s is not None and s.ganz and getattr(self, "_nb_ansicht", False) and not getattr(self, "_kompakt", False))
         zeilen = _nbs.unten(s.stand, self.result_text.get("1.0", "end-1c"), getattr(self, "_nb_birads_an", True),
-                            getattr(self, "_nb_mehr", None) or ()) if da else []
+                            getattr(self, "_nb_mehr", None) or (), s.hermes, s.hermes_hinweise) if da else []
         self._nb_unten_zeilen = zeilen
         if not getattr(self, "_nb_widgets", False) or getattr(self, "nb_unten", None) is None:
             return
@@ -5771,6 +5775,8 @@ class RaKScribeApp(ctk.CTk):
         if ev is None:
             self._kurzhinweis(_nbs.BIRADS_DIKTIERT, 5000)
             return "break"
+        if ev["art"] == "hermes_doch":
+            return self._hermes_doch(s, ev)
         if ev["art"] == "doch":
             s.cursor = None                       # Zurückgeholtes ordnet KaiScribe selbst ein
         self._nb_schritt(dict(ev), "Klick " + ev["art"])
@@ -5806,6 +5812,7 @@ class RaKScribeApp(ctk.CTk):
 
     def _nb_getippt(self, text):
         s = self._nb
+        text = self._hermes_heraus(s, text)
         text, alt = _nbs.alte_ansicht_heraus(text)
         druck = False
         if self._druck_an():
@@ -5825,6 +5832,7 @@ class RaKScribeApp(ctk.CTk):
             self._nb_diktat = (getattr(self, "_nb_diktat", "") + " " + text).strip()
             self._nb_protokolliert = False
             self._nb_getippt_los(s, text, marke, time.monotonic() + 60)
+        self._hermes_ablegen(s)
         if druck:
             self._druck_vorschau("Tippzeile")
         if alt:
@@ -6063,6 +6071,7 @@ class RaKScribeApp(ctk.CTk):
             return False
         self._nb, self._nb_warten = s, []
         self._nb_klick, self._nb_mehr = None, []
+        self._hermes_nachreichen()
         self._nb_layout(True)
         self._nb_anwenden(st, schritt=False)
         self._ibl_geruest_text = self.result_text.get("1.0", "end-1c")   # unberührtes Gerüst (Fall ohne Diktat)
@@ -6363,6 +6372,7 @@ class RaKScribeApp(ctk.CTk):
         if vorschau:
             return
         if s is not None:
+            s.vorschau_da = False
             s.cursor_angezeigt(anzeige)       # dieselbe Stelle im neuen Text (Nummern, KI-Ergebnis)
         self._befund_wartet, self._gesendet = True, False
         self._cas_hinweise_zeigen(list(st.hinweise or []))
@@ -6599,7 +6609,10 @@ class RaKScribeApp(ctk.CTk):
         s = self._nb
         st, alt = None, False
         druck = False
+        gesagt = text
         if text and s is not None:
+            text = self._hermes_heraus(s, text)
+            job["nb_rest"] = text                # geht beim Einarbeiten etwas schief: nur der Befundteil wird wörtlich angehängt
             rest, alt = _nbs.alte_ansicht_heraus(text)
             if alt and self._kp_kette_aktiv():   # kp-evolution-kompakt-n1: Kompakt kennt keine „alte Ansicht“ (⋯ → Vollansicht)
                 rest, alt = text, False
@@ -6611,6 +6624,9 @@ class RaKScribeApp(ctk.CTk):
                 ton = {"ton": [round(job["s"] / self.samplerate, 3), round(job["e"] / self.samplerate, 3)]}
                 st = s.ereignis(_nbs.ereignis_aus(rest.strip(), job.get("marke"), ton), feld)
         # ab hier keine Ausnahme mehr möglich, die den Abschnitt verlieren könnte
+        notiz = bool(s is not None and (s.hermes_neu or gesagt and not text))
+        if st is None:
+            self._nb_vorschau_weg()              # reine Notiz: der Befund steht wieder da wie vor dem Abschnitt
         self._erg_offen = max(0, getattr(self, "_erg_offen", 0) - 1)
         self._erg_jobs = [j for j in getattr(self, "_erg_jobs", []) if j is not job]
         if text:
@@ -6633,11 +6649,14 @@ class RaKScribeApp(ctk.CTk):
             self._nb_anwenden(st)
             self._nb_cursor_zeigen()
             self._nb_beschreiben(st)
+        elif notiz:
+            log("[NURBEFUND] Abschnitt war nur eine Notiz an Hermes")
         elif text and not alt and not druck:
             log("[NURBEFUND] Abschnitt ohne Befundtext")
         elif not job["leer"] and not text:
             log("[NURBEFUND] Abschnitt nicht erkannt – nichts eingearbeitet (Aufnahme bleibt erhalten)")
             self._kurzhinweis("⚠ Abschnitt nicht erkannt – bitte noch einmal diktieren", 10000)
+        self._hermes_ablegen(s)
         if alt:
             self._nb_alte_ansicht("Sprache")
         self._nb_warten_abarbeiten()
@@ -6728,8 +6747,129 @@ class RaKScribeApp(ctk.CTk):
             if getattr(self, "_nb_diktat", "") and not getattr(self, "_nb_protokolliert", False):
                 log("[NURBEFUND] Auftrag zu ohne Stopp – Lauf-Protokoll wird geschrieben")
                 self._nb_lauf_protokoll(warten=warten)
+            if getattr(getattr(self, "_nb", None), "hermes", None):
+                self._hermes_nachreichen(warten=min(warten, 2.0))
         except Exception:
             log_exception("[NURBEFUND] Lauf-Protokoll beim Schließen")
+
+    # ── kaiscribe-notiz-hermes-n1 (Georg 01.01.2027): „Notiz an Hermes: …“ ──
+    def _hermes_heraus(self, s, text):
+        """Notiz aus einem Abschnitt nehmen (vor jedem Einarbeiten) → Befundteil; abgelegt wird gleich danach."""
+        if s is None or not text:
+            return text
+        try:
+            e = s.hermes_trennen(text)
+        except Exception:
+            log_exception("[HERMES] Notiz trennen – Text bleibt im Befund")
+            return text
+        s.hermes_hinweise = list(e["hinweise"])
+        s.hermes_neu += [{"id": _nh.kennung(), "text": n} for n in e["notizen"]]
+        if e["leer"]:
+            s.hermes_hinweise.append("Notiz an Hermes war leer – nichts gespeichert")
+        return e["rest"]
+
+    def _hermes_ordner(self):
+        """→ (Ablage auf X:, lokaler Puffer); Selbsttest ohne eigenen Ordner: (None, None)."""
+        ziel = self._nb_datei("KAISCRIBE_NOTIZEN_HERMES", "notizen_hermes", _nh.ORDNER_STANDARD)
+        if os.environ.get("RAKSCRIBE_SELFTEST"):
+            return (ziel, ziel + "_puffer") if ziel and ziel != "aus" else (None, None)
+        return ziel if ziel and ziel != "aus" else None, os.path.join(USER_KEY_DIR, "notizen_hermes")
+
+    def _hermes_ablegen(self, s):
+        """Neue Notizen sofort lokal sichern und anzeigen, dann im Hintergrund nach X: – auch ohne EOL."""
+        if s is None or not s.hermes_neu:
+            if s is not None and s.hermes_hinweise:
+                self._nb_unten_zeigen()
+            return
+        neu, s.hermes_neu = s.hermes_neu, []
+        a = getattr(self, "_cas", None)
+        gut = True
+        for n in neu:
+            try:
+                n["e"] = _nh.eintrag(n["text"], s.kuerzel, "ordi", s.nr, self.result_text.get("1.0", "end-1c"),
+                                     [str((x or {}).get("text") or "") for x in s.leistungen or getattr(a, "leistungen", None) or []],
+                                     app_version(), os.environ.get("COMPUTERNAME", ""), id_=n["id"])
+                gut = self._hermes_sichern(n["e"]) and gut
+            except Exception as e:                # nie Inhalte ins Log
+                gut = False
+                log(f"[HERMES] Notiz nicht gesichert ({type(e).__name__})")
+            s.hermes.append(n)
+        log(f"[HERMES] {len(neu)} Notiz(en) gespeichert")
+        self._kurzhinweis("Notiz an Hermes gespeichert – steht nicht im Befund" if gut
+                          else "⚠ Notiz an Hermes konnte nicht gespeichert werden", 5000 if gut else 12000)
+        self._nb_unten_zeigen()
+
+    def _hermes_sichern(self, e):
+        ziel, puffer = self._hermes_ordner()
+        if puffer is None:
+            return True                           # Selbsttest: nur Anzeige
+        try:
+            _nh.puffern(puffer, e)
+        except OSError as x:                      # eigene Platte geht nicht: gleich nach X:
+            log(f"[HERMES] Puffer nicht beschreibbar ({type(x).__name__}) – direkt ablegen")
+            if not ziel or not _cas._laufwerk_da(ziel):
+                return False
+            _nh.schreiben(ziel, e)
+            return True
+        self._hermes_nachreichen()
+        return True
+
+    def _hermes_nachreichen(self, warten=0.0):
+        """Puffer → X: im Hintergrund (nach jeder Notiz, beim Öffnen eines Falls, sonst alle 60 s, solange etwas offen ist)."""
+        try:
+            ziel, puffer = self._hermes_ordner()
+            if puffer is None or not os.path.isdir(puffer):
+                return
+            t = getattr(self, "_hermes_faden", None)
+            if t is None or not t.is_alive():
+                def lauf():
+                    with _HERMES_LOCK:
+                        gut, offen = _nh.nachreichen(puffer, ziel, _cas._laufwerk_da)
+                    if gut:
+                        log(f"[HERMES] {gut} Notiz(en) abgelegt")
+                    if offen:
+                        log(f"[HERMES] {offen} Notiz(en) warten lokal (X: nicht erreichbar)")
+                t = self._hermes_faden = threading.Thread(target=lauf, daemon=True)
+                t.start()
+            if warten:
+                t.join(warten)
+                return
+            if getattr(self, "_hermes_uhr", None) is None:
+                self._hermes_uhr = self.after(60000, self._hermes_runde)
+        except Exception:
+            log_exception("[HERMES] nachreichen")
+
+    def _hermes_runde(self):
+        self._hermes_uhr = None
+        _ziel, puffer = self._hermes_ordner()
+        if puffer and _nh.offen(puffer):
+            self._hermes_nachreichen()
+
+    def _hermes_doch(self, s, ev):
+        """Knopf „doch in den Befund“: wie diktiert einarbeiten, Ablage vermerkt es."""
+        n = next((x for x in s.hermes if x["id"] == ev["id"]), None)
+        if n is None:
+            return "break"
+        s.hermes.remove(n)
+        s.cursor = None
+        self._nb_diktat = (getattr(self, "_nb_diktat", "") + " " + n["text"]).strip()
+        self._nb_protokolliert = False
+        self._nb_schritt(_nbs.ereignis_aus(n["text"]), "Notiz doch in den Befund")
+        try:
+            n["e"]["zurueckgeholt"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+            self._hermes_sichern(n["e"])
+        except Exception as e:
+            log(f"[HERMES] Vermerk nicht gesichert ({type(e).__name__})")
+        self._nb_unten_zeigen()
+        return "break"
+
+    def _nb_vorschau_weg(self):
+        """Steht noch eine Live-Vorschau da, der Abschnitt bringt aber nichts in den Befund: letzter echter Stand zurück."""
+        s = self._nb
+        if s is None or s.stand is None or not s.vorschau_da or s.hand_geaendert(self.result_text.get("1.0", "end-1c")):
+            return
+        s.vorschau_da = False
+        self._nb_anwenden(s.stand, schritt=False, vorschau=True)
 
     def _nb_vorschau(self):
         """§2 Live während des Sprechens: laufender Abschnitt als Vorschau (nicht gemerkt), nur wenn nichts offen ist."""
@@ -6745,9 +6885,13 @@ class RaKScribeApp(ctk.CTk):
             if not t or t == getattr(self, "_nb_vorschau_text", ""):
                 return
             self._nb_vorschau_text = t
-            st = s.vorschau(apply_misheard(t), self.result_text.get("1.0", "end-1c"))
+            t = s.hermes_trennen(apply_misheard(t), vorlaeufig=True)["rest"]
+            if not t.strip():
+                return self._nb_vorschau_weg()
+            st = s.vorschau(t, self.result_text.get("1.0", "end-1c"))
             if st is not None:
                 self._nb_anwenden(st, schritt=False, vorschau=True)
+                s.vorschau_da = True
         except Exception:
             log_exception("[NURBEFUND] Vorschau")
 

@@ -429,6 +429,19 @@ def _nb_fassung(self, ereignisse, leistungen=None, ibl_liste=None, vorbefund=Non
 Fassung.nur_befund = _nb_fassung
 
 
+def _hermes(self, fn, kuerzel):
+    """kaiscribe-notiz-hermes-n1: fn(notiz_hermes der Fassung), wenn sie das Modul hat und der Schalter für das angemeldete Kürzel
+    an ist – sonst None (Diktat wie bisher)."""
+    if "notiz_hermes" not in self.namen or not kuerzel:
+        return None
+    with self._eingesetzt():
+        import notiz_hermes as nh  # noqa: PLC0415
+        return fn(nh) if nh.an(kuerzel, uebung=kuerzel) else None
+
+
+Fassung.hermes = _hermes
+
+
 def _mammo_anzeige(self, text, kuerzel):
     """kaiscribe-mammo-befundkonstanz-n1: früher abgegebener Text ohne die Zeile „Vorbefund vom … übernommen“ (nur Anzeige)."""
     if not text or "nur_befund" not in self.namen:

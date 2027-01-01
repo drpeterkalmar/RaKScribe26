@@ -555,6 +555,19 @@
        "weg": [
         "Voraufnahmen"
        ]
+      },
+      {
+       "fall": "knie",
+       "vorher": "Mäßige Gonarthrose.",
+       "sagen": "Notiz an Hermes: Bitte kürzer.",
+       "steht": "nur rg: nie im Befund, gilt bis zur Pause oder „Notiz Ende“",
+       "ist": [
+        "Mäßige Gonarthrose"
+       ],
+       "weg": [
+        "kürzer",
+        "Hermes"
+       ]
       }
      ]
     },
@@ -3238,6 +3251,15 @@
   "uebung": [
    "rg",
    "kp"
+  ],
+  "ordi": [
+   "rg"
+  ]
+ },
+ "notiz_hermes": {
+  "_doc": "kaiscribe-notiz-hermes-n1 (Georg Riegler 01.01.2027 „ja beides so bauen“): „Notiz an Hermes: …“ beim Diktieren kommt nie in den Befund, liegt je Notiz als Datei für die Abendauswertung bereit (Erkennung, Format, Ort: source_code/notiz_hermes.py). kp aus. Rückweg Ordi ohne neue EXE: ordi_funktionen.json {\"rg\": {\"notiz_hermes\": \"aus\"}}; sonst Kürzel herausnehmen (dann geht „Notiz …“ wie bisher an das Sekretariat).",
+  "uebung": [
+   "rg"
   ],
   "ordi": [
    "rg"

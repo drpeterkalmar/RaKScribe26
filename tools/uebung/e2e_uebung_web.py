@@ -651,6 +651,7 @@ def vorschau_lauf(pg, ids):
 # ── kaiscribe-nb-aufnahme-fehlt-n1 (Georg 14.12.2026: „Es lässt sich nichts diktieren. Der Button fehlt auch mit Aufnahme
 # starten.“) – Aufnahme im Nur-Befund-Modus: Knopf sichtbar, Knopf/F10/SpeechMike (simuliertes HID) → Abschnitt eingearbeitet ──
 NB_TESTDIKTAT = "Mäßige medial betonte Femoropatellararthrose rechts. Rest unauffällig."
+STT_TEXT = [NB_TESTDIKTAT]                       # was die abgefangene Spracherkennung gerade liefert
 NB_WORT = "femoropatellararthrose"
 
 
@@ -919,6 +920,70 @@ def startansicht_lauf(pg, tag, nb_fall, alt_fall):
     time.sleep(0.5)
 
 
+def notiz_hermes_lauf(pg, basis, fall, wav_s):
+    """kaiscribe-notiz-hermes-n1 (Georg 01.01.2027): „Notiz an Hermes: …“ getippt und aufgenommen – nie im Befund, Zeile mit
+    Knopf daneben, Datei im Übungsordner ohne Abgabe, Dienst weg → bleibt im Browser und wird nachgereicht."""
+    ordner = pathlib.Path(basis) / "notizen_hermes"
+
+    def dateien(n, sek=10):
+        for _ in range(sek * 4):
+            l = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(ordner.rglob("*.json"))]
+            if len(l) >= n:
+                break
+            time.sleep(0.25)
+        return l
+
+    def tippen(t):
+        pg.fill(".nb-tippen", t)
+        pg.press(".nb-tippen", "Enter")
+        time.sleep(0.5)
+        _nb_warten(pg)
+        return feld_lesen(pg)[0]
+    zeilen = lambda: pg.locator(".nb-hermes").all_inner_texts()  # noqa: E731
+    _fall_oeffnen(pg, fall)
+    _nb_warten(pg)
+    vor = tippen("Mäßige Gonarthrose.")
+    nach = tippen("Notiz an Hermes: Bitte den Satz zum Meniskus kürzer.")
+    l = dateien(1)
+    check("H1 getippte Notiz: Befund wörtlich gleich, Zeile mit Knopf, Datei mit Befund dazu", nach == vor and len(zeilen()) == 1
+          and "Notiz gespeichert: Bitte den Satz" in zeilen()[0] and "doch in den Befund" in zeilen()[0] and len(l) == 1
+          and l[0]["fall"] == fall and "Gonarthrose" in l[0]["befund"], (zeilen(), len(l), nach))
+    STT_TEXT[0] = "Notiz an Hermes: Kleiner Weichteilschatten medial."
+    pg.click(".nb-aufnahme")
+    pg.wait_for_selector(".nb-aufnahme.is-recording", timeout=15000)
+    time.sleep(wav_s + 2.5)
+    laufend = pg.inner_text(".nb-feld")
+    pg.click(".nb-aufnahme.is-recording")
+    _nb_bereit(pg)
+    STT_TEXT[0] = NB_TESTDIKTAT
+    nach = feld_lesen(pg)[0]
+    l = dateien(2)
+    check("H2 aufgenommene Notiz: nie im Befund (auch nicht während der Aufnahme), abgelegt", nach == vor and "Weichteilschatten" not in laufend and "Hermes" not in laufend
+          and len(zeilen()) == 2 and len(l) == 2, (zeilen(), len(l), laufend, nach))
+    pg.screenshot(path=str(SHOTS / "notiz_hermes.png"), full_page=True)
+    t = tippen("Kein Gelenkerguss. Notiz an Hermes: Dritte Notiz. Notiz Ende. Patella alta.")
+    check("H3 Befund vor und nach der Notiz eingearbeitet", "elenkerguss" in t and "Patella" in t and "Dritte" not in t and len(dateien(3)) == 3, t)
+    t = tippen("Notiz an Hermelin: Kleine Bakerzyste.")
+    check("H4 nicht sicher erkannt: Satz im Befund, Hinweis daneben", "akerzyste" in t and len(zeilen()) == 3
+          and pg.locator(".nb-hinweis:has-text('als Notiz an Hermes gemeint')").count() == 1, t)
+    sperre = lambda r: r.abort()  # noqa: E731
+    pg.route("**/api/notiz*", sperre)
+    t = tippen("Notiz an Hermes: Ohne Netz.")
+    check("H5 Dienst weg: nichts geht verloren (Text im Befund, Notiz wartet im Browser)", len(dateien(4, 2)) == 3
+          and "Ohne Netz" in (pg.evaluate("() => localStorage.getItem('uebung_notizen_hermes')") or ""), t)
+    pg.unroute("**/api/notiz*", sperre)
+    pg.locator(".nb-hermes", has_text="Weichteilschatten").locator("button").click()
+    time.sleep(0.5)
+    _nb_warten(pg)
+    l = dateien(4)
+    check("H6 „doch in den Befund“: Satz im Befund, Ablage vermerkt; die wartende Notiz ist nachgereicht", "Weichteilschatten" in feld_lesen(pg)[0]
+          and [e["notiz"] for e in l if e["zurueckgeholt"]] == ["Kleiner Weichteilschatten medial."] and len(l) == 4, ([e["zurueckgeholt"] for e in l], feld_lesen(pg)[0]))
+    pg.click(".nb-knopf[aria-label='Weitere']")
+    pg.click(".nb-menue button:has-text('Reset')")
+    time.sleep(1)
+    _nb_warten(pg)
+
+
 def startansicht_kp(pg, url, key):
     """Gegenprobe: kp sieht beim Anmelden dasselbe wie bisher (alte Ansicht, erster Tag der Liste)."""
     pg.goto(url.replace("&nurbefund=1", ""))
@@ -1076,7 +1141,7 @@ def main():
         if nb_lokal:   # Modell = Soll-Attrappe, STT = das Testdiktat (ohne Geld); echte STT nur mit --url + PRAXIS_KEY
             soll_abfangen(ctx)
             ctx.route("https://eu-speech.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
-                      body=json.dumps({"results": [{"alternatives": [{"transcript": NB_TESTDIKTAT}]}]})))
+                      body=json.dumps({"results": [{"alternatives": [{"transcript": STT_TEXT[0]}]}]})))
         elif a.soll or a.vorschau:
             soll_abfangen(ctx)
             if a.live:
@@ -1163,6 +1228,7 @@ def main():
         if a.nb_aufnahme:
             if nb_lokal:
                 startansicht_lauf(pg, a.tag, ids["NB-SCHREIB-GELB"], a.alt_fall)
+                notiz_hermes_lauf(pg, pathlib.Path(td) / "basis", a.nb_fall, wav_sekunden(a.live))
             beleg = nb_aufnahme_lauf(pg, a.nb_fall, a.alt_fall, wav_sekunden(a.live), a.tag, NB_TESTDIKTAT if nb_lokal else "")
             if a.beleg_json:
                 pathlib.Path(a.beleg_json).write_text(json.dumps(beleg, ensure_ascii=False, indent=1), encoding="utf-8")

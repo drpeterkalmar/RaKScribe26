@@ -1,7 +1,7 @@
 name: Browser-Test Übung
 
 # Nur von Hand (kaiscribe-startansicht-n1): Nur-Befund-Ablauf der Übung im echten Browser mit den synthetischen Soll-Fällen –
-# Startansicht ohne Fall, Öffnen, Aufnahme (Attrappen-Mikrofon, Erkennung abgefangen), EOL, Tageswechsel, Handy-Breite, kp.
+# Startansicht ohne Fall, Öffnen, Aufnahme (Attrappen-Mikrofon, Erkennung abgefangen), EOL, Tageswechsel, Handy-Breite, kp, „Notiz an Hermes“.
 # Kein Schlüssel, kein Modell, keine Patientendaten. Ersetzt NICHT die Freigabe (tools/uebung/freigabe.py).
 on:
   workflow_dispatch:

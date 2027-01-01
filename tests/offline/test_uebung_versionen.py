@@ -367,9 +367,9 @@ with tempfile.TemporaryDirectory() as td:
 # Endpunkte: nur /api/version kommt dazu
 import re as _re  # noqa: E402
 api = sorted(set(_re.findall(r'(?:u\.path|pfad) == "(/api/[a-z]+)"', (UE / "uebung_dienst.py").read_text(encoding="utf-8"))))
-check("SPERRE: neue Endpunkte nur /api/version (+ /api/befund, cas-leistungen-n1; /api/nurbefund + /api/nbziel, grundgeruest-bau-a; /api/birads, birads-auswahl-n1; /api/bestand, nachdiktat-vidierliste-n1)",
+check("SPERRE: neue Endpunkte nur /api/version (+ /api/befund, cas-leistungen-n1; /api/nurbefund + /api/nbziel, grundgeruest-bau-a; /api/birads, birads-auswahl-n1; /api/bestand, nachdiktat-vidierliste-n1; /api/notiz, notiz-hermes-n1)",
       api == ["/api/abgabe", "/api/abmelden", "/api/anmelden", "/api/befund", "/api/bestand", "/api/birads", "/api/faelle",
-                                                              "/api/fall", "/api/korrektur", "/api/live", "/api/loesung", "/api/nbziel", "/api/nurbefund", "/api/status",
+                                                              "/api/fall", "/api/korrektur", "/api/live", "/api/loesung", "/api/nbziel", "/api/notiz", "/api/nurbefund", "/api/status",
                                                               "/api/stt", "/api/tage", "/api/version", "/api/word"], api)
 js = (UE / "uebung_version.js").read_text(encoding="utf-8")
 fremd = sorted(set(_re.findall(r"https?://[^\s'\"]+", js)))

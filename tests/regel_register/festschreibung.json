@@ -352,6 +352,7 @@
   "normalsatz-endgueltig",
   "normalsatz-raus-allgemein",
   "normalsatz-wortlaut-tabelle",
+  "notiz-an-hermes",
   "nur-befund-ansicht",
   "nur-befund-eol-vorgemerkt",
   "nur-befund-kopplung",
@@ -7464,6 +7465,18 @@
   },
   "ND-CURSOR-OHNE": {
    "fp": "80863383c060cba9",
+   "vermerk": ""
+  },
+  "NH-NOTIZ-AM-ENDE": {
+   "fp": "e89af899c15b0617",
+   "vermerk": ""
+  },
+  "NH-VERHOERT-NOTIZ-ENDE": {
+   "fp": "2bf0d4cdf3570eab",
+   "vermerk": ""
+  },
+  "NH-REINE-NOTIZ": {
+   "fp": "5a283b18467f0dee",
    "vermerk": ""
   }
  },

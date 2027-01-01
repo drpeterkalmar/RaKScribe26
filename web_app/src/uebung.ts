@@ -7,6 +7,7 @@
 // Alles andere – Zwischenablage (der Weg ins CAS), sendBeacon, WebSocket, XHR/fetch zu anderen Zielen (lokaler Whisper,
 // Brücke, Plaza …), window.open – wird abgefangen, nicht ausgeführt und gezählt. Test: web_app/uebung_test.mjs.
 import type { NbEreignis, NbStand, NbZiel, SpAnsicht, SpFallKurz } from './nurBefund.ts';
+import type { HermesEintrag, HermesTeilung } from './notizHermes.ts';
 
 export const UEBUNG_BALKEN = 'ÜBUNG – nichts wird gesendet';
 export const UEBUNG_KUERZEL = ['kp', 'rg'] as const;
@@ -223,9 +224,18 @@ export class UebungDienst {
    *  Dienst (Gerüst + Ereignisse; basis = von Hand geänderter Stand). Kein Modell. */
   // kaiscribe-diagnose-beschreibung-n1: antworten = KI-Antworten des Beschreibungs-Schritts (fehlende kommen als
   // st.prompts zurück, nbBeschreiben in nurBefund.ts holt sie beim Modell)
-  nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '', antworten?: KetteAntworten) {
+  // notiz-hermes-n1: vorschau = laufender Abschnitt (letztes Ereignis), „Notiz an Hermes: …“ lässt der Dienst darin weg
+  nurBefund(tag: string, id: string, ereignisse: NbEreignis[], basis = '', antworten?: KetteAntworten, vorschau = false) {
     return this.rufen<NbStand>('/api/nurbefund', { method: 'POST', body: JSON.stringify({ tag, id, ereignisse, ...(basis ? { basis } : {}),
-      ...(antworten ? { antworten } : {}), ...(this.bestand ? { bestand: this.bestand } : {}) }) });
+      ...(antworten ? { antworten } : {}), ...(this.bestand ? { bestand: this.bestand } : {}), ...(vorschau ? { vorschau } : {}) }) });
+  }
+  /** kaiscribe-notiz-hermes-n1: Abschnitt → Befundteil + Notizen; danach jede Notiz mit dem Befund dazu ablegen. */
+  notizTrennen(tag: string, id: string, text: string) {
+    return this.rufen<HermesTeilung>('/api/notiz', { method: 'POST', body: JSON.stringify({ aktion: 'trennen', tag, id, text }) });
+  }
+  notizAblegen(e: HermesEintrag) {
+    return this.rufen<{ ok: boolean }>('/api/notiz', { method: 'POST', body: JSON.stringify({ aktion: 'ablegen', tag: e.tag, id: e.fall,
+      notiz_id: e.id, zeit: e.zeit, text: e.text, befund: e.befund, ...(e.zurueckgeholt ? { zurueckgeholt: true } : {}) }) });
   }
   /** kaiscribe-nachdiktat-vidierliste-n1 (Georg 29.12.2026): gelesene Fassung des geschriebenen Befunds; '' = Fall wie bisher. */
   bestand = '';
