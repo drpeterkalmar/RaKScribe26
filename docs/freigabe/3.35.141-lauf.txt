@@ -1,0 +1,7 @@
+Freigabe-Lauf 3.35.141 rc=0
+[2027-01-01 14:50:50] START pid 66859 Stand 42abd55 VERSION 3.35.141 Python 3.14.10
+[2027-01-01 14:51:06] Browser frei - freigabe.py pruefen startet (Stand 42abd55)
+[2027-01-01 14:53:29] test_uebung_paritaet rc=0
+[2027-01-01 14:55:17] test_nur_befund_exe rc=0
+FREIGABE 3.35.141 FREIGEGEBEN
+[2027-01-01 16:27:31] ENDE pruefen rc=0
