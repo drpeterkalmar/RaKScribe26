@@ -17,7 +17,7 @@ Auftrag: Georg Riegler, 31.12.2026, vier Übungsfälle (RH5, RH7, RH8, RH9 vom 2
 
 Regeln `nc-…` (9), Soll-Fälle `NC-…` (23, davon 9 Gegenproben, alle erfunden).
 
-## Die vier Fälle (hier am Hetzner nachgerechnet, noch nicht am Live-Stand)
+## Die vier Fälle (am Live-Stand belegt, siehe unten)
 | Fall | Vorher | Jetzt |
 |---|---|---|
 | RH5 Plexus | Angabe zur Seite und Streichanweisung im Befund, Überschrift ohne Seite | Beides ausgeführt, Überschrift und Ergebnis rechts, Kennmuskulatur weg, Band beim supraclaviculären Absatz, kein TOS |
@@ -33,7 +33,7 @@ RH8 und RH9: Es ist keine Seite diktiert. Sie wird nicht geraten, der Hinweis st
 - Dauerprüfung Stelle am Nerv: je Nervenvorlage und Stelle mindestens ein erfundenes Diktat (`test_nerven_ort`), beide Prüfungen laufen auch bei GitHub.
 - Widerspruchssperre voll grün.
 - kp und rg ergeben bei den vier Fällen dasselbe.
-- Nicht hier geprüft: Prüfung im Browser, Vergleich mit dem Programm (laufen am Mac mit der Freigabe). Schon vorher rot: test_ibl_altfall, test_untersuchungen_ruecklauf.
+- Prüfung im Browser und Vergleich mit dem Programm: grün mit der Freigabe 3.35.135 am Mac (01.01.2027, 05:58). Schon vorher rot: test_ibl_altfall, test_untersuchungen_ruecklauf.
 
 ## Durchsicht der automatischen Hörfehler-Regeln
 Gesucht: Regeln, die Nerv, Ort, Seite oder Grad einsetzen, die niemand diktiert hat.
@@ -53,16 +53,32 @@ Gesucht: Regeln, die Nerv, Ort, Seite oder Grad einsetzen, die niemand diktiert 
 ## Grenzen
 Bei unbekannten Stellen oder anderen Strukturen (z. B. eine Sehne neben dem Nerv) steht der Satz am Ende des Befunds mit Prüfhinweis.
 
-## Einspielen (Stand 01.01.2027, 04:35)
-- Live in der Übung ist noch 3.35.131. n3 ist NICHT live, das Lehrbuch ist unverändert.
-- Freigabe 3.35.133 war rot: 1108 von 1109 Browser-Prüfungen grün. Der Schreibraum zeigte offene Hinweise nicht mehr gelb, weil sie seit n3 neben dem Befund stehen.
-- Behoben in 3.35.135 (287fe8d): Hinweise wieder gelb mit „Rückfrage an Arzt“, der Befundtext bleibt sauber. Dazu der rote GitHub-Test aus 3.35.134. 3.35.135 enthält n3, Nervenkarte und Zusatzdiktat.
-- Freigabe 3.35.135 läuft seit 04:24 am Mac, üblich sind rund zwei Stunden. Bei Grün baut der Hetzner das Release, danach spielt der Lauf nach 15 Minuten Ruhe selbst ein (Sicherung und Prüfsummen vorher und nachher). Bei Rot wird nichts eingespielt. GitHub-Tests zu 287fe8d liefen um 04:33 noch.
-- Live-Beleg und Lehrbuch: Folgeauftrag kaiscribe-nerven-diagnose-n3-beleg ab 07:15. Die Aufträge zu Nervenkarte und Zusatzdiktat warten dahinter und nutzen dieselbe Freigabe.
+## Einspielen und Beleg (01.01.2027)
+- Die erste Freigabe (3.35.133) war rot, weil der Schreibraum offene Hinweise nicht mehr gelb zeigte. Behoben in 3.35.135 (287fe8d), Freigabe 05:58 grün.
+- 3.35.135 ist seit etwa 06:15 in der Übung live (Abschluss des Einspielens 06:17, rc=0). Sicherung vorher, Prüfsummen nachher: 123 Dateien, 0 Abweichungen.
+- Live-Beleg ab 07:20 auf der VM mit den echten Übungsdiktaten (nur gelesen, Übungstag und Abgaben unverändert):
+
+| Prüfung | Ergebnis |
+|---|---|
+| RH5 | Überschrift und Ergebnis rechts, keine Angabe oder Anweisung im Text, keine Kennmuskulatur, Band supraclaviculär, kein TOS |
+| RH7 | Einengung, Motilität und Status post im Absatz Karpalkanal, drei Ergebnispunkte, kein Karpaltunnelsyndrom. Geändert sind nur die Absätze Karpalkanal und Muskeln, die drei anderen sind gleich dem Normalbefund |
+| RH8 | Verdickung im Oberarm, Muskeln getrennt, zwei Punkte, Hinweise zu Stelle und Seite neben dem Befund |
+| RH9 | Sulcus nervi radialis, kein ulnaris, zwei Punkte, Hinweis zur Seite |
+| RH1 bis RH4 | wortgleich mit 3.35.131, im Ergebnis keine Faszikelstruktur und keine Motilität |
+| Soll-Fälle NC | 23 von 23 |
+| kp ohne Übungsarzt | 8 von 8 gleich 3.35.131 |
+| kp mit Übungsarzt rg | 8 von 8 gleich rg |
+| Allgemein gebucht | ein Abschnitt, kein leerer zweiter |
+
+- Zu RH7 gibt es eine zweite Aufnahme, die nur das Wort „bei“ enthält. Daraus entsteht jetzt kein Befund mehr, vorher stand „Bei. Bei.“ im Text.
+- Das „Nein“ bei RH1 und RH2 (Ergebnis ohne Struktur) im Prüfskript ist ein Messfehler: Es las bei zwei Nerven über beide Abschnitte. Je Ergebnis einzeln geprüft: sauber.
+- Lehrbuch: die drei Einträge zu Anweisungen, Stelle am Nerv und Faszikelstruktur stehen auf aktiv.
+- Nervenkarte und Zusatzdiktat sind in derselben Version live, ihren Beleg machen die eigenen Aufträge.
 
 ## Abschluss
-Die Änderungen am Nervenultraschall sind noch nicht in der Übung. Die Prüfung im Browser fand einen Fehler: Offene Hinweise wurden im Schreibraum nicht mehr gelb gezeigt.
-Das ist behoben. Die neue Version wird seit 04:24 geprüft. Ist alles grün, wird sie heute früh eingespielt, sobald du 15 Minuten nichts eingibst.
-RH5: vorher Seite und Streichwunsch im Befund, neu Überschrift rechts, Kennmuskulatur weg, kein TOS. RH7: vorher falsch eingeordnet, neu alles beim Karpalkanal.
-RH8 und RH9: vorher Befunde gemischt, neu getrennt. Bei RH9 steht radialis statt ulnaris. Die Seite fehlt im Diktat, daher nur ein Hinweis.
-Das ist bisher nur nachgerechnet, nicht in der Übung selbst geprüft. Diese Prüfung folgt ab 07:15, das Ergebnis kommt in diesen Chat.
+Die Änderungen am Nervenultraschall laufen seit heute etwa 06:15 in der Übung und sind dort mit deinen Diktaten geprüft. Jeder Befund steht jetzt bei seiner Stelle am Nerv, Anweisungen werden ausgeführt statt geschrieben.
+RH5: vorher standen Seitenangabe und Streichwunsch im Befund, jetzt sind Überschrift und Ergebnis rechts, die Kennmuskulatur ist weg, kein TOS.
+RH7: vorher war der OP-Befund bei den Muskeln, jetzt steht er beim Karpalkanal, mit drei Ergebnispunkten.
+RH8: vorher gemischt, jetzt sind Oberarm und Muskeln getrennt, mit zwei Ergebnispunkten. Die diktierte Sulcus-Stelle passt nicht zum Radialis, das Wort bleibt und daneben steht ein Hinweis.
+RH9: vorher „ulnaris“ und gemischt, jetzt Sulcus nervi radialis und zwei Ergebnispunkte.
+Offen: Bei RH8 und RH9 ist keine Seite diktiert. Sie wird nicht geraten, bitte bei Bedarf nachdiktieren. In der Ordi wurde nichts eingespielt.
