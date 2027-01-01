@@ -456,7 +456,7 @@ check("SPERRE statisch: befund_kette nur Stdlib + KaiScribe-Kette (ohne Ausgangs
                  "widerspruchssperre",   # kaiscribe-widerspruchssperre-n1: reine Textregeln (Stdlib, siehe unten)
                  "wortlaut_regeln",   # kaiscribe-wortlaut-antippen-n1: reine Textregeln
                  "befund_texte",   # kaiscribe-wortlaut-alle-befunde-n1: reine Textregeln (Stdlib, siehe unten)
-                 "nachdiktat",   # kaiscribe-nachdiktat-vidierliste-n1: reine Textregeln (Sperre in test_nachdiktat.py)
+                 "nachdiktat", "brust_regeln",   # kaiscribe-nachdiktat-vidierliste-n1: reine Textregeln (Sperre in test_nachdiktat.py)
                  "cas_auftrag"}, bk_imp)   # kaiscribe-nachbefund-n1: offene Leistungen wie die EXE (Prüfung unten)
 # kaiscribe-nachbefund-n1: cas_auftrag + nachbefund der Fassung öffnen weder Netz noch Unterprozess
 for _m in ("cas_auftrag.py", "nachbefund.py", "seitenregel.py", "misheard.py", "steuersatz.py", "nerven_ort.py", "nerven_karte.py", "nachsatz.py", "brust_regeln.py", "brust_sprache.py"):

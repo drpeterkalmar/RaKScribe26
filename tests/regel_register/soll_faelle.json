@@ -88958,7 +88958,7 @@
      "appc": "",
      "modalitaet": "",
      "seite": "",
-     "vorlage": "thorax_2_ebenen",
+     "vorlage": "thorax_in_2_ebenen",
      "ohne_vorlage": false,
      "bekannt": true
     }
@@ -88972,7 +88972,7 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Befund\nVerschattung im linken Unterlappen.\n\n## Ergebnis\nVerlaufskontrolle in 3 Wochen empfohlen.",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Verschattung im linken Unterlappen. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\n1. Verschattung im linken Unterlappen.\n2. Verlaufskontrolle in 3 Wochen empfohlen.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []
@@ -88990,7 +88990,7 @@
      "appc": "",
      "modalitaet": "",
      "seite": "",
-     "vorlage": "thorax_2_ebenen",
+     "vorlage": "thorax_in_2_ebenen",
      "ohne_vorlage": false,
      "bekannt": true
     }
@@ -89004,7 +89004,7 @@
    "art": "nurbefund",
    "kuerzel": "rg",
    "uebung": "rg",
-   "soll": "## Befund\nVerschattung im linken Unterlappen zur Verlaufskontrolle.",
+   "soll": "## Thorax in 2 Ebenen\n\n## Befund\nDas Zwerchfell in normaler Lage und scharf begrenzt. Die Sinus beidseits frei. Verschattung im linken Unterlappen zur Verlaufskontrolle. Die übrigen Lungenfelder und Gefäßzeichnung von unauffälliger Struktur und Helligkeit. Das Mediastinum normweit. Der Herz-Gefäßschatten normal konfiguriert. Normale Abbildung des Thoraxweichteilmantels.\n\n## Ergebnis\nVerschattung im linken Unterlappen zur Verlaufskontrolle.",
    "soll_ziel": null,
    "soll_fertig": false,
    "soll_hinweise": []

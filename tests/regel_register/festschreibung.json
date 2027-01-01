@@ -52,9 +52,16 @@
   "aussprache-sofort-lernen",
   "ba-ausloeser",
   "ba-grundsatz",
+  "brust-abschnitt-streichen",
+  "brust-eine-laesion",
+  "brust-nachdiktat",
+  "brust-standardbefund",
+  "brust-titel-sono",
+  "brust-wertung-ergebnis",
   "cas-andere-art-nicht-diktiert",
   "diagnose-beschreibt",
   "diagnose-name-woertlich",
+  "empfehlung-nur-ergebnis",
   "ergebnis-format",
   "ergebnis-lueckenlos",
   "exe-befund-aus-text-geruest",
@@ -6664,64 +6671,64 @@
    "vermerk": ""
   },
   "MO-FREMDER-FALL-OEFFNEN": {
-   "fp": "12b0497d57e823b5",
-   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
+   "fp": "00b1086b6cde77bb",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MO-FREMDER-FALL-DIKTAT": {
-   "fp": "8e1720677f232bf5",
-   "vermerk": "Georg 29.12.2026 „Die Prüfen Zeile kannst du immer rausnehmen“ (nur Übung rg)"
+   "fp": "2731682857777a2e",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MO-FREMDER-FALL-OHNE-VB": {
-   "fp": "03cc257f9c909e1d",
-   "vermerk": ""
+   "fp": "7884a74d63d039b5",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MO-FREMDER-FALL-SONO": {
    "fp": "c629e9034ca25e23",
    "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
   },
   "MK-BEFUNDKONSTANZ": {
-   "fp": "699d4ecee2776ba5",
-   "vermerk": ""
+   "fp": "665407217bf3ade4",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-ZWEIMAL-GETRENNT": {
-   "fp": "aeb996bd453a4669",
-   "vermerk": ""
+   "fp": "21b67674dfbb7834",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-OHNE-SONO": {
-   "fp": "0a147a538c044eb0",
-   "vermerk": ""
+   "fp": "ab679cd67bcbc09d",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-ALTER-VERGLEICH": {
-   "fp": "f60b37b537a4e495",
-   "vermerk": ""
+   "fp": "ca28639aa373278a",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-EIGENES-DATUM": {
-   "fp": "a31f95e08aab1fa2",
-   "vermerk": ""
+   "fp": "cc6a3dc9f7cc4419",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-KEIN-DATUM": {
-   "fp": "10b012728042b0f1",
-   "vermerk": ""
+   "fp": "d57c4aa1f2eb68b5",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-HERD-DAZU": {
-   "fp": "53966a2f055921ee",
-   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
+   "fp": "637e4714c6da1466",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-OHNE-VERGLEICH": {
-   "fp": "54a717b6451deddd",
-   "vermerk": ""
+   "fp": "324c5f595e708bfe",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-BIRADS-3": {
-   "fp": "fa1855df02f97573",
-   "vermerk": ""
+   "fp": "36c2d1614536b53a",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-VORSCHLAG-AUFFAELLIG": {
-   "fp": "c73bb8cc049f9279",
-   "vermerk": ""
+   "fp": "d8e1097517022d22",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MK-OHNE-VORBEFUND": {
-   "fp": "98008721b8199f83",
-   "vermerk": ""
+   "fp": "9fe2ce17c730d209",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "ND-OEFFNEN": {
    "fp": "58ae8ccfb9208ef0",
@@ -7092,8 +7099,8 @@
    "vermerk": ""
   },
   "BA-RH19-HERDLAESION": {
-   "fp": "abddb6c2a7c47ad2",
-   "vermerk": "Georg Riegler 01.01.2027 (Normalsatz nie neben einem diktierten Herd, BI-RADS-Hinweis neben dem Befund) – kaiscribe-mammo-herd-normalsatz-n1"
+   "fp": "38ca18ac5407d11d",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "BA-HOERFEHLER-HERDEL": {
    "fp": "14b647e442e9f0ea",
@@ -7196,8 +7203,8 @@
    "vermerk": ""
   },
   "ZD-ERGAENZEND-BLEIBT": {
-   "fp": "3406dcf29f5dacaf",
-   "vermerk": ""
+   "fp": "7cff5f621a52bd2d",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Empfehlungen stehen nur im Ergebnis"
   },
   "ZD-ANGABE": {
    "fp": "6d6146b52c9253f9",
@@ -7260,28 +7267,28 @@
    "vermerk": ""
   },
   "MH-HERD-VORBEFUND-1": {
-   "fp": "0038b181ee140c0e",
-   "vermerk": ""
+   "fp": "12fc1495bc751d4a",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-FREMDER-FALL-2": {
-   "fp": "dbe8a54cd38ea460",
-   "vermerk": ""
+   "fp": "55ed6bb9d4d8dcb1",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-HERD-RECHTS-3": {
-   "fp": "911d4af4e020a89e",
-   "vermerk": ""
+   "fp": "fc8ed9d4acec2439",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-BIRADS-DIKTIERT-4": {
-   "fp": "1e986cf709fdcea3",
-   "vermerk": ""
+   "fp": "16f191eefc7ef2e2",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-ZYSTE-5": {
-   "fp": "005c0576863e7e79",
-   "vermerk": ""
+   "fp": "78b456f82dc0c03a",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-UNAUFFAELLIG-6": {
-   "fp": "76d8c90d37ca2a5b",
-   "vermerk": ""
+   "fp": "b76d47541192105e",
+   "vermerk": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1: Titel mit Zusatz Screening bzw. kurativ aus der Leistung; BI-RADS-Hinweis steht neben dem Befund"
   },
   "MH-ORDI-UNVERAENDERT-7": {
    "fp": "87b872c576b746bc",
@@ -7477,6 +7484,138 @@
   },
   "NH-REINE-NOTIZ": {
    "fp": "5a283b18467f0dee",
+   "vermerk": ""
+  },
+  "BR-STANDARD-MIT-SONO-1": {
+   "fp": "87e03ebf9322417e",
+   "vermerk": ""
+  },
+  "BR-STANDARD-OHNE-SONO-2": {
+   "fp": "1e7aa70be7d386c4",
+   "vermerk": ""
+  },
+  "BR-STANDARD-WERTE-3": {
+   "fp": "7fb901e868ca9520",
+   "vermerk": ""
+  },
+  "BR-STANDARD-EINSEITIG-4": {
+   "fp": "ccbdb6b3daf340ee",
+   "vermerk": ""
+  },
+  "BR-STANDARD-HERD-5": {
+   "fp": "99f330336cd9c44f",
+   "vermerk": ""
+  },
+  "BR-STANDARD-ZUSATZ-6": {
+   "fp": "ccc59522db711b5a",
+   "vermerk": ""
+  },
+  "BR-STANDARD-MIT-VORBEFUND-7": {
+   "fp": "af68fbe4ece30138",
+   "vermerk": ""
+  },
+  "BR-SONO-STREICHEN-1": {
+   "fp": "046355499189701a",
+   "vermerk": ""
+  },
+  "BR-SONO-STREICHEN-KURZ-2": {
+   "fp": "25aedf472f27ede9",
+   "vermerk": ""
+  },
+  "BR-SONO-STREICHEN-ZURUECK-3": {
+   "fp": "984e41892e7c1a3e",
+   "vermerk": ""
+  },
+  "BR-INSPEKTION-STREICHEN-4": {
+   "fp": "3827e5342504a19b",
+   "vermerk": ""
+  },
+  "BR-KEIN-BEFEHL-5": {
+   "fp": "1ff43fa365c49314",
+   "vermerk": ""
+  },
+  "BR-TITEL-SCREENING-1": {
+   "fp": "7cf6107758fd7dc9",
+   "vermerk": ""
+  },
+  "BR-TITEL-KURATIV-2": {
+   "fp": "ef4d9d240684b318",
+   "vermerk": ""
+  },
+  "BR-OHNE-SONO-LEISTUNG-3": {
+   "fp": "8b66e2a001f8081e",
+   "vermerk": ""
+  },
+  "BR-SONO-DIKTIERT-4": {
+   "fp": "21de38c5049d4162",
+   "vermerk": ""
+  },
+  "BR-SONO-NICHT-DIKTIERT-5": {
+   "fp": "466e85b25d04f208",
+   "vermerk": ""
+  },
+  "BR-EMPFEHLUNG-BRUST-1": {
+   "fp": "7cfb54d11e3d3d1c",
+   "vermerk": ""
+  },
+  "BR-EMPFEHLUNG-THORAX-2": {
+   "fp": "61e352929fa3c128",
+   "vermerk": ""
+  },
+  "BR-EMPFEHLUNG-ANLASS-3": {
+   "fp": "7e9a43513195d4b6",
+   "vermerk": ""
+  },
+  "BR-WERTUNG-SUSPEKT-1": {
+   "fp": "ec3f68d8ec9c9045",
+   "vermerk": ""
+  },
+  "BR-WERTUNG-HOCHSUSPEKT-2": {
+   "fp": "0308484d2be7bb74",
+   "vermerk": ""
+  },
+  "BR-WERTUNG-VERNEINT-3": {
+   "fp": "ffe8e068992724ad",
+   "vermerk": ""
+  },
+  "BR-EINE-LAESION-1": {
+   "fp": "cf3a61a47e2f9573",
+   "vermerk": ""
+  },
+  "BR-ANDERER-ORT-2": {
+   "fp": "51de65db544f2bd8",
+   "vermerk": ""
+  },
+  "BR-ANDERE-SEITE-3": {
+   "fp": "d9327f8048abd776",
+   "vermerk": ""
+  },
+  "BR-MASZ-1": {
+   "fp": "5ea23c91eb007d36",
+   "vermerk": ""
+  },
+  "BR-MASZ-MISST-2": {
+   "fp": "452885e56dc5cd27",
+   "vermerk": ""
+  },
+  "BR-MASZ-ZWEI-3": {
+   "fp": "a166e81a239c4f6d",
+   "vermerk": ""
+  },
+  "BR-WERTE-LETZTE-ZEILE-4": {
+   "fp": "e8accd726a18e9f0",
+   "vermerk": ""
+  },
+  "BR-RESISTENZEN-5": {
+   "fp": "2d60c7b67e3f3fad",
+   "vermerk": ""
+  },
+  "BR-FELD-MASZ-6": {
+   "fp": "6305d8d4429b9246",
+   "vermerk": ""
+  },
+  "BR-FELD-WERTUNG-7": {
+   "fp": "0816e5de6c9c880c",
    "vermerk": ""
   }
  },
