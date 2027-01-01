@@ -27,8 +27,10 @@ Bei vorhandenem unauffälligem Vorbefund (BI-RADS 1/2) wurden dessen Normalsätz
 - Ein übernommener Vergleich („Befundkonstanz“) bleibt neben einem neuen Herd stehen, wenn er diktiert wurde (Regel nicht verändert).
 - Selbst diktiertes „Unauffälliger Befund“ neben einem Herd bleibt: Das Diktat gilt.
 
+## Einspielen (kaiscribe-mammo-herd-normalsatz-n1-einspielen, 01.01.2027 11:05)
+Freigabe 3.35.138 (enthält 3.35.137 und die Nervenschall-Antworten) samt Paritätstest gestartet; bei Grün spielt sie selbst in die Übung ein. Vorher live: 3.35.136. Beleg am Live-Stand: Auftrag `kaiscribe-mammo-herd-normalsatz-n1-beleg`.
+
 ## Abschluss
-Gebaut, aber noch nicht in der Übung: Das Einspielen läuft als eigener Auftrag.
-Bei einem diktierten Herd in der Brust fallen Sätze wie „Beidseits keine Auffälligkeiten“ und „Unauffälliger Befund“ weg, der Herd steht im Ergebnis.
-BI-RADS bleibt leer, daneben steht „BI-RADS bitte diktieren“. Dein diktierter Wert, ACR und alles Diktierte bleiben. An RH19 vom 17.12. nachgerechnet: stimmt.
-Offen: die Prüfung im Browser. Ein Herd in der Mammographie nimmt auch den alten Normalsatz der Sonographie heraus, die Sonographie bitte dann diktieren.
+Noch nicht in der Übung: Prüfung und Einspielen laufen seit 11:05 von selbst, voraussichtlich am frühen Nachmittag.
+Danach fallen bei einem diktierten Brustherd die Sätze „keine Auffälligkeiten“ weg, und BI-RADS bleibt leer, bis du ihn diktierst.
+Offen: der Beleg an RH19 und im Browser, er folgt als eigene Meldung.
