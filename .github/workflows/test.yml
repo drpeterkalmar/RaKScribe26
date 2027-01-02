@@ -400,6 +400,8 @@ jobs:
         run: python tests/offline/test_nachdiktat.py
       - name: Diktat an der Cursorstelle im Befund aus der Vidierliste – jede Stelle, Übung = EXE (kaiscribe-nachdiktat-cursor-n1)
         run: python tests/offline/test_nachdiktat_cursor.py
+      - name: Grad im Ergebnis per Diktat geändert – Beschreibung im Befund folgt, Übung = EXE (kaiscribe-nachdiktat-grad-n1)
+        run: python tests/offline/test_nachdiktat_grad.py
       - name: Nachdiktat aus der Vidierliste bei Mammographie, Brust-Ultraschall und Knochendichte (kaiscribe-nachdiktat-mamma-dexa-n1)
         run: python tests/offline/test_nachdiktat_mamma_dexa.py
       - name: Soll-Fälle je Regel – EXE-Kette wörtlich, Übung-Gerüst beim Öffnen, jede Regel mit Fall (Georg 12.12.2026)

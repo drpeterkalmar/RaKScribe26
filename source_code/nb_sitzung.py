@@ -120,7 +120,7 @@ def ganz_schalter(pfad, kuerzel):
 # Alles, was die Rückweg-Datei je Funktion ausschalten kann (Name = Schalter in nur_befund_regeln.json)
 FUNKTIONEN = ("saetze_einordnen", "cursor_nachsatz", "nerven_antworten", "mammo_herd", "mammo_befundkonstanz", "birads_auswahl",
               "klassifikation_erkennen", "handsatz_bleibt", "ohne_vorlage", "notiz_hermes", "brust_regeln",
-              "nerven_regeln", "ansage_nie_im_befund", "empfehlung_ergebnis", "ergebnis_diktiert")
+              "nerven_regeln", "ansage_nie_im_befund", "empfehlung_ergebnis", "ergebnis_diktiert", "nachdiktat_grad")
 
 
 def funktionen_schalter(pfad, kuerzel):
@@ -225,6 +225,17 @@ def birads_an_schreiben(pfad, kuerzel, an, jetzt=None):
 BIRADS_DIKTIERT = "Diktiertes Merkmal – anderes Merkmal antippen oder neu diktieren"
 
 
+def hinweise_mit_hand(st, feld):
+    """Hinweise des Stands; ist ein Befund aus der Vidierliste von Hand weitergeschrieben, gelten die Grad-Hinweise zum jetzigen Text
+    (kaiscribe-nachdiktat-grad-n1, ≡ App.tsx nbGradHand)."""
+    alt, info = list(getattr(st, "hinweise", None) or []), getattr(st, "nachdiktat", None) or {}
+    if not info.get("grad") or not feld or feld == getattr(st, "text", None):
+        return alt
+    import nd_grad as ndg   # noqa: PLC0415
+    hand = ndg.von_hand(info, feld)
+    return alt if hand is None else [h for h in alt if not str(h).startswith(ndg.VORN)] + hand
+
+
 def unten(st, feld="", birads_an=True, mehr=(), hermes=(), hermes_hinweise=()):
     """Alles, was die Übung unter dem Befund zeigt (≡ App.tsx nb-unten), in derselben Reihenfolge und ungekürzt – nur die Zeilen,
     gezeichnet wird in RaKScribe.py. → [{"typ", "teile": [str | Knopf]}], Knopf = {"text", "an", "aus", "diktiert", "ev", "mehr"}:
@@ -276,7 +287,7 @@ def unten(st, feld="", birads_an=True, mehr=(), hermes=(), hermes_hinweise=()):
                              {"art": "klass", "id": k["id"], "an": not an, "text": ""}, an=an), f"({k.get('grund') or ''})")
     for n in getattr(st, "notizen", None) or []:
         zeile("notiz", f"📝 Notiz fürs Sekretariat: {n}")
-    for h in getattr(st, "hinweise", None) or []:
+    for h in hinweise_mit_hand(st, feld):
         zeile("hinweis", str(h))
     for x in (getattr(st, "nicht", None) or [])[-3:]:
         zeile("nicht", f"Nicht im Befund: „{x['text']}“ ({x['grund']})",

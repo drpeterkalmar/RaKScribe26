@@ -1,6 +1,6 @@
 // nb_ganz_test.mjs — Web: Lauf „ganzes Diktat“ der Übung (kaiscribe-gross-schnell-n1, Karte #949), ohne Netz.
 //   cd web_app && node --experimental-strip-types --no-warnings nb_ganz_test.mjs   (läuft in tests/offline/test_ganzes_diktat.py mit)
-import { NbGanz, schnellster, nbStatus, klassMitnehmen, klassErgaenzen, handsaetze } from './src/nurBefund.ts';
+import { NbGanz, schnellster, nbStatus, klassMitnehmen, klassErgaenzen, handsaetze, hinweiseMitHand } from './src/nurBefund.ts';
 import { endgueltig, OhneKi } from './src/llmAnbieter.ts';
 
 let fail = 0;
@@ -74,6 +74,14 @@ check(s({ ordnet: true }).includes('wird noch geordnet') && s({ ordnet: true, ve
   check(ab.fest && !ab.an && ab.rueck === m[0].rueck, 'Rücknahme nach Handänderung bringt die Angaben mit', ab);
   const neu = { art: 'klass', id: '0:mayo:x', an: true, text: '' };
   check(klassErgaenzen(m, neu) === neu && klassErgaenzen([], ab) === ab && klassErgaenzen(m, { art: 'diktat', text: 'a' }).art === 'diktat', 'alles andere bleibt, wie es ist');
+}
+{ // kaiscribe-nachdiktat-grad-n1: von Hand getippt → Grad-Hinweis zum jetzigen Text, am Stand ändert sich nichts
+  const alt = 'Grad im Befund geändert – „A“ steht unverändert im Ergebnis', neu = 'Grad im Ergebnis geändert – Beschreibung „B“ steht unverändert im Befund';
+  const st = { text: 'T', hinweise: ['H', alt], nachdiktat: { aktiv: true, neu: false } }, hand = { text: 'T2', hinweise: ['H2', neu] };
+  const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  check(gleich(hinweiseMitHand(st, 'T2', hand), ['H', neu]), 'Grad-Hinweis beim Tippen ersetzt den alten, andere Hinweise bleiben');
+  check(gleich(hinweiseMitHand(st, 'T', hand), st.hinweise) && gleich(hinweiseMitHand(st, 'T3', hand), st.hinweise), 'zurückgetippt oder weitergetippt: kein veralteter Hinweis');
+  check(gleich(hinweiseMitHand({ ...st, nachdiktat: undefined }, 'T2', hand), st.hinweise) && gleich(hinweiseMitHand(null, 'T', hand), []), 'nur bei einem Befund aus der Vidierliste');
 }
 console.log(fail ? `${fail} FEHLER` : 'ALLE OK');
 process.exit(fail ? 1 : 0);

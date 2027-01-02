@@ -62,6 +62,12 @@ export const handsaetze = (st: NbStand | null | undefined, letzter: (string | nu
 
 /** nachdiktat-cursor-n1: steht der bestehende Befund aus der Vidierliste im Feld (nicht „Befund neu“)? */
 export const ndBestand = (st: NbStand | null | undefined): boolean => st?.nachdiktat?.aktiv === true && !st.nachdiktat.neu;
+/** nachdiktat-grad-n1 (Georg 02.01.2027): Hinweiszeilen; ist ein Befund aus der Vidierliste von Hand weitergeschrieben, gelten die
+ *  Grad-Hinweise zum jetzigen Text (hand = Hinweise des Dienstes zu genau diesem Text) – ≡ nb_sitzung.hinweise_mit_hand. */
+const GRAD_HINWEIS = /^Grad im (?:Ergebnis|Befund) geändert – /;
+export const hinweiseMitHand = (st: NbStand | null | undefined, feld: string, hand: { text: string; hinweise: string[] } | null): string[] =>
+  !st ? [] : hand && ndBestand(st) && feld !== st.text && hand.text === feld
+    ? [...(st.hinweise || []).filter(h => !GRAD_HINWEIS.test(h)), ...hand.hinweise.filter(h => GRAD_HINWEIS.test(h))] : st.hinweise || [];
 /** nachdiktat-cursor-n1: darf ein Diktat an den Cursor? Befund aus der Vidierliste sofort, sonst ab dem ersten Diktat/der ersten
  *  Handänderung (im frischen Gerüst wird normal diktiert) – ≡ nb_sitzung.cursor_festhalten. */
 export const cursorErlaubt = (st: NbStand | null | undefined, o: { ereignisse: number; basis: boolean; hand: boolean }): boolean =>

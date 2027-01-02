@@ -20,6 +20,8 @@ Regeln (nd_spezial.py); ohne ihn sind sie ausgenommen (Verhalten wie bisher).
 Ereignis „cursor“ (kaiscribe-nachdiktat-cursor-n1, Georg 01.01.2027; Schalter cursor_nachsatz): das Diktat kommt genau an die
 Cursorstelle (nd_cursor.py), sonst ändert sich kein Zeichen; Befehle gelten weiter. Ohne Cursor wird ein einzelnes Wort ohne Ziel
 nie ein eigener Satz.
+Grad einer Diagnose im Ergebnis geändert → der Grad ihrer Beschreibung im Befund folgt (nd_grad.py, Schalter nachdiktat_grad, Georg
+02.01.2027 „Ja so machen“) – die zweite gewollte Folgeänderung, derselbe Schritt für „Rückgängig“.
 Tests: tests/offline/test_nachdiktat.py, Soll-Fälle ND-* (tests/regel_register/soll_faelle.json).
 """
 from __future__ import annotations
@@ -33,6 +35,7 @@ import befund_regeln as br
 import cas_vorlagen as cv
 import nachbefund as nbf
 import nd_cursor as ndc
+import nd_grad as ndg
 import nd_spezial as nds
 import normalgeruest as ng
 import nur_befund as nb
@@ -685,10 +688,44 @@ class Nachdiktat:
         self.unten, self.nicht = [], []              # Zeilen unter dem Befund zum letzten Diktat („Eingefügt: …“, „Nicht im Befund: …“)
         self.schatz = ndc.wortschatz(helfer.templates)
         self.lage.nur_dexa = bool(bestand.get("nur_dexa"))
+        self.grad = ndg.an(helfer.kuerzel)           # Grad der Beschreibung folgt dem Ergebnis
+        self.ausgang = bestand["text"]               # gelesene Fassung (rendern), auch wenn von Hand weitergeschrieben wurde
+        self._bleibt, self._schub = None, []         # rote Zeile des laufenden Schritts; Verschiebungen durch das Mitziehen
         self.spezial = nds.Spezial(self, _modul(), bestand, helfer.neu.get("leistungen")) if bestand.get("mamma_dexa") else None
 
     def _bewacht(self, fn, was):
-        return self.spezial.bewacht(fn, was) if self.spezial is not None else fn()
+        return self._mit_grad((lambda: self.spezial.bewacht(fn, was)) if self.spezial is not None else fn)
+
+    def _mit_grad(self, fn):
+        """Ein Diktatschritt; hat er den Grad einer Diagnose im Ergebnis geändert, folgt ihre Beschreibung im selben Schritt."""
+        vorher, n, pos = self.lage, len(self.stapel), self.pos
+        self._bleibt, self._schub = None, []
+        erg = fn()
+        l, bleibt = self.lage, self._bleibt
+        if len(self.stapel) <= n:
+            return erg
+        erledigt, self._vor_grad = [], l.text
+        if self.grad and l.zeilen != vorher.zeilen:
+            schub, saetze, erledigt = ndg.mitziehen(_modul(), l, vorher.zeilen)
+            if schub:
+                self.stapel[n:] = [l]                # ein Diktat = ein Schritt zurück
+                if pos != self.pos and self.pos is not None:
+                    self.pos = ndg.schieben(schub, self.pos)
+                else:
+                    self._schub = schub
+            kurz = lambda x: x.rstrip(".") if len(x) <= 120 else x[:117] + "…"   # noqa: E731
+            self.unten += [f"Im Befund mitgeändert: „{kurz(a)}“ → „{kurz(b)}“" for a, b in saetze]
+        if bleibt and not (erledigt and all(erledigt)):
+            l.rot.append(bleibt)
+        return erg
+
+    def grad_hinweise(self):
+        """Grad nur auf einer Seite geändert (unklar, von Hand, nur im Befund): Hinweis, außer die rote Zeile sagt es schon."""
+        l = self.lage
+        if not self.grad:
+            return []
+        return [h for h in ndg.hinweise(_modul(), self.ausgang, l.text, l.nur_dexa)
+                if not any(h.split("„", 1)[1].split("“", 1)[0] in r for r in l.rot)]
 
     @property
     def lage(self):
@@ -815,7 +852,7 @@ class Nachdiktat:
         self.aendern(wo, neu)
         s = self._beschreibung_bleibt(wo[0], alt_e) if alt_e else ""
         if s and nb._grade(alt_e) and nb.grade_in(neu):
-            self.lage.rot.append(_pz(f"Grad im Ergebnis geändert – Beschreibung „{s}“ steht unverändert im Befund"))
+            self._bleibt = _pz(ndg.HINWEIS_E.format(s))
         self.meldungen.append(f"✓ Ersetzt: „{alt}“ → „{neu}“")
         return None
 
@@ -970,7 +1007,7 @@ class Nachdiktat:
         self.meldungen.append(f"✓ Punkt {n} ersetzt: „{neu}“")
         s = "" if im_b else self._beschreibung_bleibt(o, alt)
         if s:
-            self.lage.rot.append(_pz(f"Punkt {n} geändert – Beschreibung „{s}“ steht unverändert im Befund"))
+            self._bleibt = _pz(f"Punkt {n} geändert – Beschreibung „{s}“ steht unverändert im Befund")
         return None
 
     def _rest_beschreibung(self, o, text):
@@ -1076,10 +1113,13 @@ class Nachdiktat:
             else:
                 los()
                 vorher, pos = self.lage.text, self.pos
-                if pos is None or not self._korrigiert(s):
+                if pos is None or not self._mit_grad(lambda s=s: self._korrigiert(s)):
                     self._bewacht(lambda s=s: self.satz(s), s)
                     if pos is not None and self.pos == pos:
-                        self.pos = ndc.mitnehmen(vorher, self.lage.text, pos)
+                        self.pos = ndg.schieben(self._schub, ndc.mitnehmen(vorher, self._vor_grad, pos)) if self._schub \
+                            else ndc.mitnehmen(vorher, self.lage.text, pos)
+                elif self._schub:
+                    self.pos = ndg.schieben(self._schub, self.pos)
         los()
 
     def _befehl(self, s):
@@ -1449,6 +1489,7 @@ def rendern(bestand, ereignisse, templates, basis="", kuerzel="", offen=None, ne
     text = norm(nb.ohne_pruefzeilen(basis)) if hand and not any((e or {}).get("art") == "nd_neu" for e in alle_ev) else bestand["text"]
     nd = Nachdiktat(dict(bestand, text=text), Helfer(templates, neu, kuerzel, vb))
     nd.lage.rot = [z.strip() for z in halt]
+    nd.ausgang = bestand["text"]
     ohne = {k: v for k, v in kw.items() if k in ("ziel_start",)}
     if offen and not hand:
         return _mit_offenen(bestand, nd, alle_ev, vorher, templates, kuerzel, offen, vb, kw)
@@ -1460,7 +1501,7 @@ def rendern(bestand, ereignisse, templates, basis="", kuerzel="", offen=None, ne
     _fuellen(st, nd, _hinweis(bestand))
     st.text = st.intern = _mit_rot(l.text, l.rot)
     _marken(st, l)
-    st.nachdiktat = _info(bestand)
+    st.nachdiktat = _info(bestand, **({"grad": True} if nd.grad else {}))
     if an_cursor:
         st.cursor = {"an": True, **({"pos": nd.pos} if nd.pos is not None else {})}
     return st
@@ -1594,7 +1635,7 @@ def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
 
 
 def _fuellen(st, nd, hinweise):
-    st.hinweise = list(hinweise) + nd.unten + nd.reibung_hinweise() + _extra(nd)
+    st.hinweise = list(hinweise) + nd.unten + nd.reibung_hinweise() + nd.grad_hinweise() + _extra(nd)
     st.nicht = list(nd.nicht)
     st.meldungen, st.notizen = list(nd.meldungen), list(nd.lage.notizen)
     st.ziel, st.fertig = nd.lage.ziel or st.ziel, nd.fertig
@@ -1662,7 +1703,7 @@ def _mit_offenen(bestand, nd, alle_ev, vorher, templates, kuerzel, offen, vb, kw
     for x in ("diktiert", "grau", "gekoppelt", "rot", "standard"):
         setattr(st, x, [[a + len(kopf), e + len(kopf)] for a, e in getattr(st, x) or []])
     st.text = kopf + offen_text
-    st.hinweise = _hinweis(bestand) + list(st.hinweise) + nd.unten + nd.reibung_hinweise() + _extra(nd)
+    st.hinweise = _hinweis(bestand) + list(st.hinweise) + nd.unten + nd.reibung_hinweise() + nd.grad_hinweise() + _extra(nd)
     st.nicht = list(st.nicht or []) + nd.nicht
     p = (st.cursor or {}).get("pos") if pos_offen else None
     p = nd.pos if p is None else p + len(kopf)
@@ -1671,7 +1712,7 @@ def _mit_offenen(bestand, nd, alle_ev, vorher, templates, kuerzel, offen, vb, kw
     st.befehle += nd.befehle
     st.saetze += nd.saetze
     _marken(st, l)
-    st.nachdiktat = _info(bestand, offen=offen_text, offen_leer=offen_text == leer,
+    st.nachdiktat = _info(bestand, **({"grad": True} if nd.grad else {}), offen=offen_text, offen_leer=offen_text == leer,
                           offen_titel=[t["titel"] for t in ng._abschnitte(offen_text) if t["titel"]])
     return st
 

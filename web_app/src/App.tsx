@@ -62,7 +62,7 @@ import { kiAnbieterAusSpeicher, anthropicSchluesselNachladen, OHNE_KI_ZEILE, gem
 import { befundUeberDienst } from './uebungKette.ts';
 import { hermesAn, hermesVerdacht, puffern, nachreichen, notfall, type HermesEintrag, type HermesNotiz } from './notizHermes.ts';
 // kaiscribe-grundgeruest-bau-a (Georg 12.12.2026): Ansicht „Nur Befund“ (rg) – Leiste, Statuszeile, EOL-Vormerkung
-import { nbAktiv, ndAn, ndNachHand, ndBestand, cursorErlaubt, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
+import { nbAktiv, ndAn, ndNachHand, ndBestand, hinweiseMitHand, cursorErlaubt, handsaetze, leisteFuer, NbGanz, ganzNochmal, SPICKZETTEL, HANDBUCH, ZIEL_NAME, tooltip, leistenText, titelAmCursor, EolVormerkung, nbStatus, nbMarken, markeAus, senfText, senfGruppen, senfZeile, sttPhrasen, type NbEreignis, type NbTon, type NbStand, type NbKlass, klassMitnehmen, klassErgaenzen, type NbZiel, type NbCursor, cursorAus, nbBeschreiben, type NbAntworten, vorschauAn, vorschauHeraus, pruefzeilen } from './nurBefund.ts';
 import { druckSeiten, VORSCHAU_HINWEIS, W as DRUCK_W, H as DRUCK_H, type DruckSeite } from './druckansicht.ts';
 import { uebungBasis, uebungWechselCode, UEBUNG_VERSION_EREIGNIS, jetztMs, UebungDienst, UEBUNG_BALKEN, UEBUNG_KUERZEL, tagAnzeige, abschnitte, ausAbschnitten, geruestText, nurGeruest, ansichtText, markenEinsetzen, LIVE_MS, OHNE_FALL, UEBUNG_TAG_SPEICHER, startTag, type LiveStand, type UebungFall, type UebungFallKurz, type Zahlen, type Loesung, type BefundTeil } from './uebung.ts';
 import { reportToHtml } from './berichtHtml.ts';
@@ -2032,6 +2032,18 @@ export default function App() {
     const t = window.setTimeout(() => nbVorschauRechnen(), LIVE_MS);
     return () => window.clearTimeout(t);
   }, [transcript, status]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // kaiscribe-nachdiktat-grad-n1 (Georg 02.01.2027): Befund aus der Vidierliste von Hand geändert → nur Hinweis, wenn der Grad im
+  // Ergebnis und in der Beschreibung nicht mehr zusammenpassen; am Text ändert sich nichts
+  const [nbGradHand, setNbGradHand] = useState<{ text: string; hinweise: string[] } | null>(null);
+  useEffect(() => {
+    const d = ueDienstRef.current, f = ueFallRef.current;
+    if (!UEBUNG_BASIS || !d || !f || !ndBestand(nbStand) || !structuredReport.trim() || structuredReport === nbStand?.text) return;
+    const t = window.setTimeout(() => {
+      void d.nurBefund(ueTagRef.current, f.id, [], structuredReport)
+        .then(st => { if (f === ueFallRef.current) setNbGradHand({ text: structuredReport, hinweise: st.hinweise || [] }); }).catch(() => undefined);
+    }, LIVE_MS);
+    return () => window.clearTimeout(t);
+  }, [structuredReport, nbStand]);   // eslint-disable-line react-hooks/exhaustive-deps
   // ── kaiscribe-birads-auswahl-n1 (Georg 28.12.2026): Auswahlzeile bei der Auffälligkeit, Knopf ein/aus ──
   const brUmschalten = () => {   // nur Anzeige + Merken: kein Rechenschritt, Aufnahme/Cursor/Befund bleiben unberührt
     const an = !brAn;
@@ -2720,7 +2732,7 @@ export default function App() {
                 </button>
               ))}
               {(nbStand?.notizen || []).map((n, i) => <div key={'n' + i} className="nb-notiz">📝 Notiz fürs Sekretariat: {n}</div>)}
-              {(nbStand?.hinweise || []).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
+              {hinweiseMitHand(nbStand, structuredReport, nbGradHand).map((h, i) => <div key={'h' + i} className="nb-hinweis">{h}</div>)}
               {(nbStand?.nicht || []).slice(-3).map((x, i) => (   /* zusatzdiktat-n1: nichts verschwindet still – ein Klick holt es zurück */
                 <div key={'x' + i} className="nb-hinweis nb-nicht">Nicht im Befund: „{x.text}“ <span className="muted">({x.grund})</span>{' '}
                   {x.inhalt && <button className="nb-senf-knopf" disabled={!ueFall || status === 'processing'} title={`„${x.inhalt}“ in den Befund schreiben`}

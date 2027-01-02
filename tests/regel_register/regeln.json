@@ -8784,6 +8784,35 @@
    }
   },
   {
+   "id": "nachdiktat-grad",
+   "titel": "Befund aus der Vidierliste: Ändert ein Diktat („Ersetze …“, „Korrigiere …“, Markierung, Cursor) den Grad einer Diagnose im Ergebnis, folgt der Grad ihrer Beschreibung im Befund; unten steht „Im Befund mitgeändert: … → …“, „Rückgängig“ nimmt beides zurück. Nur bei genau einem passenden Satz (Untersuchung, Seite, Höhe, Kompartiment, Gelenk) mit dem bisherigen Grad; Hauswortlaut des neuen Grades, sonst nur das Gradwort, ein Kellgren-Grad folgt. Maße, Winkel, Prozent, Knochendichte, Brust, Seite und andere Diagnosen bleiben. Mehrere Sätze, gemischte Grade oder kein Grad: nichts ändern, Hinweis. Von Hand getippt oder nur im Befund geändert: nur Hinweis.",
+   "quelle": "Georg Riegler 02.01.2027 07:05 „Ja so machen“ – kaiscribe-nachdiktat-grad-n1",
+   "datum": "2027-01-02",
+   "status": "ergänzt",
+   "nur_rg": "Schalter nachdiktat_grad (Übung und Ordi rg), wirkt nur zusammen mit nachdiktat; kp unverändert",
+   "pruefwort": {
+    "source_code/nd_grad.py": [
+     "def mitziehen(",
+     "def hinweise("
+    ],
+    "source_code/nachdiktat.py": [
+     "def _mit_grad("
+    ],
+    "source_code/nb_sitzung.py": [
+     "def hinweise_mit_hand("
+    ],
+    "web_app/src/nurBefund.ts": [
+     "export const hinweiseMitHand"
+    ],
+    "nur_befund_regeln.json": [
+     "\"nachdiktat_grad\""
+    ],
+    "tests/offline/test_nachdiktat_grad.py": [
+     "nur Gradwörter"
+    ]
+   }
+  },
+  {
    "id": "notiz-an-hermes",
    "titel": "„Notiz an Hermes: …“ (auch Hermi, verhört Hermann) am Satzanfang: alles bis zur Pause bzw. bis „Notiz Ende“ kommt nie in Befund, Überschrift, Ergebnis oder CAS und ändert am Befund nichts. Kleine Zeile „Notiz gespeichert: …“ mit Knopf „doch in den Befund“. Nicht sicher erkannt → der Satz bleibt im Befund, mit Hinweis. Abgelegt wird sofort, auch ohne EOL; Netz weg → lokal und nachgereicht. „Notiz: …“ bleibt die Notiz fürs Sekretariat.",
    "quelle": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1",
