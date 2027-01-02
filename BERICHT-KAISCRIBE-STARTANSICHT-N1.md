@@ -34,8 +34,17 @@ Einspielen in die Übung: Folgejob `kaiscribe-startansicht-n1-einspielen`. Beim 
 - Lokal am Mac rot: `test_maske_ablauf.py`, ohne die Änderung genauso (36 Punkte); in der CI grün.
 - Offen: volle Freigabe (Soll-Fälle rg und kp, VM-Gate) und Beleg in der echten Übung, beides im Folgejob. Am Ordi-PC nicht geprüft.
 
+## Freigabe und Übung (kaiscribe-startansicht-n1-einspielen, 02.01.2027)
+- 3.35.143 (c6ca0f9) voll freigegeben 02.01. 00:27 (Browser 1.204 Prüfungen ohne Fehler, VM-Gate 930/930 gleich); Beleg im Zweig `freigabe-3.35.143`.
+  `test_uebung_paritaet` wurde beim ersten Lauf von außen beendet (rc=143), vollständig wiederholt: grün.
+- Release 3.35.143 = Latest, EXE sha256 08722880e36c705f79184248d70daca37602b420906628dc3463f52da81ce8cf. Windows-UI-Test dieser EXE grün
+  (Lauf 53220989444). Der automatische Lauf danach (53218094812) war rot, prüfte aber eine fremde Vorabversion (er nimmt immer das neueste Release).
+- Übung seit 02.01. 01:05 live, 145 Dateien vorher/nachher gleich. Rückweg: 3.35.142.
+- Beleg an der echten Übung (&probe, speichernde Aufrufe gesperrt): rg Anmelden, Fall öffnen, Tageswechsel, Handy-Breite grün; kp alte Ansicht, erster Tag.
+  Angemeldet öffnet rg den 27.12. (jüngster Tag mit rg-Fällen).
+- Tauschauftrag 04.01. (`kaiscribe-ws-regionswort-ergebnis-n1-tausch`) per Nachtrag informiert.
+
 ## Abschluss
-Vor dem ersten Fall siehst du künftig gleich deine gewohnte Ansicht: links die Fallliste, rechts ein leeres Befundfeld mit „Bitte Fall wählen“. Beim Anmelden öffnet sich der letzte Tag mit deinen Fällen.
-In der Übung ist es noch nicht: Gebaut und getestet ist es, die große Schlussprüfung fehlt noch. Danach kommt es von selbst hinein, erst wenn du 15 Minuten nichts eingibst.
-In der Ordi war es am Anfang genauso alt. Dort gilt es auf PCs, an denen zuletzt du diktiert hast; Diktieren ohne Patient geht über das Menü ⋯.
-In die Ordi kommt es am 04.01. abends, wenn bis dahin alles grün ist, sonst am 05. oder 06.01.
+Seit Samstag, 02.01., 01:05 ist die neue Startansicht in der Übung: Fallliste links, rechts ein leeres Befundfeld mit „Bitte Fall wählen“.
+Beim Anmelden öffnet sich der neueste Tag, an dem du Fälle hast.
+In die Ordi kommt sie am Montag, 04.01., abends; klappt das nicht, am 05. oder 06.01.
