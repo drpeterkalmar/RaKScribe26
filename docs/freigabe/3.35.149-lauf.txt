@@ -1,0 +1,7 @@
+Freigabe-Lauf 3.35.149 rc=0
+[2027-01-02 04:58:50] START pid 29199 Stand 0500eb9 VERSION 3.35.149 Python 3.14.10
+[2027-01-02 04:59:09] Browser frei - freigabe.py pruefen startet (Stand 0500eb9)
+[2027-01-02 05:11:17] test_uebung_paritaet rc=0
+[2027-01-02 05:18:49] test_nur_befund_exe rc=0
+FREIGABE 3.35.149 FREIGEGEBEN
+[2027-01-02 08:38:21] ENDE pruefen rc=0
