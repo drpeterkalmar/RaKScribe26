@@ -320,6 +320,7 @@ class Abnahme:
         w = s.get("waehrend")
         if w:
             zust = os.path.join(c["arbeit"], s["name"], "zustand.json")
+            t.join(15)          # der Lauf räumt zuerst seinen alten Ordner – gleichzeitiges Lesen gab „Zugriff verweigert“ (02.01.2027)
             da = m.warten_auf(lambda: not t.is_alive() or self.merke(m.json_lesen(zust), w["nach"]), 300, 1.0)
             print("  Während des Diktats, Zustand da:", da)
             if t.is_alive() and w.get("tasten"):
