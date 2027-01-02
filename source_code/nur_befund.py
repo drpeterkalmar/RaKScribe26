@@ -2910,6 +2910,11 @@ def _vergleich_teilen(liste, mk):
     return out
 
 
+def _wie_text(text, vorlage):
+    """Karte #1010: „Titel …“ hat den Abschnitt umbenannt – die Vorlage bekommt für die Schlussschritte dieselbe Überschrift."""
+    return wr.vorlage_angleichen(text, vorlage) if wr is not None else vorlage
+
+
 def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_start=None, senf=None, vorbefund=None,
                   leistungen=None, antworten=None, kuerzel=None):
     """Gerüst intern + Ereignisse → Stand. ereignisse: [{"art": "diktat", "text": …}] (eingearbeiteter Abschnitt,
@@ -3867,7 +3872,8 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     entschieden, trotz = [], []
     if wr is not None and bs is not None and intern_neu.strip() and wr.an(kuerzel):
         # kaiscribe-wortlaut-antippen-n1 (Georg 25.12.2026 „fällt weg ändern“): bestätigte Wahl je Untersuchung + Diagnose
-        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz, ursprung={v: k for k, v in um.items()})
+        intern_neu, entschieden, n_ = wr.anwenden(intern_neu, intern, dikt, kuerzel, trotz=trotz, ursprung={v: k for k, v in um.items()},
+                                                    vorlage=(GERUEST.get() or None) if _hand_stand() else None)
         entschieden = list(entschieden) + [wr.norm(x) for x in trotz]      # kaiscribe-wortlaut-frei-n1: „trotzdem behalten“
         gek = gek + n_
     if m_idx:                                   # Mammo-Abschnitte wieder an ihre Stelle
@@ -3910,7 +3916,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
                                                         if z not in alt_z and re.search(r" bis (?:C|Th|L|S)\d+\.$", z)]
         st.beschrieben = [hausform(x, hf_dikt, kuerzel, teil="befund") for x in st.beschrieben or []]
     if intern_neu.strip() and not _LAUF_HAND.get() and ng._uebungstexte_an():      # kaiscribe-wortlaut-zusammenfassen-n1 (RH31, nur Übung)
-        intern_neu, p_neu = ng.platten_rest(intern_neu, intern, hf_dikt, gd._teile, gd.text_aus)
+        intern_neu, p_neu = ng.platten_rest(intern_neu, _wie_text(intern_neu, intern), hf_dikt, gd._teile, gd.text_aus)
         gek = gek + p_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu]
     if intern_neu.strip() and nvd is not None and ns._uebung():       # Nerv (Georg 28.12.2026): Beschreibung und Ergebnis sortieren
@@ -3942,7 +3948,7 @@ def _rendern_kern(intern, ereignisse, templates, cas=None, ibl_saetze=(), ziel_s
     if ws is not None and intern_neu.strip() and ng._uebungstexte_an() and ws.an(kuerzel):   # kaiscribe-widerspruchssperre-n1: ganz am Schluss
         intern_neu, w_neu, w_h = ws.pruefen(intern_neu, gd._teile, gd.text_aus, geschuetzt=hf_dikt + trotz + sk_saetze, hand=bool(_LAUF_HAND.get()),
                                            vorlage=_vorlagensaetze(templates),
-                                           grundlage="" if any(op[0] in ("nur_text", "unveraendert") for op in ops) else intern,
+                                           grundlage="" if any(op[0] in ("nur_text", "unveraendert") for op in ops) else _wie_text(intern_neu, intern),
                                            weg=[op[1] for op in ops if op[0] in ("streiche", "ersetzen", "wort_weg") and isinstance(op[1], str)] + ws_weg)
         gek = gek + w_neu
         ns_h = [h for h in ns_h if not re.search(r"„(.+?)“ neben", h) or re.search(r"„(.+?)“ neben", h).group(1) in intern_neu] or w_h

@@ -9109,6 +9109,19 @@
      "shift|verschob|verschieb"
     ]
    }
+  },
+  {
+   "id": "titel-nur-ueberschrift",
+   "titel": "„Titel …“ im Diktat oder von Hand ändert nur die Überschrift; bestätigte Sätze und „Ansonsten …“-Sätze der Untersuchung bleiben stehen.",
+   "quelle": "Auftrag Peter (Kanban #1010) – kaiscribe-titel-normalsatz-n1",
+   "datum": "2027-01-02",
+   "status": "ergänzt",
+   "nur_rg": "bestätigte Texte gibt es nur bei rg",
+   "pruefwort": {
+    "source_code/wortlaut_regeln.py": [
+     "def _paare("
+    ]
+   }
   }
  ],
  "verworfen": [

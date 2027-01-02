@@ -146,6 +146,36 @@ def _abschnitt_zu(teile, titel):
     return k[0] if k else None
 
 
+def _paare(teile, gt):
+    """Je Abschnitt der zugehörige Abschnitt des Gerüsts (oder None). Kaiscribe-titel-normalsatz-n1 (Karte #1010): „Titel Kniegelenk
+    rechts.“/„Funktionsaufnahmen“ benennt den Abschnitt um, das Gerüst heißt weiter „… in 2 Ebenen“ – dann zählt der einzige
+    übrige Abschnitt des Gerüsts, bei mehreren der einzige mit derselben Region. Nicht eindeutig → None."""
+    aus = [_abschnitt_zu(gt, t["titel"]) for t in teile]
+    offen = [i for i, g in enumerate(aus) if g is None and teile[i]["titel"]]
+    frei = [g for g in gt if g["titel"] and not any(g is x for x in aus)]
+    if len(offen) == len(frei) == 1 and len(teile) == len(gt):
+        aus[offen[0]] = frei[0]
+        return aus
+    import cas_vorlagen as cv  # noqa: PLC0415
+    reg = {i: cv.regionen(teile[i]["titel"]) for i in offen}
+    for i in offen:
+        k = [g for g in frei if cv.regionen(g["titel"]) & reg[i]]
+        if len(k) == 1 and not any(j != i and reg[j] & cv.regionen(k[0]["titel"]) for j in offen):
+            aus[i] = k[0]
+    return aus
+
+
+def vorlage_angleichen(text, vorlage):
+    """Vorlage mit den Überschriften des Textes, wo ein Abschnitt umbenannt wurde (siehe _paare) – für Schlussschritte, die den
+    Abschnitt der Vorlage am gleichen Titel erkennen. Ohne Umbenennung Zeichen für Zeichen dieselbe Vorlage."""
+    teile, gt = ng._abschnitte(text or ""), ng._abschnitte(vorlage or "")
+    neu = {g["titel"]: t["titel"] for t, g in zip(teile, _paare(teile, gt)) if g is not None and g["titel"] != t["titel"]}
+    neu = {a: b for a, b in neu.items() if sum(g["titel"] == a for g in gt) == 1}
+    if not neu:
+        return vorlage
+    return "\n".join("## " + neu[z[3:].strip()] if z.startswith("## ") and z[3:].strip() in neu else z for z in vorlage.split("\n"))
+
+
 def normalsaetze(text, geruest):
     """Alle Normalsätze des Gerüsts mit ihrem Stand im Text → [{"satz", "weg", "als"}] (als = eingeschränkte Fassung)."""
     aus, teile = [], ng._abschnitte(text)
@@ -274,8 +304,8 @@ def fuellung(teile, gt, dikt, titel_egal=False):
     f = [d for d in dikt if _FUELLUNG.match(norm(d))]
     if not f or any(re.search(r"blase|harnstau|restharn", d, re.I) for d in dikt if d not in f):
         return fest
-    for t in teile:
-        g = _abschnitt_zu(gt, t["titel"]) or (gt[0] if titel_egal and len(gt) == 1 and len(teile) == 1 else None)
+    for t, g in zip(teile, _paare(teile, gt)):
+        g = g or (gt[0] if titel_egal and len(gt) == 1 and len(teile) == 1 else None)
         if g is None:
             continue
         bef, erg = ng._rest_abschnitt(t)
@@ -512,10 +542,11 @@ def _anwenden(t, g, dikt, k, bleibt, weg, saetze, trotzdem=(), trotz=None, satz=
     return fest, neue
 
 
-def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ursprung=None):
+def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ursprung=None, vorlage=None):
     """Bestätigte Regeln auf den Stand der Kette → (intern, behaltene Normalsätze (normiert), neue Sätze). Ohne passende Regel
     bleibt der Text Zeichen für Zeichen gleich. trotz (Liste) bekommt Sätze, die der Normalsatz-Abgleich danach stehen lässt.
-    ursprung: eingesetzte Beschreibung → diktierter Satz (die Diagnose steht nur dort: „Valgusstellung der Großzehe …“)."""
+    ursprung: eingesetzte Beschreibung → diktierter Satz (die Diagnose steht nur dort: „Valgusstellung der Großzehe …“).
+    vorlage: Gerüst ohne Handänderung, falls geruest der von Hand geänderte Text ist (nur für den Namen der Untersuchung)."""
     urs = {norm(k): v for k, v in (ursprung or {}).items()}            # Diktat ohne Schlusspunkt gilt genauso
     trotz = [] if trotz is None else trotz
     if not an(kuerzel) or not (intern or "").strip() or not dikt:
@@ -535,17 +566,17 @@ def anwenden(intern, geruest, dikt, kuerzel=None, eintraege=None, trotz=None, ur
     zeilen = [z for t in teile for z in t["zeilen"]]
     import beschreibung as bs  # noqa: PLC0415
     fest, neue, getan, pos = [], [], False, 0
-    for t in teile:
+    for t, g, v in zip(teile, _paare(teile, gt), _paare(teile, ng._abschnitte(vorlage or geruest or ""))):
         a, pos = pos, pos + len(t["zeilen"])
         hier = bs._diktat_im_abschnitt(zeilen, a, pos, dikt) or (list(dikt) if len(teile) == 1 else [])
         hier = [urs.get(norm(d), d) for d in hier]
-        g = _abschnitt_zu(gt, t["titel"])
         if g is None or not hier:
             continue
+        untersuchung = (v or g)["titel"]                       # umbenannter Abschnitt: es zählt die Untersuchung des Gerüsts
         stand, mit = {}, []
         for e in regeln:
             r = e["regel"]
-            if not _gilt_fuer(t["titel"], r, regeln) or not any(passt(r["kern"], d) for d in hier):
+            if not _gilt_fuer(untersuchung, r, regeln) or not any(passt(r["kern"], d) for d in hier):
                 continue
             for x in r.get("weg") or []:
                 stand[norm(x)] = (x, "weg", r)
