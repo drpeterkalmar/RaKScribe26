@@ -383,6 +383,16 @@ def _nb_soll_fall(pg, fa, antworten):
         pg.press(".nb-tippen", "Enter")
         _nb_warten(pg)
     text, fett = feld_lesen(pg)
+    if "nachdiktat-grad" in (fa.get("regeln") or []):      # kaiscribe-nachdiktat-grad-n1: Zeilen unter dem Befund (beim Tippen etwas später)
+        for _i in range(20):
+            unten = " | ".join(pg.locator(".nb-unten .nb-hinweis").all_inner_texts())
+            fehlt = [h for h in fa.get("soll_hinweise") or [] if h not in unten]
+            if not fehlt:
+                break
+            time.sleep(0.25)
+        zuviel = [h for h in fa.get("nicht_hinweise") or [] if h in unten]
+        if fehlt or zuviel:
+            return text, fett, {"grund": f"unter dem Befund fehlt {fehlt}, zu viel {zuviel}: {unten[:400]}"}
     vorschlag = _klass_lesen(pg)
     notizen = [x.replace("📝 Notiz fürs Sekretariat:", "").strip() for x in pg.locator(".nb-notiz").all_inner_texts()]
     senf_nr = [int(t) for t in pg.locator(".nb-senf-punkt .nb-senf-nr").all_inner_texts() if t.strip().isdigit()]   # Teil B §8

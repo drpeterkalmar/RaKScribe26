@@ -322,6 +322,7 @@
   "nachbefund-nur-offene",
   "nachdiktat-brust",
   "nachdiktat-cursor",
+  "nachdiktat-grad",
   "nachdiktat-knochendichte",
   "nachdiktat-vidierliste",
   "nb-befund-vorschau",
@@ -6759,7 +6760,103 @@
    "vermerk": ""
   },
   "ND-ERSETZEN-GRAD": {
-   "fp": "e1daca8a3da52c09",
+   "fp": "5859955e89edd288",
+   "vermerk": "Georg 02.01.2027 „Ja so machen“ (kaiscribe-nachdiktat-grad-n1): der Grad der Beschreibung folgt dem Ergebnis; vorher blieb sie stehen, rote Prüfzeile"
+  },
+  "ND-GRAD-ERSETZEN": {
+   "fp": "7fec31e68c75e55b",
+   "vermerk": ""
+  },
+  "ND-GRAD-PUNKT": {
+   "fp": "025f31a1d0c31f74",
+   "vermerk": ""
+  },
+  "ND-GRAD-MARKIERT": {
+   "fp": "73aeb7f9bc77c117",
+   "vermerk": ""
+  },
+  "ND-GRAD-CURSOR-KORRIGIERE": {
+   "fp": "7664d1b3c677ddf1",
+   "vermerk": ""
+  },
+  "ND-GRAD-CURSOR-ERSETZEN": {
+   "fp": "c91b4ca901c66f2d",
+   "vermerk": ""
+  },
+  "ND-GRAD-ZURUECK": {
+   "fp": "c0e388b84208603b",
+   "vermerk": ""
+  },
+  "ND-GRAD-ZWEIMAL": {
+   "fp": "0baca4c2369f90c3",
+   "vermerk": ""
+  },
+  "ND-GRAD-KELLGREN": {
+   "fp": "47c6ff2d2cb9ae2e",
+   "vermerk": ""
+  },
+  "ND-GRAD-KELLGREN-PUNKT": {
+   "fp": "4a6a291d99371906",
+   "vermerk": ""
+  },
+  "ND-GRAD-WORTLAUT-GEORG": {
+   "fp": "75edf0192bffab65",
+   "vermerk": ""
+  },
+  "ND-GRAD-MEHRERE-SAETZE": {
+   "fp": "be7cf6397ff9ea58",
+   "vermerk": ""
+  },
+  "ND-GRAD-GEMISCHT": {
+   "fp": "4c6a60a4ca7761ef",
+   "vermerk": ""
+  },
+  "ND-GRAD-OHNE-GRAD": {
+   "fp": "91e50db30a8ab6db",
+   "vermerk": ""
+  },
+  "ND-GRAD-ANDERE-DIAGNOSE": {
+   "fp": "07c9efa6332e60ff",
+   "vermerk": ""
+  },
+  "ND-GRAD-KOMPARTIMENT": {
+   "fp": "c77faf35465c5a55",
+   "vermerk": ""
+  },
+  "ND-GRAD-NUR-BEFUND": {
+   "fp": "0f910eb3ab5e1484",
+   "vermerk": ""
+  },
+  "ND-GRAD-HAND-ERGEBNIS": {
+   "fp": "5f2fddd6045a82a5",
+   "vermerk": ""
+  },
+  "ND-GRAD-HAND-BEFUND": {
+   "fp": "b5dc2a9a7cb3283a",
+   "vermerk": ""
+  },
+  "ND-GRAD-BEIDSEITS": {
+   "fp": "3e2e8a4eb00c9620",
+   "vermerk": ""
+  },
+  "ND-GRAD-BEIDSEITS-EIN-SATZ": {
+   "fp": "cb1aa16b771e6401",
+   "vermerk": ""
+  },
+  "ND-GRAD-BEIDSEITS-OHNE-SEITE": {
+   "fp": "d173a3e92a867c03",
+   "vermerk": ""
+  },
+  "ND-GRAD-WIRBELSAEULE": {
+   "fp": "c461164f1472d98c",
+   "vermerk": ""
+  },
+  "ND-GRAD-SKOLIOSE-WINKEL": {
+   "fp": "032198dba64b18a1",
+   "vermerk": ""
+  },
+  "ND-GRAD-STEATOSE": {
+   "fp": "97fc799a0148e8a9",
    "vermerk": ""
   },
   "ND-ERSETZEN-NICHT-DA": {

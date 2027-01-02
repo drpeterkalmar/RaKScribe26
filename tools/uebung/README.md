@@ -181,6 +181,8 @@ Merkmal „Verlauf“ (`"vorn": true`) steht in der Merkmal-Datei, ohne neue Dat
 liefert den geschriebenen Text (Beispielfall: roh.json „bestand“, sonst die eigene Abgabe samt Korrektur). Beispieltag:
 `nachdiktat_beispiele.py --ziel <Ordner> --tag JJJJMMTT` (fünf erfundene Fälle, vorhandene Tage bleiben unberührt). Rückweg:
 `nur_befund_regeln.json` → `nachdiktat.uebung` leeren. Test `tests/offline/test_nachdiktat.py`, Soll-Fälle mit Regel `nachdiktat-vidierliste`.
+Grad im Ergebnis per Diktat geändert → Beschreibung im Befund folgt (kaiscribe-nachdiktat-grad-n1, Georg 02.01.2027): `source_code/nd_grad.py`,
+Schalter `nachdiktat_grad` (Übung und Ordi rg), Test `tests/offline/test_nachdiktat_grad.py`, Soll-Fälle `ND-GRAD-…`. Von Hand getippt: nur Hinweis.
 
 **Brustfälle beim Öffnen** (kaiscribe-uebung-mamma-geruest-oeffnen-n1, Georg 29.12.2026): In „Nur Befund“ gelten bei Brustfällen die Schalter
 des angemeldeten Arztes, nicht die des damaligen (`Fassung.mammo_sicht`, wie `geruest.py`). `/api/live` (klassische Ansicht) meldet bei

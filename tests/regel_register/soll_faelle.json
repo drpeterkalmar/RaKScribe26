@@ -80213,7 +80213,7 @@
    "soll_hinweise": [
     "Im Befund mitgeändert: „Mäßige Gelenksspaltverschmälerung medial“ → „Hochgradige Gelenksspaltverschmälerung medial“"
    ],
-   "soll_geaendert": "02.01.2027 Georg Riegler „Ja so machen“ (kaiscribe-nachdiktat-grad-n1): der Grad der Beschreibung folgt dem Ergebnis; vorher blieb sie stehen, rote Prüfzeile"
+   "soll_geaendert": "Georg 02.01.2027 „Ja so machen“ (kaiscribe-nachdiktat-grad-n1): der Grad der Beschreibung folgt dem Ergebnis; vorher blieb sie stehen, rote Prüfzeile"
   },
   {
    "id": "ND-GRAD-ERSETZEN",
@@ -80853,6 +80853,82 @@
    "nicht_hinweise": [
     "mitgeändert"
    ]
+  },
+  {
+   "id": "ND-GRAD-HAND-ERGEBNIS",
+   "herkunft": "Georg Riegler 02.01.2027 07:05 „Ja so machen“ – kaiscribe-nachdiktat-grad-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-grad"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Grad im Ergebnis geändert – Beschreibung „Mäßige Gelenksspaltverschmälerung medial.“ steht unverändert im Befund"
+   ],
+   "nicht_hinweise": [
+    "mitgeändert"
+   ],
+   "basis": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Geringgradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne."
+  },
+  {
+   "id": "ND-GRAD-HAND-BEFUND",
+   "herkunft": "Georg Riegler 02.01.2027 07:05 „Ja so machen“ – kaiscribe-nachdiktat-grad-n1, erfundener Befund",
+   "regeln": [
+    "nachdiktat-grad"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "knier",
+     "text": "Kniegelenk re. 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": "rechts",
+     "vorlage": "kniegelenk_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen des Kniegelenks rechts in 2 Ebenen\n\nMäßige Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\nErgebnis:\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nGeringe Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "Grad im Befund geändert – „Mäßiggradige Gonarthrose medial.“ steht unverändert im Ergebnis"
+   ],
+   "nicht_hinweise": [
+    "mitgeändert"
+   ],
+   "basis": "## Röntgen des Kniegelenks rechts in 2 Ebenen\n\n## Befund\nGeringe Gelenksspaltverschmälerung medial. Kein Gelenkserguss. Regelrechte Stellung.\nWeichteile unauffällig.\n\n## Ergebnis\n1. Mäßiggradige Gonarthrose medial.\n2. Verkalkung der Quadrizepssehne."
   },
   {
    "id": "ND-GRAD-BEIDSEITS",

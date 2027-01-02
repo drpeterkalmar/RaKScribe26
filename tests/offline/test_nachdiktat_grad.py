@@ -147,7 +147,7 @@ with F._eingesetzt():
         return s
     try:
         for i, fa in SOLL.items():
-            if not i.startswith("ND-GRAD-") or "STEATOSE" in i:
+            if not i.startswith("ND-GRAD-") or "STEATOSE" in i or fa.get("basis"):       # ohne Gerüst bzw. von Hand (siehe unten)
                 continue
             s = sitzung(fa)
             for e in fa["ereignisse"]:
