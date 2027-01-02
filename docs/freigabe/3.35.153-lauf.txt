@@ -1,0 +1,7 @@
+Freigabe-Lauf 3.35.153 rc=0
+[2027-01-02 12:47:36] START pid 18388 Stand 8d2b695 VERSION 3.35.153 Python 3.14.10
+[2027-01-02 12:47:52] Browser frei - freigabe.py pruefen startet (Stand 8d2b695)
+[2027-01-02 12:59:48] test_uebung_paritaet rc=0
+[2027-01-02 13:07:58] test_nur_befund_exe rc=0
+FREIGABE 3.35.153 FREIGEGEBEN
+[2027-01-02 16:10:52] ENDE pruefen rc=0
