@@ -360,6 +360,11 @@ def _nb_soll_fall(pg, fa, antworten):
     eol = bool(evs) and evs[-1].get("art", "diktat") == "diktat" and re.fullmatch(r"\s*fertig[.!]?\s*", evs[-1]["text"], re.I)
     if eol:
         evs = evs[:-1]
+    if fa.get("basis"):     # Ausgangstext des Soll-Falls = von Hand ins Feld geschrieben
+        pg.click(".seg button:text-is('Bearbeiten')")
+        pg.fill(".editor-report", fa["basis"])
+        time.sleep(0.5)
+        pg.click(".seg button:text-is('Formatiert')")
     for e in evs:
         if e.get("art") == "klass":
             grund = _klass_klick(pg, e, antworten)
