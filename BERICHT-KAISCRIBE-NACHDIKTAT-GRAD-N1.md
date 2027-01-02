@@ -1,6 +1,6 @@
-# Grad beim Nachbefunden im Befund mitändern (ab VERSIONSNR, kaiscribe-nachdiktat-grad-n1, 02.01.2027)
+# Grad beim Nachbefunden im Befund mitändern (ab 3.35.150, kaiscribe-nachdiktat-grad-n1, 02.01.2027)
 
-Besteller: Georg Riegler (rg), 02.01.2027 07:05 „Ja so machen“. Auf main ab VERSIONSNR. **Noch nicht in der Übung, noch nicht in der Ordi.**
+Besteller: Georg Riegler (rg), 02.01.2027 07:05 „Ja so machen“. Auf main ab 3.35.150. **Noch nicht in der Übung, noch nicht in der Ordi.**
 
 ## Was jetzt gilt (nur rg, Schalter `nachdiktat_grad`, wirkt nur zusammen mit `nachdiktat`)
 - Ändert ein Diktat den Grad einer Diagnose im Ergebnis, folgt der Grad ihrer Beschreibung im Befund. Das gilt für „Ersetze …“, „Korrigiere Punkt n …“, „Korrigiere …“ am Cursor und eine überdiktierte Markierung.

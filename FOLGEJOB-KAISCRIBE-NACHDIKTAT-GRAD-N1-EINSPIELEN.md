@@ -1,10 +1,10 @@
 # KaiScribe: Grad beim Nachbefunden freigeben und in die Übung einspielen (kaiscribe-nachdiktat-grad-n1-einspielen)
 
 Ziel: In der Übung folgt bei Georg (rg) der Grad in der Beschreibung, wenn er ihn per Nachdiktat im Ergebnis ändert; die Ordi bekommt dieselbe Version.
-Besteller: Georg Riegler, 02.01.2027 07:05 „Ja so machen“. Zuerst lesen: BERICHT-KAISCRIBE-NACHDIKTAT-GRAD-N1.md. Code auf main ab VERSIONSNR.
+Besteller: Georg Riegler, 02.01.2027 07:05 „Ja so machen“. Zuerst lesen: BERICHT-KAISCRIBE-NACHDIKTAT-GRAD-N1.md. Code auf main ab 3.35.150.
 
 1. Erst nach `kaiscribe-uebung-0101-einspielen-n2` und `kaiscribe-nachdiktat-mamma-dexa-n1-einspielen-n2`. Nie zwei Freigaben gleichzeitig, nie eine ältere Fassung
-   über eine neuere. Neuesten Stand von main nehmen; CI „Tests“ muss dafür grün sein. Ist eine Version ab VERSIONSNR schon freigegeben und live: nur Punkt 4 und 5.
+   über eine neuere. Neuesten Stand von main nehmen; CI „Tests“ muss dafür grün sein. Ist eine Version ab 3.35.150 schon freigegeben und live: nur Punkt 4 und 5.
 2. Volle Freigabeprüfung (`tools/uebung/freigabe.py` samt Browser, Ordi-EXE und Windows-Oberfläche), nichts abkürzen.
 3. Übung: nicht Mo 06:30–09:30, erst nach 15 Minuten ohne Eingabe von Georg. Eingaben vorher sichern, nachher Anzahl und Inhalt vergleichen. Rückweg notieren.
    „Heute live“ braucht das Release als „Latest“.
