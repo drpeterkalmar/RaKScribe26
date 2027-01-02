@@ -39,8 +39,12 @@ Nachgestellt (Offline-Test gegen den alten Stand: 19 Prüfungen rot, alle im neu
 - Beleg am Live-Stand 3.35.143, nur gelesen (~/cj/work/kaiscribe-abbrechen-pause-n1-einspielen): Soll 1710/1710, Ordi = Übung 316/316, gespeicherte Diktate 68/68, Rho nach Löschen weg (rg Übung und Ordi, kp Übung).
 - Tauschaufträge kaiscribe-ws-regionswort-ergebnis-n1-tausch (04.01.) und kaiscribe-schluckakt-frei-n1-ordi per Nachtrag ergänzt.
 
+## Abschlussprüfung (02.01.2027 mittags, kaiscribe-abbrechen-pause-n1)
+- Behebung ist in der aktuellen Version 3.35.153 (main f2222a9) enthalten. Oberflächentest der EXE samt Teil 14 offline grün; Windows-UI-Test mit „Abbrechen in der Pause → nächster Fall mit Gerüst“ dort ebenfalls grün (Lauf 53280319013).
+- Tausch am Büro-PC ist auf Georgs Wunsch vorgezogen: So 03.01. ab 12:00, sonst Mo 04.01. 17:35, Reserve 05./06.01. Der Tauschauftrag enthält die Prüfung „Abbrechen in der Pause“.
+
 ## Abschluss
 Was war: Nach „Abbrechen“ in der Pause hing die alte Aufnahme am nächsten Patienten, und der Normalbefund fehlte.
 Jetzt: „Abbrechen“ beendet die Aufnahme, der nächste Fall beginnt frisch. Schon geschriebener Text wird beim Öffnen nicht mehr gelöscht.
 In der Übung: seit 01.01. 20:13.
-In der Ordi: Tausch geplant am 04.01. abends.
+In der Ordi: Tausch geplant am So 03.01. ab Mittag, sonst Mo 04.01. abends.
