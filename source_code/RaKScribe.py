@@ -7041,7 +7041,9 @@ class RaKScribeApp(ctk.CTk):
     def _nb_rueckgaengig_taste(self):
         """Strg+Z im unveränderten Nur-Befund-Feld = „Rückgängig“ wie gesprochen. → True = erledigt."""
         s = self._nb if self._nb_aktiv() else None
-        if s is None or not s.ereignisse or self._job.zustand not in (_js.READY, _js.ERROR):
+        # Befund aus der Vidierliste: nach jedem Diktat steht das Programm auf Pause – Strg+Z gilt auch dort (Abnahme 02.01.2027).
+        frei = (_js.READY, _js.ERROR) + ((_js.PAUSED,) if s is not None and self._nd_wortgleich() else ())
+        if s is None or not s.ereignisse or self._job.zustand not in frei:
             return False
         if s.hand_geaendert(self.result_text.get("1.0", "end-1c")):
             return False

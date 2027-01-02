@@ -631,6 +631,17 @@ def _diktat_saetze(text):
     return [re.sub(r"Ergebnispunkt(?=\s+\d)", "Punkt", s) for s in nb.saetze(t, teilen=False)]
 
 
+def _grad_paar(alt, neu):
+    """„mäßigen“ → „deutlich ausgeprägte“: das erste Wort steigert nur, gebeugt wird das zweite wie die alte Stelle („deutlich
+    ausgeprägten“; sonst stand „hochgradigen ausgeprägte“ da, Abnahme 02.01.2027). → Text oder None."""
+    m = re.fullmatch(r"(deutlich|stark|gering|mäßig|hochgradig)\s+([a-zäöüß]{3,}?t)(?:e[nrsm]?)?", neu.strip(), re.I)
+    e = re.fullmatch(r"[A-Za-zÄÖÜäöüß]+?(e[nrsm]?)", alt.strip())
+    if not m or not e or not nb.grad_wort(alt.strip()):
+        return None
+    erst = m.group(1).lower()
+    return (erst[:1].upper() + erst[1:] if alt.strip()[:1].isupper() else erst) + " " + m.group(2).lower() + e.group(1)
+
+
 def _zeile_von(text, pos):
     """Zeichen im Text → (Zeile, Zeichen darin)"""
     pos = max(0, min(len(text), pos))
@@ -864,7 +875,8 @@ class Nachdiktat:
         for o in sorted(orte, key=lambda x: (-x.zeile, -x.a)):
             z = l.zeilen[o.zeile]
             alt_s = z[o.sa:o.se]
-            n = z[:o.a] + neu + z[o.e:] if woertlich else nb._ersetzen_text(z, o.a, o.e, neu)
+            paar = None if woertlich else _grad_paar(z[o.a:o.e], neu)
+            n = z[:o.a] + (paar or neu) + z[o.e:] if woertlich or paar else nb._ersetzen_text(z, o.a, o.e, neu)
             l.zeilen[o.zeile] = n
             neu_s = n[o.sa:o.se + len(n) - len(z)]
             if not woertlich:
@@ -1468,6 +1480,16 @@ def rendern(bestand, ereignisse, templates, basis="", kuerzel="", offen=None, ne
     neu = {intern, cas, ibl_saetze, leistungen}: Gerüst aus ALLEN Leistungen (für „Befund neu“ und als Hilfsgerüst).
     offen = {intern, cas, ibl_saetze, leistungen} der noch nicht befundeten Untersuchungen oder None.
     vorbereiten(ereignisse) = Vorarbeit des Übungsdienstes (bestätigte Texte), nur fürs Gerüst. kw → nur_befund.fall_rendern."""
+    # Der Arzt gilt für den ganzen Lauf, nicht erst im Gerüst: in der Ordi (ohne Übungs-Anmeldung) waren sonst alle Schalter je
+    # Kürzel aus, „Patellahochstand rechts.“ galt als Ansage und verschwand ohne Meldung (Abnahme am echten Brief 02.01.2027).
+    marke = nb._LAUF_KUERZEL.set(kuerzel or None)
+    try:
+        return _rendern(bestand, ereignisse, templates, basis, kuerzel, offen, neu, vorbereiten, **kw)
+    finally:
+        nb._LAUF_KUERZEL.reset(marke)
+
+
+def _rendern(bestand, ereignisse, templates, basis, kuerzel, offen, neu, vorbereiten, **kw):
     vb = vorbereiten or (lambda ev: ev)
     neu = dict(neu or {})
     alle_ev = list(ereignisse or [])

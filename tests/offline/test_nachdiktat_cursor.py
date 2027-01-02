@@ -180,6 +180,10 @@ with F._eingesetzt():
           and dexa({"art": "ersetzen", "alt": "-2,1", "nr": 0, "text": "-3,1"}).startswith(D), dexa(cur("minus 3", D, "T-Score")))
     check("E Knochendichte: übriger Text geht", dexa(cur("Links", D, "Osteopenie")) == D.replace("Osteopenie.", "Osteopenie links."), dexa(cur("Links", D, "Osteopenie")))
 
+    for alt, neu, soll in (("mäßigen", "Deutlich ausgeprägte", "deutlich ausgeprägten"), ("Mäßige", "stark ausgeprägt", "Stark ausgeprägte"),
+                           ("mäßigen", "geringe", None), ("mäßigen", "gering bis mäßige", None), ("Erguss", "deutlich ausgeprägte", None)):
+        check(f"C Steigerung „{neu}“ statt „{alt}“", nd._grad_paar(alt, neu) == soll, nd._grad_paar(alt, neu))
+
     # ── F EXE-Sitzung = Übung (Ordi: ganzes Diktat an, NACHDIKTAT = rg) ──
     nb.gd.UEBUNG.set(False)
     nd.AN_ORDI = ["rg"]
@@ -211,6 +215,11 @@ with F._eingesetzt():
         s = sitzung(KNIE)
         s.ereignis(dik("Medial."), T)
         check("F ohne Cursor: nichts geändert", s.stand.text == T and s.stand.nicht, s.stand.text)
+        # Abnahme am echten Brief 02.01.2027: in der Ordi fehlte der Arzt im Lauf – der Satz verschwand ohne Meldung
+        s = sitzung(KNIE)
+        s.ereignis(dik("Patellahochstand rechts."), T)
+        check("F „Patellahochstand rechts.“ kommt auch in der Ordi dazu", s.stand.text.count("Patellahochstand rechts.") >= 1, s.stand.text)
+        check("F … und danach ist der Arzt des Laufs wieder frei", nb._LAUF_KUERZEL.get() is None, nb._LAUF_KUERZEL.get())
     finally:
         nd.AN_ORDI = []
 
