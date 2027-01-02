@@ -222,5 +222,13 @@ check("11d Gate: Verdickung vor „ohne Nachweis“ = rot", gate("Verdickung des
 check("11d Gate: mit Ergebnis bzw. Hinweis grün", gate("Verdickung des Nervs.", "Verdickung des N. ulnaris.") == 0
       and gate("Verdickung des Nervs.", "", ["Nerv nicht erkannt, bitte wählen"]) == 0)
 
+# W: jede Kennung der Nerv-Auswahl nimmt der Übungsdienst an (sonst bewirkt der Klick im Browser nichts)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools" / "uebung"))
+import uebung_dienst as UD  # noqa: E402
+with F._eingesetzt():
+    import diktat_ansage as DA
+    ids = ["nerv:" + x[0] for x in DA.ns._NERV_RE]
+check("W Dienst nimmt jede Nerv-Wahl an", all(UD._ereignisse([{"art": "klass", "id": i, "an": True}]) for i in ids), ids)
+
 print("FEHLER", fails) if fails else print("ALLES GRÜN")
 sys.exit(1 if fails else 0)

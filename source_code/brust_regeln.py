@@ -431,11 +431,16 @@ def _abschnitt_weg(lauf, text, feld, hand):
     return br.ergebnis_nummerieren(neu) if hand else neu
 
 
+# die Erkennung liefert oft kein Satzzeichen vor dem Befehl: „unauffälliger Befund korrigiere bei der Inspektion …“
+_ZUSATZ_MITTEN = re.compile(r"(?<=[a-zäöüß0-9)])\s+(?=(?:korrigiere|ergänze)\s+(?:bitte\s+)?(?:bei|beim|unter|in)\s+(?:de[rmn]\s+)?(?:Inspektion|Palpation))", re.I)
+
+
 def _stuecke(text):
     for s in nb.saetze(text, teilen=False):
-        for x in _TRENN.split(s):
-            if x.strip():
-                yield x.strip()
+        for y in _TRENN.split(s):
+            for x in _ZUSATZ_MITTEN.split(y):
+                if x.strip():
+                    yield x.strip()
 
 
 def vorbereiten(intern, basis, ereignisse, leistungen):

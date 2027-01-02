@@ -775,7 +775,7 @@ def _birads_ereignis(e):
 def _klass_ereignis(e):
     """Klick auf die Vorschlagszeile (klassifikation-erkennen-n1): nur bekannte Felder, gekürzt → Ereignis oder None."""
     kid = str(e.get("id") or "")
-    if not re.fullmatch(r"\d{1,3}:[\wäöüß-]{1,40}:[\wäöüß-]{0,80}(?::[A-Z]{3}\d{1,2})?", kid):
+    if not re.fullmatch(r"\d{1,3}:[\wäöüß-]{1,40}:[\wäöüß-]{0,80}(?::[A-Z]{3}\d{1,2})?|nerv:[a-z_]{1,40}", kid):
         return None
     x = {"art": "klass", "id": kid, "an": bool(e.get("an")), "text": ""}
     if e.get("fest"):

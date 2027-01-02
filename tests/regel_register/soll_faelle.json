@@ -90785,6 +90785,41 @@
    ]
   },
   {
+   "id": "BR-STANDARD-ZUSATZ-OHNE-ZEICHEN",
+   "herkunft": "Georg Riegler 01.01.2027 – kaiscribe-uebung-0101-einspielen-n2, Mitschrift ohne Satzzeichen, Soll wie BR-STANDARD-ZUSATZ-6",
+   "regeln": [
+    "brust-standardbefund"
+   ],
+   "leistungen": [
+    {
+     "kurz": "mams",
+     "text": "Mammographie bds. Screening",
+     "appc": "",
+     "modalitaet": "",
+     "seite": "beidseits",
+     "vorlage": "mammographie_beidseits",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "unauffälliger Befund Korrigiere bei der Inspektion und Palpation positive Familienanamnese"
+    }
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "soll": "## Mammographie beidseits – Screening\n\n## Befund\nInspektion und Palpation: Unauffällig. Keine palpablen Resistenzen. Positive Familienanamnese.\n\nMammographie: Symmetrisches Drüsenparenchym beidseits. Kein Nachweis einer suspekten Herdläsion, einer Architekturstörung oder suspekter Verkalkungen. Subcutis und Cutis unauffällig.\n\n## Ergebnis\nUnauffälliger Befund.",
+   "soll_ziel": null,
+   "soll_fertig": false,
+   "soll_hinweise": [
+    "BI-RADS bitte diktieren",
+    "ACR bitte diktieren"
+   ]
+  },
+  {
    "id": "BR-STANDARD-MIT-VORBEFUND-7",
    "herkunft": "Georg Riegler 01.01.2027 19:30 – kaiscribe-brust-regeln-0101-n1, Vorbefund und Diktat erfunden, Soll geprüft",
    "regeln": [
