@@ -32,9 +32,15 @@ Nachgestellt (Offline-Test gegen den alten Stand: 19 Prüfungen rot, alle im neu
 - rg in der alten Ansicht (Notausgang) und kp verhalten sich beim Abbrechen wie bisher.
 - Fenster schließen während einer Aufnahme in Nur Befund fragt nicht nach.
 
+## Nachprüfung (02.01.2027, kaiscribe-abbrechen-pause-n1-einspielen)
+- Volle Freigabe 3.35.142 grün 01.01. 19:39 (gilt damit statt „noch offen“ oben), Release veröffentlicht.
+- In der Übung seit 01.01. 20:13: Log `/tmp/freigabe-3.35.142.log` am Mac, `EINSPIELEN FERTIG rc=0`, 144 Prüfsummen vorher/nachher, 0 abweichend.
+- Seit 02.01. 01:05 läuft 3.35.143 in der Übung (enthält 3.35.142). Keine eigene Freigabe gestartet.
+- Beleg am Live-Stand 3.35.143, nur gelesen (~/cj/work/kaiscribe-abbrechen-pause-n1-einspielen): Soll 1710/1710, Ordi = Übung 316/316, gespeicherte Diktate 68/68, Rho nach Löschen weg (rg Übung und Ordi, kp Übung).
+- Tauschaufträge kaiscribe-ws-regionswort-ergebnis-n1-tausch (04.01.) und kaiscribe-schluckakt-frei-n1-ordi per Nachtrag ergänzt.
+
 ## Abschluss
-Was war: Nach „Abbrechen“ in der Pause blieb die alte Aufnahme offen. Der nächste Fall kam ohne Normalbefund, und die alte Aufnahme hing am neuen Patienten.
-Jetzt: „Abbrechen“ beendet die Aufnahme, der nächste Fall beginnt frisch mit Normalbefund. Ist Diktiertes noch nicht im Befund, fragt KaiScribe vorher nach.
-Auch behoben: Steht beim Öffnen eines Falls schon Text im Feld, wird er nicht mehr gelöscht.
-Stand: Der Test mit dem fertigen Windows-Programm ist grün. Die große Schlussprüfung läuft noch, danach kommt die Version in die Übung.
-In der Ordi: am 04.01. abends, wenn bis 15:00 alles grün ist, sonst am 05. oder 06.01.
+Was war: Nach „Abbrechen“ in der Pause hing die alte Aufnahme am nächsten Patienten, und der Normalbefund fehlte.
+Jetzt: „Abbrechen“ beendet die Aufnahme, der nächste Fall beginnt frisch. Schon geschriebener Text wird beim Öffnen nicht mehr gelöscht.
+In der Übung: seit 01.01. 20:13.
+In der Ordi: Tausch geplant am 04.01. abends.
