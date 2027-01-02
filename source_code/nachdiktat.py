@@ -209,6 +209,8 @@ def lesen(zeilen):
             if sek == "e" and t.punkte:
                 sek = "r"
             continue
+        if nds.cas_zeile(z):                         # Zeile von CAS: kein Ergebnispunkt, nie nummerieren oder streichen
+            continue
         if sek == "e" and nds._WERT_ZEILE.match(z) and nds.ist_brust_titel(t.titel):     # „ACR: 2“, „BIRADS: 1“ sind keine Punkte
             t.rest.append(i)
             continue
@@ -1575,7 +1577,7 @@ def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
                 break
             letzter = t
         a, e = max(dx[0].kopf, 0), letzter.ende
-        return norm("\n".join(z[:a] + z[e:])), norm("\n".join(z[a:e])), a == 0 and len(ts) > 1
+        return norm("\n".join(x for x in z[:a] + z[e:] if not nds.cas_zeile(x))), norm("\n".join(z[a:e])), a == 0 and len(ts) > 1
 
     def leeren(text):
         l = Lage(text)
@@ -1597,8 +1599,9 @@ def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
         _marken(st, nd.lage)
         pos = nd.pos
     else:
-        mit, rest, letzte, pos = [], [], None, None
-        trenn = "\n\n\n"
+        mit, rest, letzte, pos, von = [], [], None, None, None
+        cas = [] if vorn else [z.strip() for z in bestand["text"].split("\n") if nds.cas_zeile(z)][:1]
+        trenn = "\n" + cas[0] + "\n\n\n" if cas else "\n\n\n"      # Zeile von CAS bleibt vor der Knochendichte stehen
         for ev in danach:                            # jeden Satz der Knochendichte oder den anderen Untersuchungen zuordnen
             art, s = ev.get("art", "diktat"), str(ev.get("text") or "")
             if art == "cursor":
@@ -1623,11 +1626,13 @@ def _neu_mit_dexa(bestand, danach, templates, kuerzel, neu, vb, kw):
                     d = bool(finden(x.zeilen, x.teile(), w))
                 elif b is not None:
                     d = letzte == "d" and b.art not in ("notiz", "zur_korrektur", "direkt_vidieren", "fertig")
+                elif letzte == "d" and von is not None and ev.get("_von") == von and not nds.ort_genannt(s) and not nb._diagnosen(s):
+                    d = True                         # „Knochendichte: Osteopenie. Kontrolle in 1 Jahr.“ in einem Zug
                 else:
                     d = bool(nds._DEXA_SICHER.search(s) or nds._DEXA_VIELL.search(s) and not cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s))
                              or letzte == "d" and not cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s)) and nds._ERG_VORN.match(s))
             (mit if d else rest).append(ev)
-            letzte = "d" if d else "r"
+            letzte, von = "d" if d else "r", ev.get("_von")
         for ev in _je_abschnitt(mit):
             nd.ereignis(ev)
         st = nb.fall_rendern(neu.get("intern") or "", vb(_je_abschnitt(rest)), templates, neu.get("cas"), neu.get("ibl_saetze") or (),

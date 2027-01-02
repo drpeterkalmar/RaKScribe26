@@ -62,6 +62,19 @@ def ist_dexa_titel(t):
     return bool(_DEXA_TITEL.search(t or "")) and (t or "").strip() != br.RHO_TITEL
 
 
+_CAS_ZEILE = re.compile(r"^\s*[*_]*(?:Osteo|Knochen)?densitometrie\s*\([^()]*\)[*_]*\s*$", _K)
+
+
+def cas_zeile(z):
+    """Leistungszeile „Densitometrie(Knochendichtemessung)“, die CAS vor den DEXA-Teil stellt: gehört zu keinem Ergebnis (Abnahme 02.01.2027)."""
+    return bool(_CAS_ZEILE.match(z or ""))
+
+
+def ort_genannt(s):
+    """Nennt der Satz selbst eine Körpergegend (Ansage oder Inhalt)? Sonst gehört er zur zuletzt genannten Untersuchung."""
+    return bool(cv.regionen(s.split(":", 1)[0] if ":" in s[:60] else cv.kopf(s)) or cv.inhalt_regionen(s)[0])
+
+
 def ist_brust_titel(t):
     return bool(_BRUST_TITEL.search(t or "")) and not ba._TITEL_NIE.search(t or "")
 
@@ -301,6 +314,8 @@ class Spezial:
                 return dt[0], ""
             if _DEXA_VIELL.search(s):
                 return (None, "passt zu Knochendichte und Röntgen – bitte die Untersuchung dazusagen") if anders or aktuell not in dt else (dt[0], "")
+            if aktuell in dt and not ort_genannt(s):         # „Knochendichte: Osteopenie. Kontrolle in 1 Jahr.“ → Beurteilung, nicht unter die Messwerte
+                return aktuell, ""
         if bt:
             wort = sp.streichbefehl(s) or bre._BRUST_WORT.search(s) or _WERT_ZEILE.match(s) or sp.zerlegen(s)[0] != s and sp.nachmasz(s) is None
             if not anders and (not rest and not dt or wort or aktuell in bt):
@@ -401,7 +416,8 @@ class Spezial:
     # ── Knochendichte ──
     def dexa_satz(self, k, s):
         nd, l0 = self.nd, self.nd.lage
-        if not _kategorie(s) and (ng._nur_region(s) or ist_dexa_titel(nb._ohne_schluss(s)) and len(s.split()) <= 3):      # „Knochendichte.“ = nur Ansage
+        inhalt = _DEXA_VORN.sub("", s)               # „Knochendichte: Geringe Besserung.“ ist ein Satz, keine Ansage (verschwand ohne Meldung)
+        if not _kategorie(s) and (inhalt == s or cv.regionen(inhalt) and ng._nur_region(inhalt)) and (ng._nur_region(s) or ist_dexa_titel(nb._ohne_schluss(s)) and len(s.split()) <= 3):      # „Knochendichte.“ = nur Ansage
             nd.aktuell = k
             nd._neu()
             return True
@@ -411,7 +427,7 @@ class Spezial:
         nd.aktuell = k
         satz = self.m._satz_form(_DEXA_VORN.sub("", _DEXA_VORN.sub("", s)))
         t = l0.teile()[k]
-        g = dexa_widerspruch(satz, self.werte(l0))
+        g = dexa_widerspruch(satz, self.werte(l0)) or dexa_widerspruch(s, self.werte(l0))
         if g:
             nd._pruef(f"„{satz.rstrip('.')}“ nicht eingefügt – passt nicht zu den Messwerten ({g})")
             return True

@@ -217,6 +217,31 @@ with F._eingesetzt():
             rot.append((fa["id"], O.feld(s)))
 check(f"F EXE-Sitzung = Übung: {len(alle)} Fälle", len(alle) >= 30 and not rot, rot)
 
+# ── H Abnahme am echten Brief 02.01.2027 (kaiscribe-nachdiktat-mamma-dexa-n2-ordi) ──
+CAS = "Densitometrie(Knochendichtemessung)"
+_k = KOMBI["bestand"]["text"]
+_i = re.search(r"\n\s*\n(?:## )?Osteodens", _k).start()
+MIT_CAS = _k[:_i] + "\n" + CAS + _k[_i:]                       # so steht es im Brief: CAS stellt die Leistungszeile vor den DEXA-Teil
+for ev, da in ((("LWS: Geringe Spondylose.",), "Geringe Spondylose."), (("LWS: Kontrolle in 1 Jahr.",), "Kontrolle in 1 Jahr."), (("Befund neu.", "Geringe Spondylose."), "Geringe Spondylose.")):
+    x = ohne_pruef(lauf(KOMBI, dik(*ev), MIT_CAS)["text"]).split("\n")
+    vor = x[x.index(CAS) - 1] if CAS in x else None
+    check(f"H Zeile von CAS bleibt wörtlich, ohne Nummer: {ev[-1]}", x.count(CAS) == 1 and vor == da and not any(re.match(r"\d+\. Densito", z) for z in x), x)
+x = lauf(KOMBI, dik("Streiche Densitometrie."), MIT_CAS)["text"]
+check("H Zeile von CAS lässt sich nicht streichen", CAS in x and "nicht gefunden" in x, x[-200:])
+for vorn in ((), ("Befund neu.",)):
+    for s in ("Kontrolle in 1 Jahr.", "Erhöhtes Frakturrisiko."):
+        x = ohne_pruef(lauf(KOMBI, dik(*vorn, f"Knochendichte: Osteopenie. {s}"), MIT_CAS)["text"])
+        check(f"H im selben Zug gehört der nächste Satz zur Knochendichte ({'neu' if vorn else 'Änderung'}): {s}",
+              x.count(s) == 1 and x.rstrip().endswith("Osteopenie.\n" + s), x[-160:])
+x = ohne_pruef(lauf(KOMBI, dik("Befund neu.", "Knochendichte: Osteopenie. Geringe Spondylose."), MIT_CAS)["text"])
+check("H … eine Diagnose der Wirbelsäule nicht", x.index("Geringe Spondylose.") < x.index(CAS) and x.rstrip().endswith("Osteopenie."), x[-160:])
+for s in ("Zusätzlich Kyphose.", "Geringe Verschlechterung.", "Keine Änderung."):
+    for fall, t in ((KOMBI, MIT_CAS), (DEXA, None)):
+        x = ohne_pruef(lauf(fall, dik(f"Knochendichte: {s}"), t)["text"])
+        check(f"H „Knochendichte: {s}“ verschwindet nicht ({fall['id']})", x.rstrip().endswith(s), x[-160:])
+x = lauf(DEXA, dik("Knochendichte: Geringe Besserung."))["text"]
+check("H … gegen den Messwert nur ein Hinweis", "Geringe Besserung." not in ohne_pruef(x) and "passt nicht zu den Messwerten" in x, x[-200:])
+
 # ── G Übungsdienst: Beispieltag, vorhandene Tage unberührt ──
 with tempfile.TemporaryDirectory() as td:
     basis = pathlib.Path(td) / "basis"

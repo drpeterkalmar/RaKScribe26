@@ -90436,6 +90436,110 @@
    "soll_fertig": false
   },
   {
+   "id": "ND-DEXA-KOMBI-FOLGESATZ",
+   "herkunft": "Abnahme am Testpatienten 02.01.2027, von Georg Riegler 02.01.2027 07:13 beauftragt – kaiscribe-nachdiktat-mamma-dexa-n2-ordi, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.\n\nDensitometrie(Knochendichtemessung)\n\nOsteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "LWS: Geringe Spondylose."
+    },
+    {
+     "art": "diktat",
+     "text": "Knochendichte: Zusätzlich Kyphose. Kontrolle in 1 Jahr."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Röntgen der Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nRegelrechte Lordose. Bandscheibenräume erhalten.\nKleine, spitze Knochenausziehungen an den Wirbelkörperkanten.\n\n## Ergebnis\nGeringe Spondylose.\n\n## Densitometrie(Knochendichtemessung)\n\n## Befund\n## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie bei beeinträchtigter Mikroarchitektur.\nZusätzlich Kyphose.\nKontrolle in 1 Jahr.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
+   "id": "ND-DEXA-KOMBI-NEU",
+   "herkunft": "Abnahme am Testpatienten 02.01.2027, von Georg Riegler 02.01.2027 07:13 beauftragt – kaiscribe-nachdiktat-mamma-dexa-n2-ordi, erfundener Befund",
+   "regeln": [
+    "nachdiktat-knochendichte"
+   ],
+   "art": "nurbefund",
+   "kuerzel": "rg",
+   "uebung": "rg",
+   "leistungen": [
+    {
+     "kurz": "lws2",
+     "text": "LWS 2 Ebenen",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "lendenwirbelsäule_in_2_ebenen",
+     "ohne_vorlage": false,
+     "bekannt": true
+    },
+    {
+     "kurz": "dexa",
+     "text": "Densitometrie(Knochendichtemessung)",
+     "appc": "",
+     "modalitaet": "Röntgen",
+     "seite": null,
+     "vorlage": "knochendichtemessung_dexa",
+     "ohne_vorlage": false,
+     "bekannt": true
+    }
+   ],
+   "bestand": {
+    "text": "Röntgen der Lendenwirbelsäule in 2 Ebenen\n\nRegelrechte Lordose. Bandscheibenräume erhalten.\n\nErgebnis:\nUnauffälliger Befund.\n\nDensitometrie(Knochendichtemessung)\n\nOsteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\nErgebnis:\nOsteopenie bei beeinträchtigter Mikroarchitektur.",
+    "datum": "2026-12-28"
+   },
+   "ereignisse": [
+    {
+     "art": "diktat",
+     "text": "Befund neu."
+    },
+    {
+     "art": "diktat",
+     "text": "Geringe Spondylose."
+    },
+    {
+     "art": "diktat",
+     "text": "Knochendichte: Osteopenie. Kontrolle in 1 Jahr."
+    }
+   ],
+   "soll_eol": "korrektur",
+   "soll": "## Lendenwirbelsäule in 2 Ebenen\n\n## Befund\nNormale Lordose der Lendenwirbelsäule. Die LWK sind nach Anzahl, Form, Größe und Stellung zueinander regelrecht. Mineralgehalt und Knochenstruktur sind unauffällig. Kleine, spitze Knochenausziehungen an den Wirbelkörperkanten. Die Abgänge der Bogenwurzeln, die Dorn-, Quer- und Gelenkfortsätze sind ordnungsgemäß konfiguriert. Die kleinen Wirbelgelenke sind ohne Auffälligkeiten. Normale Weite der Zwischenwirbelräume und des Spinalkanals.\nDie paravertebralen Weichteile unauffällig.\n\n## Ergebnis\nGeringe Spondylose.\n\n\n## Densitometrie(Knochendichtemessung)\n\n## Befund\n## Osteodensitometrie,\nTBS und FRAX - GE LUNAR Prodigy\n\n## Befund\nLWS:\nDie gemittelte Knochendichte beträgt 0.912 g/cm² Calziumhydroxylapatit, entsprechend 78 % bei einem T-Wert von -2.1.\nDie Veränderung zum Vorwert vom 02.10.2024 beträgt -4.0 %.\n\nLINKER FEMUR:\nDie gemittelte Knochendichte beträgt 0.812 g/cm² Calziumhydroxylapatit, entsprechend 70 % bei einem T-Wert von -1.7.\n\nTBS:\nDer Trabekelscore LWK1 bis LWK4 beträgt 1.254.\nTBS > 1,310 entsprechend einer normalen Mikroarchitektur\nTBS < 1,311 entsprechend einer beeinträchtigten Mikroarchitektur\n\nFRAX:\nTypische Osteoporosefraktur 16.5 %, Hüftfraktur 3.9 %.\n\n## Ergebnis\nOsteopenie.\nKontrolle in 1 Jahr.",
+   "soll_ziel": null,
+   "soll_fertig": false
+  },
+  {
    "id": "NH-NOTIZ-AM-ENDE",
    "herkunft": "Georg Riegler 01.01.2027 19:39 „ja beides so bauen.“ – kaiscribe-notiz-hermes-n1, erfundenes Diktat; Befund zeichengleich wie NB-LIVE",
    "regeln": [

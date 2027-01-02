@@ -10,11 +10,15 @@ cfg:  e2e (diktat_e2e.py), word (befund_oeffnen.ps1, wird mit Rahmen-Prüfsumme 
 plan: Liste von Schritten, der Reihe nach:
   {"art": "tts", "texte": {"medial.wav": "medial"}}                       Sprachproben (Windows-Stimme)
   {"art": "diktat", "name", "nr", "ablauf": [WAV-Schritte ohne Start/Ende], "eol": true, "nachdiktat": "rg"|"",
-   "waehrend": {"nach": "<merke>", "word": [ps1-Argumente]}, "zeigen": ["<merke>", …]}
+   "waehrend": {"nach": "<merke>", "word": [ps1-Argumente] | "tasten": "0.712"}, "mamma_dexa": "rg"|"", "zeigen": ["<merke>", …]}
+  {"art": "datei", "nr", "endung": ".rakscribe.txt"|".dexa.txt", "text", "frei": "ersetzen"|"anhaengen"}
+                                                 erfundener Text für unseren Eintrag; bei .dexa.txt samt Merkdatei wie vom DEXA-Automaten
+  {"art": "datei_weg", "nr", "endungen": [".dexa.txt", ".dexa.json"]}
   {"art": "word", "name", "nr", "args": [ps1-Argumente], "formatierer": true}
   {"art": "dienst", "nr"}                                                 Lese-Dienst gegen direkte Abfrage
   {"art": "stand", "nr"}                                                  CAS-Zeile + Diktat-Dateien
 Ausgabe je Schritt „### <name>“ mit Text, Unterschieden und Protokollzeilen; Schlusszeile PLAN=fertig."""
+import ctypes
 import difflib
 import hashlib
 import importlib.util
@@ -34,6 +38,34 @@ RAHMEN = r"""    $rah = New-Object System.Collections.ArrayList
     try { foreach ($rs in $doc.InlineShapes) { [void]$rah.Add(('I|{0}|{1:0}|{2:0}' -f $rs.Type, $rs.Width, $rs.Height)) } } catch { }
     $rahS = [BitConverter]::ToString((New-Object Security.Cryptography.SHA256Managed).ComputeHash([Text.Encoding]::UTF8.GetBytes((@($rah) -join "`n")))).Replace('-', '').Substring(0, 12)
 """
+# -Tippen '^^Zeile|Zeile': Paar-Block der Brust-Briefe (Erst-/Zweitbefunder) wie in den echten Briefen hinter </bf0>:
+# '^^' ersetzt Gruß + Unterschrift (häufigster Fall), '^~' steht hinter dem Gruß. Nie im Befundteil, nie vor dem Gruß.
+# Dieselben Zeilen anderswo werden vorher entfernt.
+TIPP_ANKER = "            } elseif ($ende) {"
+TIPP_BLOCK = r"""            } elseif ($Tippen.StartsWith('^^') -or $Tippen.StartsWith('^~')) {
+                $bl = $Tippen.Substring(2).Split('|'); $ende = $true
+                for ($bi = [int]$doc.Paragraphs.Count; $bi -gt $abs0.auf + 1; $bi--) {
+                    $bp = $doc.Paragraphs.Item($bi).Range
+                    if ($bl -contains ([string]$bp.Text).Trim()) { [void]$bp.Delete() }
+                }
+                $g1 = 0; $g2 = 0; $nach = $false
+                for ($bi = $abs0.auf + 1; $bi -le [int]$doc.Paragraphs.Count; $bi++) {
+                    $bp = $doc.Paragraphs.Item($bi).Range; $bp.TextRetrievalMode.IncludeHiddenText = $true
+                    $bt = ([string]$bp.Text).Trim()
+                    if ($bt.Contains('</bf0>')) { $nach = $true; continue }
+                    if (-not $nach) { continue }
+                    if ($bt -match '^(Mit bestem Dank|[Uu]nd .*Gr)') { if (-not $g1) { $g1 = $bi }; $g2 = $bi }
+                    elseif ($g2 -and $bt -match 'Dr\.|Prof') { $g2 = $bi; break }
+                }
+                if (-not $g1) { throw 'kein Gruss gefunden' }
+                $pos = [int]$doc.Paragraphs.Item($g2).Range.End
+                $txt = ($bl -join "`r")
+                $doc.Range($pos, $pos).InsertBefore($txt + "`r")
+                if ($Tippen.StartsWith('^^')) {
+                    $ps0 = [int]$doc.Paragraphs.Item($g1).Range.Start
+                    [void]$doc.Range($ps0, $pos).Delete(); $pos = $ps0
+                }
+"""
 ANKER = "    return [ordered]@{ absaetze_n = $abs.Count;"
 
 
@@ -42,9 +74,57 @@ def ps1_mit_rahmen(quelle, ziel):
         t = f.read().decode("utf-8-sig")
     if t.count(ANKER) != 1:
         raise SystemExit("befund_oeffnen.ps1: Ankerzeile nicht gefunden")
+    if t.count(TIPP_ANKER) != 1:
+        raise SystemExit("befund_oeffnen.ps1: Tipp-Anker nicht gefunden")
+    t = t.replace(TIPP_ANKER, TIPP_BLOCK + TIPP_ANKER)
     t = t.replace(ANKER, RAHMEN + ANKER + " rahmen = $rahS; rahmen_n = $rah.Count;")
     with open(ziel, "wb") as f:
         f.write(b"\xef\xbb\xbf" + t.encode("utf-8"))
+
+
+def text_kennung(text):
+    """Wie befund_format._text_kennung (Kennung des DEXA-Texts in der Merkdatei)."""
+    z = (text or "").lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return hashlib.sha256("\n".join(x.rstrip() for x in z).strip("\n").encode("utf-8")).hexdigest()[:16]
+
+
+def tasten(exe, zeichen):
+    """Echte Tasten (Ziffern, Punkt) in das sichtbare Hauptfenster DIESER exe; nur wenn es vorne ist. → Meldung"""
+    u, k = ctypes.windll.user32, ctypes.windll.kernel32
+    k.OpenProcess.restype = ctypes.c_void_p
+    funde = []
+
+    def eins(h, _):
+        pid = ctypes.c_ulong()
+        u.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(pid))
+        ph = k.OpenProcess(0x1000, False, pid.value)
+        if ph and u.IsWindowVisible(ctypes.c_void_p(h)):
+            b, n = ctypes.create_unicode_buffer(600), ctypes.c_ulong(600)
+            k.QueryFullProcessImageNameW(ctypes.c_void_p(ph), 0, b, ctypes.byref(n))
+            re_ = (ctypes.c_long * 4)()
+            u.GetWindowRect(ctypes.c_void_p(h), re_)
+            if os.path.normcase(b.value) == os.path.normcase(exe):
+                funde.append(((re_[2] - re_[0]) * (re_[3] - re_[1]), h))
+        if ph:
+            k.CloseHandle(ctypes.c_void_p(ph))
+        return True
+    u.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(eins), 0)
+    if not funde:
+        return "kein Fenster"
+    h = max(funde)[1]
+    u.GetForegroundWindow.restype = ctypes.c_void_p
+    u.keybd_event(0x12, 0, 0, 0)          # Alt: erlaubt SetForegroundWindow
+    u.SetForegroundWindow(ctypes.c_void_p(h))
+    u.keybd_event(0x12, 0, 2, 0)
+    time.sleep(1.0)
+    if u.GetForegroundWindow() != h:
+        return "Fenster nicht vorne – nichts getippt"
+    for z in zeichen:
+        vk = u.VkKeyScanW(ctypes.c_wchar(z)) & 0xFF
+        u.keybd_event(vk, 0, 0, 0)
+        u.keybd_event(vk, 0, 2, 0)
+        time.sleep(0.15)
+    return f"{len(zeichen)} Tasten"
 
 
 def unterschied(a, b):
@@ -140,7 +220,11 @@ class Abnahme:
         o = os.path.join(self.flad, "RaK-Befund")
         os.makedirs(o, exist_ok=True)
         with open(os.path.join(o, "RaKScribe-Format.ini"), "w", encoding="utf-8") as f:
-            f.write(f"protokoll_spiegeln = nein\nkuerzel_fenster = nein\nki = aus\ndb_briefkasten = {self.c['briefkasten']}\n")
+            f.write(f"protokoll_spiegeln = nein\nkuerzel_fenster = nein\nki = aus\ndb_briefkasten = {self.c['briefkasten']}\n"
+                    f"dexa_freigabe = {os.path.join(self.c['arbeit'], 'dexa_an.txt')}\n"
+                    f"dexa_liste = {os.path.join(self.c['arbeit'], 'dexa_liste.txt')}\n")
+        with open(os.path.join(self.c["arbeit"], "dexa_an.txt"), "w", encoding="utf-8") as f:
+            f.write("Abnahme\n")
         self.fmt = subprocess.Popen([self.c["formatierer"], "--still", "--neustart"], cwd=self.c["arbeit"],
                                     env=dict(os.environ, LOCALAPPDATA=self.flad))
         time.sleep(15)
@@ -184,6 +268,28 @@ class Abnahme:
         print("  format.log:\n" + "\n".join("   " + z[:330] for z in self.format_log()[n0:][-25:]))
         print("  Dateien:", self.dateien_diff(vor, self.dateien(s["nr"])))
 
+    def datei(self, s):
+        self.pruefe(s["nr"])
+        pfad = os.path.join(self.m.DIKTAT_ORDNER, s["nr"] + s["endung"])
+        with open(pfad, "wb") as f:
+            f.write(s["text"].encode("utf-8"))
+        if s["endung"] == ".dexa.txt":
+            md = text_kennung(s["text"])
+            j = {"vollstaendig": {"ok": True, "md": md, "fehlt": []}}
+            if s.get("frei"):
+                j["dexa_frei"] = {"art": s["frei"], "md": md, "station": os.environ.get("COMPUTERNAME", ""), "bis": time.time() + 1800}
+            with open(pfad[:-4] + ".json", "w", encoding="utf-8") as f:
+                json.dump(j, f)
+        print("  abgelegt:", sorted(self.dateien(s["nr"])))
+
+    def datei_weg(self, s):
+        self.pruefe(s["nr"])
+        for e in s["endungen"]:
+            p = os.path.join(self.m.DIKTAT_ORDNER, s["nr"] + e)
+            if os.path.exists(p):
+                os.remove(p)
+        print("  noch da:", sorted(self.dateien(s["nr"])))
+
     def diktat(self, s):
         m, c, nr = self.m, self.c, s["nr"]
         self.formatierer_aus()
@@ -193,9 +299,9 @@ class Abnahme:
                     {"merke": "nach_eol"}] if s.get("eol", True) else [])
         ablauf += [{"ende": True}]
         m.FAELLE[s["name"]] = {"titel": s["name"], "eol": bool(s.get("eol", True)), "abschnitte": 1, "ablauf": ablauf}
-        nd = s.get("nachdiktat", "rg")
-        self.config(nd)
-        zus = f"nachdiktat = {nd}; db_briefkasten = {c['briefkasten']}; protokoll_spiegeln = nein; eol_signal = nein; sm_waechter = aus"
+        nd, md = s.get("nachdiktat", "rg"), s.get("mamma_dexa", "")
+        self.config(nd, md)
+        zus = f"nachdiktat = {nd}; nachdiktat_mamma_dexa = {md}; autorun = nein; db_briefkasten = {c['briefkasten']}; protokoll_spiegeln = nein; eol_signal = nein; sm_waechter = aus"
 
         class A:
             arbeit, diktatordner, wiederholung, audio = c["arbeit"], m.DIKTAT_ORDNER, True, self.audio
@@ -215,8 +321,10 @@ class Abnahme:
         if w:
             zust = os.path.join(c["arbeit"], s["name"], "zustand.json")
             da = m.warten_auf(lambda: not t.is_alive() or self.merke(m.json_lesen(zust), w["nach"]), 300, 1.0)
-            print("  Brief während des Diktats ändern, Zustand da:", da)
-            if t.is_alive():
+            print("  Während des Diktats, Zustand da:", da)
+            if t.is_alive() and w.get("tasten"):
+                print("  Tasten:", tasten(c["rakscribe"], w["tasten"]))
+            elif t.is_alive():
                 self.word_zeigen(self.word_lauf(s["name"] + "_w", nr, w["word"]))
         t.join(1100)
         r = erg.get("r") or {}
@@ -229,8 +337,8 @@ class Abnahme:
                 continue
             st = self.merke(z, x["merke"]) or {}
             text = st.get("result_voll")
-            info = {k: st.get(k) for k in ("status_text", "hinweis", "job_zustand", "markiert", "transcript", "nachdiktat", "cursor") if st.get(k)}
-            print(f"  [{x['merke']}] " + json.dumps(info, ensure_ascii=False)[:900])
+            info = {k: st.get(k) for k in ("status_text", "hinweis", "job_zustand", "markiert", "transcript", "nachdiktat", "nur_befund", "cas_hinweise", "cursor") if st.get(k)}
+            print(f"  [{x['merke']}] " + json.dumps(info, ensure_ascii=False)[:2500])
             if letzter is None:
                 print("  --- Text in KaiScribe ---\n" + str(text) + "\n  ---")
             elif text != letzter and x["merke"] != "nach_eol":
@@ -248,12 +356,13 @@ class Abnahme:
             print("  Merkdatei:", json.dumps({k: v for k, v in (m.json_lesen(os.path.join(m.DIKTAT_ORDNER, nr + ".rakscribe.json")) or {}).items()
                                               if k in ("korrektur", "zurueckgestellt", "version")}, ensure_ascii=False))
 
-    def config(self, nd):
+    def config(self, nd, md=""):
         p = os.path.join(os.path.dirname(self.c["rakscribe"]), "config.ini")
         with open(p, encoding="utf-8-sig") as f:
             z = [x for x in f.read().splitlines() if not re.match(r"\s*(NACHDIKTAT|NUR_BEFUND_ZIEL_DATEI)\w*\s*=", x, re.I)]
         i = next(k for k, x in enumerate(z) if x.strip().upper() == "[SETTINGS]")
-        z[i + 1:i + 1] = ([f"NACHDIKTAT = {nd}"] if nd else []) + [
+        z[i + 1:i + 1] = ([f"NACHDIKTAT = {nd}"] if nd else []) + (
+            [f"NACHDIKTAT_MAMMA_DEXA = {md}"] if md else []) + [
             "NUR_BEFUND_ZIEL_DATEI = " + os.path.join(self.c["arbeit"], "nur_befund_ziel.json")]
         with open(p, "w", encoding="utf-8") as f:
             f.write("\n".join(z) + "\n")
@@ -286,7 +395,7 @@ class Abnahme:
             aus = {}
             for weg, r in (("dienst", a.briefkasten.fragen(s["nr"], 30.0, ("besuch", "bestand"))),
                            ("direkt", a.direkt.fragen(s["nr"], ("besuch", "bestand")))):
-                d, grund = bestand.bauen(r.daten, self.m.DIKTAT_ORDNER, s["nr"]) if r.ok else (None, r.fehler)
+                d, grund = bestand.bauen(r.daten, self.m.DIKTAT_ORDNER, s["nr"], **({"mamma_dexa": True} if s.get("mamma_dexa") else {})) if r.ok else (None, r.fehler)
                 aus[weg] = d
                 print(f"  {weg}: ok={r.ok} {grund or ''}", {k: v for k, v in (d or {}).items() if k != "text"}, len((d or {}).get("text") or ""))
             print("  gleich:", bool(aus["dienst"]) and aus["dienst"] == aus["direkt"])
