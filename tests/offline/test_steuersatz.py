@@ -51,7 +51,8 @@ ERLAUBT = {"Seite links.", "Den Gelenkerguss weglassen.", "Aortensklerose bitte 
            "Thorax entferne die teilweise kantenverbindenden Spondylophyten.",   # Streichbefehl mit Region davor: wird ausgeführt
            # kaiscribe-brust-regeln-0101-n1: Streich- und Ergänzbefehle zu einem Absatz der Brust, werden ausgeführt (test_brust_regeln)
            "Mammographie beidseits Screening die Sonographie bitte rauslöschen", "Die Sonographie bitte streichen.", "Die Sonographie bitte rauslöschen.", "Inspektion und Palpation bitte löschen",
-           "unauffälliger Befund, korrigiere bei der Inspektion und Palpation positive Familienanamnese"}
+           "unauffälliger Befund, korrigiere bei der Inspektion und Palpation positive Familienanamnese",
+           "unauffälliger Befund Korrigiere bei der Inspektion und Palpation positive Familienanamnese"}   # RH9 ohne Satzzeichen (3.35.152)
 faelle = json.loads((ROOT / "tests/regel_register/soll_faelle.json").read_text(encoding="utf-8"))["faelle"]
 n, neu = 0, []
 for f in faelle:
